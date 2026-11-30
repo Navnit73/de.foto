@@ -18,6 +18,8 @@ export interface PaidOrder {
   payerID: string;
   name: string;
   email: string;
+  /** PayPal hat die Zahlung angenommen, aber noch nicht final bestätigt (z. B. SEPA). */
+  pending?: boolean;
 }
 
 export interface PaymentButtonProps {
@@ -63,13 +65,17 @@ export default function PaymentButton({
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const buttonActions = useRef<{ enable: () => Promise<void>; disable: () => Promise<void> } | null>(null);
   const disabledRef = useRef(disabled);
+  // PayPal-Callbacks werden nur bei forceReRender neu gebunden -> immer den aktuellen
+  // onSuccess-Handler verwenden (sonst Stale Closure mit leerer E-Mail-Adresse).
+  const onSuccessRef = useRef(onSuccess);
+  useEffect(() => {
+    onSuccessRef.current = onSuccess;
+  });
 
   useEffect(() => {
     disabledRef.current = disabled;
     void (disabled ? buttonActions.current?.disable() : buttonActions.current?.enable());
   }, [disabled]);
-
-  const expectedValue = (amount / 100).toFixed(2);
 
   useEffect(
     () => () => {
@@ -107,64 +113,68 @@ export default function PaymentButton({
           onClick={(_data, actions) => {
             return disabledRef.current ? actions.reject() : actions.resolve();
           }}
-          createOrder={(_data, actions) =>
-            actions.order.create({
-              intent: "CAPTURE",
-              purchase_units: [
-                {
-                  amount: { currency_code: currency, value: expectedValue },
-                  description: description.slice(0, 127),
-                  ...(customId ? { custom_id: customId.slice(0, 127) } : {}),
-                },
-              ],
-              application_context: { shipping_preference: "NO_SHIPPING" },
-            })
-          }
+          createOrder={async () => {
+            // Betrag wird ausschließlich serverseitig festgelegt.
+            const res = await fetch("/api/paypal/create-order", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ currency, resultId: customId, description }),
+            });
+            const data = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string };
+            if (!res.ok || !data.ok || !data.id) throw new Error("create-order failed");
+            return data.id;
+          }}
           onApprove={async (data, actions) => {
-            if (!actions.order) return;
             showToast("Zahlung wird verarbeitet …", "info");
 
-            let details;
+            let result: {
+              ok?: boolean;
+              code?: string;
+              pending?: boolean;
+              orderID?: string;
+              payerID?: string;
+              name?: string;
+              email?: string;
+            };
             try {
-              details = await actions.order.capture();
+              const res = await fetch("/api/paypal/capture-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderID: data.orderID, resultId: customId }),
+              });
+              result = await res.json();
             } catch (err) {
-              if (String(err).includes("INSTRUMENT_DECLINED")) {
-                showToast("Ihre Zahlungsmethode wurde abgelehnt. Bitte wählen Sie eine andere Zahlungsart.", "error");
-                return actions.restart();
-              }
               console.error("PayPal capture error:", err);
-              showToast("Die Zahlung konnte nicht abgeschlossen werden. Es wurde nichts abgebucht.", "error");
+              showToast("Die Zahlung konnte nicht bestätigt werden. Bitte prüfen Sie Ihr PayPal-Konto, bevor Sie es erneut versuchen. Falls abgebucht wurde, kontaktieren Sie bitte den Support.", "error");
               return;
             }
 
-            const capture = details?.purchase_units?.[0]?.payments?.captures?.[0];
-            const orderOk = details?.status === "COMPLETED" || details?.status === "APPROVED";
-            const captureOk = !capture?.status || capture.status === "COMPLETED" || capture.status === "PENDING";
-            const amountOk =
-              !capture?.amount?.value ||
-              (Number(capture.amount.value) === Number(expectedValue) &&
-                (!capture.amount.currency_code || capture.amount.currency_code === currency));
-
-            if (!orderOk || !captureOk || !amountOk) {
+            if (!result.ok) {
+              if (result.code === "INSTRUMENT_DECLINED") {
+                showToast("Ihre Zahlungsmethode wurde abgelehnt. Bitte wählen Sie eine andere Zahlungsart.", "error");
+                return actions.restart();
+              }
               showToast("Die Zahlung wurde nicht bestätigt. Bitte kontaktieren Sie den Support, falls abgebucht wurde.", "error");
               return;
             }
 
-            const name = details.payer?.name?.given_name
-              ? `${details.payer.name.given_name} ${details.payer.name.surname || ""}`.trim()
-              : "";
-
-            showToast("Zahlung erfolgreich! Ihr Foto wird bereitgestellt …", "success");
-            onSuccess({
-              orderID: details.id || data.orderID,
-              payerID: details.payer?.payer_id || "",
-              name,
-              email: details.payer?.email_address || "",
+            showToast(
+              result.pending
+                ? "Zahlung wird von PayPal geprüft …"
+                : "Zahlung erfolgreich! Ihr Foto wird bereitgestellt …",
+              result.pending ? "info" : "success"
+            );
+            onSuccessRef.current({
+              orderID: result.orderID || data.orderID,
+              payerID: result.payerID || "",
+              name: result.name || "",
+              email: result.email || "",
+              pending: result.pending,
             });
           }}
           onError={(err) => {
             console.error("PayPal error:", err);
-            showToast("Zahlung fehlgeschlagen oder abgebrochen. Es wurde nichts berechnet.", "error");
+            showToast("Die Zahlung ist fehlgeschlagen. Bitte versuchen Sie es erneut oder wählen Sie eine andere Zahlungsart.", "error");
           }}
           onCancel={() => showToast("Zahlung abgebrochen. Sie können jederzeit fortfahren.", "info")}
         />

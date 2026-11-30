@@ -15,6 +15,7 @@ const API_BASE = () =>
 interface PayPalOrder {
   status?: string;
   purchase_units?: Array<{
+    custom_id?: string;
     payments?: {
       captures?: Array<{
         status?: string;
@@ -26,7 +27,7 @@ interface PayPalOrder {
 
 export async function verifyPayPalOrder(
   orderId: string,
-  expected: { value: string; currency: string }
+  expected: { value: string; currency: string; customId?: string }
 ): Promise<{ status: VerificationStatus; note?: string }> {
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
   const secret = process.env.PAYPAL_CLIENT_SECRET;
@@ -55,14 +56,19 @@ export async function verifyPayPalOrder(
     const order = (await orderRes.json()) as PayPalOrder;
 
     const capture = order.purchase_units?.[0]?.payments?.captures?.[0];
-    const ok =
+    const base =
       order.status === "COMPLETED" &&
       (capture?.status === "COMPLETED" || capture?.status === "PENDING") &&
       Number(capture?.amount?.value) === Number(expected.value) &&
-      capture?.amount?.currency_code === expected.currency;
+      capture?.amount?.currency_code === expected.currency &&
+      // Bestellung muss zu genau dieser Vorschau gehören (verhindert Wiederverwendung fremder Order-IDs)
+      (!expected.customId || order.purchase_units?.[0]?.custom_id === expected.customId.slice(0, 127));
 
+    const ok = base;
     return ok
-      ? { status: "verified" }
+      ? capture?.status === "PENDING"
+        ? { status: "pending", note: "capture pending" }
+        : { status: "verified" }
       : {
           status: "verification_failed",
           note: `status=${order.status} capture=${capture?.status} amount=${capture?.amount?.value} ${capture?.amount?.currency_code}`,

@@ -10,12 +10,14 @@ import { getDb } from "@/lib/db/mongodb";
 const ORDERS_COLLECTION = "defoto_orders";
 const WITHDRAWALS_COLLECTION = "defoto_withdrawals";
 
-export type VerificationStatus = "verified" | "unverified" | "verification_failed";
+export type VerificationStatus = "verified" | "pending" | "unverified" | "verification_failed";
 export type MailStatus = "sent" | "failed" | "skipped";
 
 export interface OrderRecord {
   orderId: string;
-  status: "paid";
+  status: "paid" | "pending";
+  paypalStatus?: string;
+  paypalStatusAt?: Date;
   verification: VerificationStatus;
   verificationNote?: string;
   plan: "standard";
@@ -120,4 +122,66 @@ export async function getWithdrawalsCollection(): Promise<Collection<WithdrawalR
 export async function saveWithdrawalRecord(record: WithdrawalRecord): Promise<void> {
   const col = await getWithdrawalsCollection();
   await col.insertOne(record);
+}
+
+/** PayPal-Capture-Events → interner Status (reihenfolgeunabhängig über Event-Zeit). */
+export const PAYPAL_EVENT_STATUS: Record<string, string> = {
+  "PAYMENT.CAPTURE.PENDING": "pending",
+  "PAYMENT.CAPTURE.COMPLETED": "completed",
+  "PAYMENT.CAPTURE.DENIED": "denied",
+  "PAYMENT.CAPTURE.REFUNDED": "refunded",
+  "PAYMENT.CAPTURE.REVERSED": "reversed",
+};
+
+const EVENTS_COLLECTION = "defoto_paypal_events";
+let eventIndexesReady: Promise<unknown> | null = null;
+
+export async function getPayPalEventsCollection() {
+  const db = await getDb();
+  const col = db.collection(EVENTS_COLLECTION);
+  eventIndexesReady ??= Promise.all([
+    col.createIndex({ eventId: 1 }, { unique: true, name: "eventId_unique" }),
+    col.createIndex({ orderId: 1, eventTime: -1 }, { name: "orderId_eventTime" }),
+  ]).catch((err) => {
+    eventIndexesReady = null;
+    throw err;
+  });
+  await eventIndexesReady;
+  return col;
+}
+
+/**
+ * Setzt den PayPal-Status einer Bestellung aus dem NEUESTEN gespeicherten Event.
+ * Funktioniert unabhängig von der Ankunftsreihenfolge und auch, wenn das Event vor der
+ * Bestellung eintraf (wird nach dem Speichern der Bestellung erneut aufgerufen).
+ */
+export async function applyLatestPayPalStatus(orderId: string): Promise<string | null> {
+  const events = await getPayPalEventsCollection();
+  const latest = await events
+    .find({ orderId, paypalStatus: { $exists: true } })
+    .sort({ eventTime: -1 })
+    .limit(1)
+    .next();
+  if (!latest) return null;
+  const col = await getOrdersCollection();
+  await col.updateOne(
+    { orderId },
+    { $set: { paypalStatus: latest.paypalStatus as string, paypalStatusAt: latest.eventTime as Date, updatedAt: new Date() } }
+  );
+  return latest.paypalStatus as string;
+}
+
+/** Atomar von "pending" auf "paid" setzen; nur der Aufrufer, der das schafft, liefert aus. */
+export async function claimPendingOrder(orderId: string): Promise<OrderRecord | null> {
+  const col = await getOrdersCollection();
+  return col.findOneAndUpdate(
+    { orderId, status: "pending" },
+    { $set: { status: "paid", verification: "verified", updatedAt: new Date() } },
+    { returnDocument: "after" }
+  );
+}
+
+export async function getOrderByOrderId(orderId: string): Promise<OrderRecord | null> {
+  const col = await getOrdersCollection();
+  return col.findOne({ orderId });
 }

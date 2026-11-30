@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 export interface ImageDialogProps {
@@ -48,16 +49,18 @@ export default function ImageDialog({
 
   if (!open) return null;
 
-  return (
+  // Portal in <body>: entkoppelt den Dialog von den Stacking-Contexts der Seite
+  // (PayPal-iFrame, Navbar), damit nichts mehr darüber liegt.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={caption || "Vergrößerte Vorschau"}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md rounded-2xl bg-white p-4 ring-1 ring-gray-200 shadow-2xl"
+        className="relative w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-4 ring-1 ring-gray-200 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -77,7 +80,7 @@ export default function ImageDialog({
             alt={alt}
             onContextMenu={(e) => e.preventDefault()}
             draggable={false}
-            className="max-h-[70vh] w-full object-contain select-none"
+            className="max-h-[65dvh] w-full object-contain select-none"
           />
           {showGrid && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -93,6 +96,7 @@ export default function ImageDialog({
           <p className="mt-3 text-center font-mono text-xs text-gray-600">{caption}</p>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

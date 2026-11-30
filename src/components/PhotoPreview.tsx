@@ -12,8 +12,7 @@ import {
   Lock,
   Mail,
   RotateCcw,
-  Ruler,
-  ShieldCheck,
+    ShieldCheck,
   ZoomIn,
 } from "lucide-react";
 import PaymentButton, { type PaidOrder } from "@/components/PaymentButton";
@@ -48,6 +47,10 @@ interface PaidInfo extends PaidOrder {
   amount: number;
   currency: string;
   mailStatus: MailStatus;
+  /** Zahlung von PayPal angenommen, aber noch nicht final bestätigt (z. B. SEPA). */
+  pending?: boolean;
+  /** PayPal hat die wartende Zahlung abgelehnt / zurückgebucht. */
+  declined?: boolean;
 }
 
 const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -57,7 +60,10 @@ const paidKey = (id: string) => `defoto_paid_${id}`;
 function loadPaid(id: string): PaidInfo | null {
   try {
     const raw = localStorage.getItem(paidKey(id));
-    return raw ? (JSON.parse(raw) as PaidInfo) : null;
+    if (!raw) return null;
+    const info = JSON.parse(raw) as PaidInfo;
+    // "sending" kann nach Reload nie abgeschlossen werden -> nicht ewig "wird gesendet…" zeigen
+    return info.mailStatus === "sending" ? { ...info, mailStatus: "failed" } : info;
   } catch {
     return null;
   }
@@ -71,18 +77,12 @@ function savePaid(id: string, info: PaidInfo) {
   }
 }
 
-function pct(value?: number): string | null {
-  if (typeof value !== "number" || Number.isNaN(value)) return null;
-  const v = value <= 1 ? value * 100 : value;
-  return `${Math.round(v)} %`;
-}
-
 export default function PhotoPreview({ resultId, priceCountryName }: PhotoPreviewProps) {
   const [result, setResult] = useState<StoredPhotoResult | null | undefined>(undefined);
   const [paid, setPaid] = useState<PaidInfo | null>(null);
   const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
-  const [showGrid, setShowGrid] = useState(true);
 
   const [email, setEmail] = useState("");
   const [emailTouched, setEmailTouched] = useState(false);
@@ -107,11 +107,65 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
     if (paidOrderId) window.scrollTo({ top: 0, behavior: "smooth" });
   }, [paidOrderId]);
 
+  // Wartende Zahlung (SEPA/E-Check): Status regelmäßig beim Server abfragen.
+  const isPending = Boolean(paid?.pending && !paid?.declined);
+  useEffect(() => {
+    if (!isPending || !paidOrderId) return;
+    let stopped = false;
+    const poll = async () => {
+      try {
+        const res = await fetch(`/api/orders/status?orderID=${encodeURIComponent(paidOrderId)}`, { cache: "no-store" });
+        const data = (await res.json()) as { ok?: boolean; status?: string; paypalStatus?: string | null; emailed?: boolean };
+        if (stopped || !data.ok) return;
+        const declined = data.paypalStatus === "denied" || data.paypalStatus === "reversed";
+        if (data.status === "paid" || declined) {
+          setPaid((prev) => {
+            if (!prev) return prev;
+            const next: PaidInfo = {
+              ...prev,
+              pending: false,
+              declined,
+              mailStatus: data.emailed ? "sent" : "failed",
+            };
+            savePaid(resultId, next);
+            return next;
+          });
+        }
+      } catch {
+        // nächster Versuch
+      }
+    };
+    const timer = setInterval(() => void poll(), 15000);
+    void poll();
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+  }, [isPending, paidOrderId, resultId]);
+
   if (result === undefined) {
     return (
       <div className="flex items-center justify-center gap-2 py-20 text-sm text-gray-600" aria-live="polite">
         <Loader2 className="size-5 animate-spin text-amber-700" aria-hidden="true" />
         Ihre Biometrie-Vorschau wird geladen…
+      </div>
+    );
+  }
+
+  if (result === null && paid) {
+    return (
+      <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center ring-1 ring-gray-200">
+        <CheckCircle2 className="mx-auto mb-3 size-8 text-amber-700" aria-hidden="true" />
+        <h1 className="text-xl font-bold text-black">Zahlung erfasst</h1>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600">
+          Ihre Zahlung (PayPal-Referenz <span className="font-mono">{paid.orderID}</span>) ist eingegangen. Die Vorschau ist in diesem Browser nicht mehr gespeichert – Ihr Foto wurde an <strong>{paid.customerEmail}</strong> gesendet. Bitte prüfen Sie auch den Spam-Ordner oder kontaktieren Sie unseren Support.
+        </p>
+        <Link
+          href={UPLOAD_HREF}
+          className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-500 active:bg-amber-500"
+        >
+          <RotateCcw className="size-4" aria-hidden="true" /> Weiteres Foto erstellen
+        </Link>
       </div>
     );
   }
@@ -142,7 +196,8 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
     `${result.target_width_px}x${result.target_height_px}`;
   const fileName = `passfoto-${result.document_id}-${targetDims}.jpg`;
 
-  async function recordOrder(info: PaidInfo) {
+  async function recordOrder(initial: PaidInfo) {
+    let info = initial;
     if (!result) return;
     let next: MailStatus = "failed";
     try {
@@ -167,8 +222,9 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
           payerID: info.payerID || undefined,
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; emailed?: boolean };
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; emailed?: boolean; pending?: boolean };
       next = res.ok && data.ok && data.emailed ? "sent" : "failed";
+      if (res.ok && data.ok && typeof data.pending === "boolean") info = { ...info, pending: data.pending };
     } catch {
       next = "failed";
     }
@@ -185,6 +241,7 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
       amount: pricing.amountInSubunits,
       currency,
       mailStatus: "sending",
+      pending: order.pending,
     };
     savePaid(resultId, info);
     setPaid(info);
@@ -194,6 +251,7 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
   async function handleDownloadSingle() {
     if (!fullImageUrl || !result) return;
     setDownloading(true);
+    setDownloadError(false);
     try {
       const calibrated = await exportSpecCompliantJpeg(fullImageUrl, {
         widthPx: result.target_width_px || 413,
@@ -212,41 +270,20 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
         return;
       }
       window.open(fullImageUrl, "_blank", "noopener");
+    } catch {
+      setDownloadError(true);
     } finally {
       setDownloading(false);
     }
   }
 
-  const metrics = result.metrics;
-  const checks = [
-    {
-      label: `Zielformat kalibriert: ${result.width_mm} × ${result.height_mm} mm (${targetDims} px)`,
-      detail: result.max_kb ? `Dateigröße ≤ ${result.max_kb} KB` : null,
-    },
-    {
-      label: "Kopfgröße und Augenlinie nach ICAO-/DIN-Vorgaben ausgerichtet",
-      detail: pct(metrics?.head_height_pct) ? `Kopfhöhe ${pct(metrics?.head_height_pct)}` : null,
-    },
-    {
-      label: "Scheitelabstand zum oberen Bildrand geprüft",
-      detail: pct(metrics?.top_margin_pct) ? `Rand oben ${pct(metrics?.top_margin_pct)}` : null,
-    },
-    {
-      label: metrics?.background_corrected
-        ? "Hintergrund automatisch freigestellt und aufgehellt"
-        : "Heller, gleichmäßiger Hintergrund geprüft",
-      detail: null,
-    },
-  ];
-
   const btnPrimary =
     "inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 font-semibold text-black transition-colors hover:bg-amber-500 active:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-60";
   const btnSecondary =
     "inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-medium text-black ring-1 ring-gray-200 transition-colors ring-inset hover:bg-gray-50";
-  const stageIdx = paid ? 3 : 2;
 
   return (
-    <div className="rounded-3xl bg-gray-100 p-2 text-left">
+    <div className={paid ? "mx-auto w-full max-w-7xl px-4 text-left sm:px-6" : "text-left"}>
       {previewUrl && (
         <ImageDialog
           open={zoomOpen}
@@ -254,127 +291,73 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
           src={previewUrl}
           alt={`Biometrische Vorschau: ${result.document_label}`}
           caption={`Nachher · ${targetDims} px · ${result.document_label}`}
-          showGrid={showGrid}
         />
       )}
 
-      <div className="rounded-2xl bg-white p-4 sm:p-6">
-        {/* Progress */}
-        <ol
-          aria-label="Fortschritt"
-          className="mb-5 grid grid-cols-4 gap-1.5 text-[11px] font-medium text-gray-600 sm:text-xs"
-        >
-          {["Upload", "Biometrie", "Vorschau", "Download"].map((label, i) => (
-            <li key={label} className="flex flex-col gap-1.5" aria-current={i === stageIdx ? "step" : undefined}>
-              <span className={`h-1.5 rounded-full ${i <= stageIdx ? "bg-amber-400" : "bg-gray-200"}`} />
-              <span className={i <= stageIdx ? "text-black" : ""}>{label}</span>
-            </li>
-          ))}
-        </ol>
-
+      <div className={paid ? "rounded-2xl bg-white p-4 sm:p-6" : undefined}>
         {!paid ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:gap-10">
-            <div>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-xl font-bold text-black sm:text-2xl">
-                  Ihre Biometrie-Vorschau
-                </h1>
-                <button
-                  type="button"
-                  aria-pressed={showGrid}
-                  onClick={() => setShowGrid((v) => !v)}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-2 text-xs font-medium text-gray-800 transition-colors hover:bg-gray-200"
-                >
-                  <Ruler className="size-3.5 text-amber-700" aria-hidden="true" />
-                  {showGrid ? "Prüfraster aus" : "Prüfraster an"}
-                </button>
-              </div>
+          <div className="grid md:min-h-[calc(100vh-6rem)] md:grid-cols-2">
+            {/* Linke Hälfte: Vorschau */}
+            <div className="flex flex-col justify-center bg-gray-200 px-4 py-6 sm:px-8 sm:py-10 lg:px-12 xl:px-16">
+              <h1 className="mb-4 text-xl font-bold text-black sm:mb-6 sm:text-3xl">
+                Ihre Biometrie-Vorschau
+              </h1>
 
               <div className="grid grid-cols-2 gap-3">
-                {result.original_preview && (
-                  <figure className="text-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={result.original_preview}
-                      alt="Originalfoto"
-                      className="aspect-[7/9] w-full rounded-xl bg-gray-100 object-cover"
-                    />
-                    <figcaption className="mt-1.5 text-xs text-gray-600">Vorher</figcaption>
-                  </figure>
-                )}
-
                 {previewUrl && (
-                  <figure className={`text-center ${result.original_preview ? "" : "col-span-2 mx-auto max-w-xs"}`}>
+                  <figure className="col-span-2 mx-auto w-[88%] max-w-md text-center sm:max-w-xl md:max-w-none lg:max-w-[35.3rem]">
                     <button
                       type="button"
                       onClick={() => setZoomOpen(true)}
                       aria-haspopup="dialog"
                       aria-label={`Vorschau vergrößern (${result.document_label})`}
-                      className="group relative block w-full cursor-zoom-in rounded-xl"
+                      className="group relative block w-full cursor-zoom-in"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={previewUrl}
                         alt={`Vorschau ${result.document_label}`}
-                        className="aspect-[7/9] w-full rounded-xl bg-gray-100 object-contain ring-2 ring-amber-400 transition-[box-shadow] select-none group-hover:ring-4"
+                        className="aspect-[7/9] max-h-[75vh] w-full object-contain select-none"
                         onContextMenu={(e) => e.preventDefault()}
                         draggable={false}
                       />
-                      {showGrid && (
-                        <span className="pointer-events-none absolute inset-0">
-                          <span className="absolute inset-x-0 top-[10%] border-t border-dashed border-amber-500/80" />
-                          <span className="absolute inset-x-0 top-[44%] border-t border-dashed border-black/50" />
-                          <span className="absolute inset-x-0 top-[82%] border-t border-dashed border-amber-500/80" />
-                        </span>
-                      )}
-                      <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-black/80 px-2.5 py-1 text-xs font-medium text-white transition-colors group-hover:bg-black">
+                      <span className="absolute right-0 bottom-0 flex items-center gap-1 bg-black px-3 py-1.5 text-xs font-medium text-white">
                         <ZoomIn className="size-3.5" aria-hidden="true" /> Vergrößern
                       </span>
                     </button>
-                    <figcaption className="mt-1.5 text-xs font-semibold text-amber-700">
+                    <figcaption className="mt-2 text-sm font-semibold text-gray-900">
                       Nachher · {targetDims} px
                     </figcaption>
                   </figure>
                 )}
               </div>
 
-              <ul className="mt-4 space-y-2 text-sm" aria-label="Geprüfte Biometrie-Kriterien">
-                {checks.map((c) => (
-                  <li key={c.label} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-amber-700" aria-hidden="true" />
-                    <span className="text-black">
-                      {c.label}
-                      {c.detail && <span className="text-gray-600"> — {c.detail}</span>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
               <Link
                 href={UPLOAD_HREF}
-                className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-black"
+                className="mx-auto mt-4 inline-flex min-h-10 items-center gap-1.5 py-2 text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-black"
               >
                 <RotateCcw className="size-4" aria-hidden="true" /> Anderes Foto verwenden
               </Link>
             </div>
 
-            {/* Rechte Spalte: Ein-Tarif-Checkout (7,99 € / CHF 8.99 — kein Expert-Edit) */}
-            <div>
-              <h2 className="mb-1 text-lg font-bold text-black">Digital- &amp; Druck-Paket</h2>
+            {/* Rechte Spalte: Ein-Tarif-Checkout */}
+            <div className="flex flex-col justify-center bg-white px-4 py-8 sm:px-8 sm:py-10 lg:px-12 xl:px-16">
+              <h2 className="mb-1 text-xl font-bold text-black">Digital- &amp; Druck-Paket</h2>
               {priceCountryName && (
-                <p className="mb-3 text-xs text-gray-600">
+                <p className="mb-4 text-sm text-gray-700">
                   Preis in {currency} für {priceCountryName} (inkl. MwSt.)
                 </p>
               )}
 
-              <div className="rounded-2xl bg-amber-50 p-4 ring-2 ring-amber-400 ring-inset">
+              <div className="border-y-2 border-black py-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 font-bold text-black">
-                    <ShieldCheck className="size-4 text-amber-700" aria-hidden="true" />
+                    <ShieldCheck className="size-4 text-black" aria-hidden="true" />
                     Komplett-Paket (Digital &amp; Druck)
                   </span>
-                  <span className="text-lg font-extrabold tabular-nums text-black">
+                  <span className="text-right text-lg font-extrabold tabular-nums text-black">
                     {pricing.amountFormatted}
+                    <span className="block text-xs font-medium text-gray-700">inkl. MwSt. · {currency}</span>
                   </span>
                 </div>
                 <ul className="mt-2.5 space-y-1.5">
@@ -384,8 +367,8 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                     "Maßstabsgetreue DIN-A4-Druckvorlage (PDF & JPG, 300 DPI)",
                     "Sofort-Download & Versand per E-Mail · kein Abo",
                   ].map((pt) => (
-                    <li key={pt} className="flex items-start gap-1.5 text-sm text-gray-700">
-                      <Check className="mt-0.5 size-3.5 shrink-0 text-amber-700" aria-hidden="true" />
+                    <li key={pt} className="flex items-start gap-1.5 text-sm text-gray-900">
+                      <Check className="mt-0.5 size-4 shrink-0 text-black" aria-hidden="true" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -393,24 +376,16 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
               </div>
 
               <div className="mt-4 space-y-3">
-                <p className="flex items-center justify-between text-sm">
-                  <span className="font-semibold text-black">Gesamtpreis (inkl. MwSt.)</span>
-                  <span className="text-lg font-extrabold tabular-nums text-black">
-                    {pricing.amountFormatted}{" "}
-                    <span className="text-xs font-medium text-gray-600">{currency}</span>
-                  </span>
-                </p>
-
                 <div>
                   <label htmlFor="defoto-email" className="mb-1.5 block text-sm font-semibold text-black">
                     E-Mail-Adresse für Ihren Download
                   </label>
                   <div
-                    className={`flex items-center gap-2 rounded-xl bg-gray-100 px-4 ring-inset focus-within:ring-2 focus-within:ring-amber-400 ${
-                      emailTouched && !emailValid ? "ring-2 ring-red-500" : "ring-1 ring-gray-200"
+                    className={`flex items-center gap-2 border-2 bg-white px-3 focus-within:border-black ${
+                      emailTouched && !emailValid ? "border-red-700" : "border-gray-500"
                     }`}
                   >
-                    <Mail className="size-4 shrink-0 text-gray-500" aria-hidden="true" />
+                    <Mail className="size-4 shrink-0 text-gray-700" aria-hidden="true" />
                     <input
                       id="defoto-email"
                       type="email"
@@ -428,7 +403,7 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                   </div>
                   <p
                     id="defoto-email-hint"
-                    className={`mt-1.5 text-xs ${emailTouched && !emailValid ? "font-medium text-red-700" : "text-gray-600"}`}
+                    className={`mt-1.5 text-xs ${emailTouched && !emailValid ? "font-medium text-red-700" : "text-gray-700"}`}
                   >
                     {emailTouched && !emailValid
                       ? "Bitte geben Sie eine gültige E-Mail-Adresse ein."
@@ -437,7 +412,7 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                 </div>
 
                 {/* Pflicht-Checkbox § 356 Abs. 5 BGB */}
-                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-gray-50 p-3 text-xs leading-relaxed text-gray-700 ring-1 ring-gray-200">
+                <label className="flex cursor-pointer items-start gap-2.5 border-l-4 border-gray-900 bg-gray-100 p-3 text-xs leading-relaxed text-gray-900">
                   <input
                     id="defoto-waiver"
                     type="checkbox"
@@ -448,7 +423,7 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                       setWaiverAccepted(e.target.checked);
                       setWaiverTouched(true);
                     }}
-                    className="mt-0.5 size-4 shrink-0 accent-amber-500"
+                    className="mt-0.5 size-4 shrink-0 accent-black"
                   />
                   <span>
                     Ich stimme ausdrücklich zu, dass vor Ablauf der Widerrufsfrist mit der Bereitstellung der digitalen Bilddatei begonnen wird, und bestätige meine Kenntnis, dass mein{" "}
@@ -469,7 +444,7 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                 )}
 
                 {fullImageUrl ? (
-                  <div className="relative">
+                  <div className="relative isolate">
                     {!readyForPayment && (
                       <button
                         type="button"
@@ -483,7 +458,7 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                           }
                         }}
                         aria-label="Bitte zuerst E-Mail-Adresse eingeben und Widerrufshinweis bestätigen"
-                        className="absolute inset-0 z-10 cursor-pointer rounded-xl bg-transparent"
+                        className="absolute inset-0 z-10 cursor-not-allowed bg-transparent"
                       />
                     )}
                     <div
@@ -506,7 +481,7 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                   </p>
                 )}
 
-                <p className="flex items-center justify-center gap-1.5 text-center text-xs text-gray-600">
+                <p className="flex items-center justify-center gap-1.5 text-center text-xs text-gray-700">
                   <Lock className="size-3.5 shrink-0" aria-hidden="true" />
                   Sicher bezahlen mit PayPal oder Karte · Einmalzahlung, kein Abo
                 </p>
@@ -515,7 +490,22 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
           </div>
         ) : (
           <div className="space-y-5">
-            <h1 className="text-xl font-bold text-black sm:text-2xl">Ihr Foto ist bereit</h1>
+            <h1 className="text-xl font-bold text-black sm:text-2xl">
+              {paid.declined ? "Zahlung nicht bestätigt" : paid.pending ? "Zahlung wird geprüft" : "Ihr Foto ist bereit"}
+            </h1>
+            {paid.declined ? (
+              <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-800">
+                PayPal hat die Zahlung (Referenz <span className="font-mono">{paid.orderID}</span>) nicht bestätigt. Es wird kein Foto ausgeliefert. Bitte versuchen Sie es erneut oder kontaktieren Sie den Support.
+              </p>
+            ) : paid.pending ? (
+              <div role="status" className="flex items-start gap-2.5 rounded-xl bg-amber-50 p-4 text-sm ring-1 ring-amber-200 ring-inset">
+                <Loader2 className="mt-0.5 size-5 shrink-0 animate-spin text-amber-700" aria-hidden="true" />
+                <span>
+                  PayPal prüft Ihre Zahlung noch (Referenz <span className="font-mono">{paid.orderID}</span>), z. B. bei SEPA-Lastschrift. Sobald sie bestätigt ist, erscheint hier der Download und wir senden Ihr Foto an <strong>{paid.customerEmail}</strong>. Sie können diese Seite offen lassen.
+                </span>
+              </div>
+            ) : (
+            <>
             <div
               role="status"
               className="flex items-start gap-2.5 rounded-xl bg-amber-50 p-4 text-sm ring-1 ring-amber-200 ring-inset"
@@ -535,6 +525,11 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
               </span>
             </div>
 
+            {downloadError && (
+              <p role="alert" className="rounded-xl bg-red-50 p-3.5 text-sm text-red-800">
+                Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut oder nutzen Sie die E-Mail mit Ihrem Foto.
+              </p>
+            )}
             <div className="flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
@@ -566,6 +561,13 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                   initialHeightMm={result.height_mm}
                 />
               </div>
+            )}
+            </>
+            )}
+            {(paid.pending || paid.declined) && (
+              <Link href={UPLOAD_HREF} className={btnSecondary}>
+                <RotateCcw className="size-5" aria-hidden="true" /> Weiteres Foto erstellen
+              </Link>
             )}
           </div>
         )}

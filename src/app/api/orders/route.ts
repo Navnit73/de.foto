@@ -3,11 +3,15 @@ import crypto from "crypto";
 import { z } from "zod";
 import { getStandardPricing } from "@/lib/pricing";
 import { isSupportedCurrency, resolveCurrencyFromHeaders } from "@/lib/currency";
-import { isMailConfigured, MAIL_TO, sendMail } from "@/lib/mail";
-import { adminOrderEmail, customerOrderEmail } from "@/lib/order-emails";
-import { insertOrderOnce, isDbConfigured, updateOrderMail, type OrderRecord } from "@/lib/orders";
+import { completePendingOrder, sendOrderMails } from "@/lib/order-delivery";
+import {
+  applyLatestPayPalStatus,
+  insertOrderOnce,
+  isDbConfigured,
+  updateOrderMail,
+  type OrderRecord,
+} from "@/lib/orders";
 import { verifyPayPalOrder } from "@/lib/paypal-verify";
-import { SUPPORT_EMAIL } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -51,7 +55,7 @@ function isAllowedImageUrl(raw: string): boolean {
 }
 
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 8;
+const MAX_PER_WINDOW = 30; // zahlende Kunden hinter gemeinsamer IP (CGNAT/Büro) nicht aussperren
 const hits = new Map<string, number[]>();
 function rateLimited(key: string): boolean {
   const now = Date.now();
@@ -109,15 +113,20 @@ export async function POST(req: NextRequest) {
     ? getStandardPricing(d.currency).amountInSubunits
     : -1;
   const priceMatches = expected === d.amount;
+  if (expected < 0) {
+    return NextResponse.json({ ok: false, error: "Nicht unterstützte Währung." }, { status: 422 });
+  }
 
+  // Serverseitig gegen den echten Preis prüfen — niemals gegen den vom Client gesendeten Betrag.
   const verification = await verifyPayPalOrder(d.orderID, {
-    value: (d.amount / 100).toFixed(2),
+    value: (expected / 100).toFixed(2),
     currency: d.currency,
+    customId: d.resultId,
   });
 
   const base: Omit<OrderRecord, "createdAt" | "updatedAt" | "mail"> = {
     orderId: d.orderID,
-    status: "paid",
+    status: verification.status === "pending" ? "pending" : "paid",
     verification: verification.status,
     ...(verification.note ? { verificationNote: verification.note } : {}),
     plan: "standard",
@@ -150,6 +159,8 @@ export async function POST(req: NextRequest) {
     updatedAt: now,
   };
 
+  const isPending = verification.status === "pending";
+  const deliverable = verification.status !== "verification_failed" && !isPending;
   let firstTime = true;
   let dbSaved = false;
   if (isDbConfigured()) {
@@ -158,36 +169,32 @@ export async function POST(req: NextRequest) {
       firstTime = res.inserted;
       dbSaved = true;
       if (!res.inserted && res.existing) {
-        return NextResponse.json({
-          ok: true,
-          duplicate: true,
-          emailed: res.existing.mail?.customer === "sent",
-        });
+        if (res.existing.status === "pending") {
+          const done = await completePendingOrder(d.orderID).catch(() => null);
+          return NextResponse.json({
+            ok: true,
+            duplicate: true,
+            pending: done ? done.status === "pending" : true,
+            emailed: done?.mail?.customer === "sent",
+          });
+        }
+        const alreadySent = res.existing.mail?.customer === "sent";
+        // E-Mail-Zustellung nur erneut versuchen, wenn sie zuvor scheiterte und die Adresse identisch ist.
+        const retryMail = !alreadySent && deliverable && res.existing.customerEmail === d.email;
+        if (!retryMail) {
+          return NextResponse.json({ ok: true, duplicate: true, emailed: alreadySent });
+        }
+        firstTime = true;
       }
     } catch (err) {
       console.error("[orders] DB save failed:", err instanceof Error ? err.message : err);
     }
   }
 
-  const mail: OrderRecord["mail"] = { customer: "skipped", admin: "skipped" };
-  if (firstTime && isMailConfigured()) {
-    const replyTo = SUPPORT_EMAIL || MAIL_TO();
-    const [c, a] = await Promise.allSettled([
-      sendMail({ to: d.email, replyTo, ...customerOrderEmail(record) }),
-      MAIL_TO()
-        ? sendMail({ to: MAIL_TO(), replyTo: d.email, ...adminOrderEmail(record) })
-        : Promise.reject(new Error("MAIL_TO empty")),
-    ]);
-    mail.customer = c.status === "fulfilled" ? "sent" : "failed";
-    mail.admin = a.status === "fulfilled" ? "sent" : "failed";
-    const errors = [c, a]
-      .filter((r): r is PromiseRejectedResult => r.status === "rejected")
-      .map((r) => (r.reason instanceof Error ? r.reason.message : String(r.reason)));
-    if (errors.length) {
-      mail.error = errors.join(" | ").slice(0, 500);
-      console.error("[orders] mail error:", mail.error);
-    }
-  }
+  const mail: OrderRecord["mail"] =
+    firstTime && deliverable
+      ? await sendOrderMails(record)
+      : { customer: "skipped", admin: "skipped" };
 
   if (dbSaved) {
     try {
@@ -197,5 +204,19 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  if (isPending) {
+    if (dbSaved) await applyLatestPayPalStatus(d.orderID).catch(() => null);
+    return NextResponse.json({ ok: true, pending: true, emailed: false, saved: dbSaved });
+  }
+
+  if (!deliverable) {
+    console.error("[orders] verification failed:", d.orderID, verification.note);
+    return NextResponse.json(
+      { ok: false, error: "Zahlung konnte nicht verifiziert werden.", saved: dbSaved },
+      { status: 402 }
+    );
+  }
+
+  if (dbSaved) await applyLatestPayPalStatus(d.orderID).catch(() => null);
   return NextResponse.json({ ok: true, emailed: mail.customer === "sent", saved: dbSaved });
 }
