@@ -1,6 +1,6 @@
 /**
  * Client-Hilfsfunktionen für Upload an /api/passport-photo, Browser-Speicherung
- * für /vorschau/[id] sowie exakten Pixel-/KB-Portal-Export.
+ * fürR /vorschau/[id] sowie exakten Pixel-/KB-Portal-Export.
  */
 
 import type { PassportProcessResult } from "@/lib/passport-api";
