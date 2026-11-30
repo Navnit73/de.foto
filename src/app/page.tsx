@@ -20,6 +20,8 @@ import JsonLd from "@/components/JsonLd";
 import Section, { AnswerBox, InfoTable } from "@/components/Section";
 import HomeDocumentSelector from "@/components/widgets/HomeDocumentSelector";
 import BehoerdenAmpel from "@/components/widgets/BehoerdenAmpel";
+import ExamplePhotoDiagram from "@/components/ExamplePhotoDiagram";
+import { EXAMPLE_PHOTOS } from "@/lib/example-photos";
 import { LAST_REVIEWED, SITE_NAME } from "@/lib/site";
 
 const PAGE_TITLE = "Passfoto online erstellen — Führerschein, Visum, eGK & DACH (2026)";
@@ -130,19 +132,22 @@ const INFANT_RULES = {
 
 const EXAMPLES = [
   {
-    title: "Wohnungs-Hintergrund entfernt & ausgerichtet",
-    before: "/images/user-before-selfie.jpg",
-    after: "/images/user-portrait-1.jpg",
+    title: "Biometrisches Passfoto (35 × 45 mm)",
+    caption: "Führerschein, Österreich-Pass & Behörden",
+    src: EXAMPLE_PHOTOS.biometrisch.src,
+    alt: EXAMPLE_PHOTOS.biometrisch.alt,
   },
   {
-    title: "Führerschein & Behörden-Norm 35×45 mm",
-    before: "/images/user-before-selfie.jpg",
-    after: "/images/user-portrait-2.jpg",
+    title: "Schweiz & DACH-Norm (35 × 45 mm)",
+    caption: "Führerausweis, SwissPass & Krankenkasse",
+    src: EXAMPLE_PHOTOS.schweiz.src,
+    alt: EXAMPLE_PHOTOS.schweiz.alt,
   },
   {
-    title: "Visum-Standard mit reinweißem Hintergrund",
-    before: "/images/user-before-selfie.jpg",
-    after: "/images/user-portrait-3.jpg",
+    title: "US-Visum (DS-160 · 2 × 2 Zoll)",
+    caption: "Quadratisches 51×51-mm-Format ohne Brille",
+    src: EXAMPLE_PHOTOS.usa.src,
+    alt: EXAMPLE_PHOTOS.usa.alt,
   },
 ];
 
@@ -312,28 +317,13 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* Echtes Nutzer-Beispiel im Biometrie-Rahmen */}
-            <figure className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px]">
-              <div className="rounded-3xl bg-white p-3 ring-1 ring-gray-200">
-                <div className="relative overflow-hidden rounded-2xl bg-gray-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/user-portrait-1.jpg"
-                    alt="Biometrisches Passfoto Beispiel: 35 × 45 mm mit hellem Hintergrund und Hilfslinien"
-                    className="aspect-[7/9] h-auto w-full object-cover object-top"
-                  />
-                  {/* Dezente Biometrie-Hilfslinien */}
-                  <div className="pointer-events-none absolute inset-0">
-                    <div className="absolute inset-x-0 top-[10%] border-t border-dashed border-amber-500/85" />
-                    <div className="absolute inset-x-0 top-[44%] border-t border-dashed border-black/45" />
-                    <div className="absolute inset-x-0 top-[81%] border-t border-dashed border-amber-500/85" />
-                  </div>
-                </div>
-                <figcaption className="mt-2.5 flex items-center justify-between px-1 text-xs font-medium text-gray-600">
-                  <span>35 × 45 mm · Kopfhöhe 32–36 mm</span>
-                  <span className="font-semibold text-amber-700">Normgeprüft</span>
-                </figcaption>
-              </div>
+            {/* Nahtlos integriertes biometrisches Beispielbild */}
+            <figure className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px]">
+              <ExamplePhotoDiagram
+                src={EXAMPLE_PHOTOS.biometrisch.src}
+                alt={EXAMPLE_PHOTOS.biometrisch.alt}
+                cardInset={EXAMPLE_PHOTOS.biometrisch.cardInset}
+              />
             </figure>
           </div>
         </section>
@@ -423,33 +413,17 @@ export default function HomePage() {
         <Section
           id="beispiele"
           eyebrow="Beispiele"
-          title="Vorher und nachher: echte Beispiele"
-          subtitle="So wird aus einem einfachen Smartphone-Foto zu Hause ein normgerechtes Pass- oder Visumfoto."
+          title="Geprüfte Beispiele nach Norm"
+          subtitle="Exakte Proportionen, sauber freigestellter Hintergrund und geprüfte Kopf- sowie Augenmaße für DACH und internationale Visa."
         >
           <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
             {EXAMPLES.map((ex) => (
-              <li key={ex.title} className="rounded-2xl bg-white p-3 ring-1 ring-gray-200">
-                <div className="grid grid-cols-2 gap-2">
-                  <figure>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={ex.before}
-                      alt={`Vorher: Originalfoto zu Hause – ${ex.title}`}
-                      className="aspect-[7/9] h-auto w-full rounded-xl bg-gray-100 object-cover"
-                    />
-                    <figcaption className="mt-1.5 text-center text-xs text-gray-500">Vorher</figcaption>
-                  </figure>
-                  <figure>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={ex.after}
-                      alt={`Nachher: Biometrisches Foto – ${ex.title}`}
-                      className="aspect-[7/9] h-auto w-full rounded-xl bg-gray-100 object-cover object-top ring-2 ring-amber-400"
-                    />
-                    <figcaption className="mt-1.5 text-center text-xs font-semibold text-amber-700">Nachher</figcaption>
-                  </figure>
+              <li key={ex.title} className="flex flex-col rounded-2xl bg-gray-100 p-4 sm:p-5">
+                <div className="flex aspect-square items-center justify-center">
+                  <ExamplePhotoDiagram src={ex.src} alt={ex.alt} />
                 </div>
-                <h3 className="mt-3 px-1 pb-1 text-base font-bold text-black">{ex.title}</h3>
+                <h3 className="mt-3 text-base font-bold text-black">{ex.title}</h3>
+                <p className="mt-1 text-sm text-gray-600">{ex.caption}</p>
               </li>
             ))}
           </ul>

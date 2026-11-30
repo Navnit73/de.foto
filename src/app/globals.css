@@ -110,11 +110,14 @@ body {
   outline-offset: 2px;
 }
 
-:focus-visible {
-  outline: 2px solid #d97706;
-  outline-offset: 2px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid #d97706;
+    outline-offset: 2px;
+  }
 }
 
+.no-focus-outline:focus,
 .no-focus-outline:focus-visible {
   outline: none;
 }

@@ -137,7 +137,7 @@ export default function WiderrufForm() {
             placeholder="z. B. 8AB12345CD678901E"
             value={orderId}
             onChange={(e) => setOrderId(e.target.value)}
-            className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-black focus:border-amber-500"
+            className="no-focus-outline min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-black focus:border-amber-500 focus:ring-2 focus:ring-amber-400/35"
           />
         </div>
         <div>
@@ -152,7 +152,7 @@ export default function WiderrufForm() {
             placeholder="Max Mustermann"
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
-            className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-black focus:border-amber-500"
+            className="no-focus-outline min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-black focus:border-amber-500 focus:ring-2 focus:ring-amber-400/35"
           />
         </div>
       </div>
@@ -169,7 +169,7 @@ export default function WiderrufForm() {
           placeholder="name@beispiel.de"
           value={customerEmail}
           onChange={(e) => setCustomerEmail(e.target.value)}
-          className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-black focus:border-amber-500"
+          className="no-focus-outline min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-black focus:border-amber-500 focus:ring-2 focus:ring-amber-400/35"
         />
       </div>
 
@@ -182,7 +182,7 @@ export default function WiderrufForm() {
           rows={2}
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-black focus:border-amber-500"
+          className="no-focus-outline w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-black focus:border-amber-500 focus:ring-2 focus:ring-amber-400/35"
         />
       </div>
 

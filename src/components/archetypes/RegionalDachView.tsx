@@ -8,6 +8,7 @@ import Section from "@/components/Section";
 import PhotoStudioUploader from "@/components/PhotoStudioUploader";
 import FaqAccordion, { type FaqItem } from "@/components/widgets/FaqAccordion";
 import { getDocumentById } from "@/config/dach-documents";
+import { EXAMPLE_PHOTOS } from "@/lib/example-photos";
 import { LAST_REVIEWED } from "@/lib/site";
 
 function formatSplitHeading(h1: string) {
@@ -110,8 +111,12 @@ export default function RegionalDachView({ data }: { data: RegionalDachPageConfi
             "DSGVO- & nDSG-konform",
             "Inkl. 10×15-cm-Druckbogen",
           ]}
-          imageSrc={data.country === "CH" ? "/images/user-portrait-2.jpg" : "/images/user-portrait-1.jpg"}
-          imageAlt={`Biometrisches Foto-Beispiel für ${data.breadcrumbLabel}`}
+          imageSrc={data.country === "CH" ? EXAMPLE_PHOTOS.schweiz.src : EXAMPLE_PHOTOS.biometrisch.src}
+          imageAlt={
+            data.country === "CH"
+              ? EXAMPLE_PHOTOS.schweiz.alt
+              : `Biometrisches Passfoto-Beispiel im Format ${doc.sizeLabel} für ${data.breadcrumbLabel}`
+          }
           captionLeft={`${doc.sizeLabel} · ${doc.pixelLabel}`}
         />
 

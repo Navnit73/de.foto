@@ -8,13 +8,23 @@ import Section from "@/components/Section";
 import PhotoStudioUploader from "@/components/PhotoStudioUploader";
 import FaqAccordion, { type FaqItem } from "@/components/widgets/FaqAccordion";
 import { getDocumentById } from "@/config/dach-documents";
+import { EXAMPLE_PHOTOS } from "@/lib/example-photos";
 import { LAST_REVIEWED } from "@/lib/site";
 
-const HERO_PORTRAITS = [
-  "/images/user-portrait-2.jpg",
-  "/images/user-portrait-3.jpg",
-  "/images/user-portrait-4.jpg",
-] as const;
+const VISA_HERO_PHOTOS: Record<string, { src: string; alt: string }> = {
+  usa: EXAMPLE_PHOTOS.usa,
+  grossbritannien: EXAMPLE_PHOTOS.biometrisch,
+  indien: EXAMPLE_PHOTOS.indien,
+  china: EXAMPLE_PHOTOS.china,
+  russland: EXAMPLE_PHOTOS.kanada,
+  "saudi-arabien": EXAMPLE_PHOTOS.saudi,
+  neuseeland: EXAMPLE_PHOTOS.neuseeland,
+  kanada: EXAMPLE_PHOTOS.kanada,
+  australien: EXAMPLE_PHOTOS.australien,
+  japan: EXAMPLE_PHOTOS.australien,
+  tuerkei: EXAMPLE_PHOTOS.tuerkei,
+  schengen: EXAMPLE_PHOTOS.kanada,
+};
 
 function formatSplitHeading(h1: string) {
   for (const sep of [" – ", " — ", ": "]) {
@@ -53,7 +63,7 @@ export interface VisaPageConfig {
 
 export default function VisaPortalStudioView({ data }: { data: VisaPageConfig }) {
   const doc = getDocumentById(data.documentId);
-  const portraitSrc = HERO_PORTRAITS[data.slug.length % HERO_PORTRAITS.length];
+  const heroPhoto = VISA_HERO_PHOTOS[data.slug] || EXAMPLE_PHOTOS.usa;
 
   return (
     <>
@@ -98,8 +108,22 @@ export default function VisaPortalStudioView({ data }: { data: VisaPageConfig })
             doc.pixelLabel,
             "Inkl. 10×15-cm-Druckbogen",
           ]}
-          imageSrc={portraitSrc}
-          imageAlt={`Biometrisches Visumfoto-Beispiel für ${data.countryName} (${doc.sizeLabel})`}
+          imageSrc={heroPhoto.src}
+          imageAlt={
+            data.slug in
+            {
+              usa: 1,
+              indien: 1,
+              australien: 1,
+              kanada: 1,
+              china: 1,
+              "saudi-arabien": 1,
+              neuseeland: 1,
+              tuerkei: 1,
+            }
+              ? heroPhoto.alt
+              : `Biometrisches Visumfoto-Beispiel für ${data.countryName} (${doc.sizeLabel}) vor weißem Hintergrund`
+          }
           captionLeft={`${doc.sizeLabel} · ${doc.pixelLabel}`}
         />
 

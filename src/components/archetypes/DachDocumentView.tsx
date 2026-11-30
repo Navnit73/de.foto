@@ -11,13 +11,18 @@ import UmtauschfristRechner from "@/components/widgets/UmtauschfristRechner";
 import KrankenkassenTabs from "@/components/widgets/KrankenkassenTabs";
 import QrEntscheidungsbaum from "@/components/widgets/QrEntscheidungsbaum";
 import { getDocumentById } from "@/config/dach-documents";
+import { EXAMPLE_PHOTOS } from "@/lib/example-photos";
 import { LAST_REVIEWED, SITE_NAME } from "@/lib/site";
 
-const DACH_PORTRAITS = [
-  "/images/user-portrait-1.jpg",
-  "/images/user-portrait-4.jpg",
-  "/images/user-portrait-2.jpg",
-] as const;
+const DACH_DOC_PHOTOS: Record<string, { src: string; alt: string }> = {
+  "fuehrerschein-de": EXAMPLE_PHOTOS.biometrisch,
+  "internationaler-fuehrerschein-de": EXAMPLE_PHOTOS.kanada,
+  "gesundheitskarte-de": EXAMPLE_PHOTOS.schweiz,
+  "baby-passfoto": EXAMPLE_PHOTOS.baby,
+  "schwerbehindertenausweis-de": EXAMPLE_PHOTOS.kanada,
+  "bewerbungsfoto-de": EXAMPLE_PHOTOS.australien,
+  "biometrisch-35x45": EXAMPLE_PHOTOS.biometrisch,
+};
 
 function formatSplitHeading(h1: string) {
   for (const sep of [" – ", " — ", ": "]) {
@@ -83,7 +88,10 @@ const BABY_AGES = [
 
 export default function DachDocumentView({ data }: { data: DachDocumentPageConfig }) {
   const doc = getDocumentById(data.documentId);
-  const portraitSrc = DACH_PORTRAITS[data.documentId.length % DACH_PORTRAITS.length];
+  const heroPhoto =
+    data.path === "/digitales-passfoto"
+      ? EXAMPLE_PHOTOS.biometrisch
+      : DACH_DOC_PHOTOS[data.documentId] || EXAMPLE_PHOTOS.biometrisch;
 
   return (
     <>
@@ -126,8 +134,12 @@ export default function DachDocumentView({ data }: { data: DachDocumentPageConfi
             "DSGVO- & nDSG-konform",
             "Inkl. 10×15-cm- & DIN-A4-Bogen",
           ]}
-          imageSrc={portraitSrc}
-          imageAlt={`Biometrisches Foto-Beispiel für ${data.breadcrumbLabel} (${doc.sizeLabel})`}
+          imageSrc={heroPhoto.src}
+          imageAlt={
+            data.documentId === "baby-passfoto"
+              ? heroPhoto.alt
+              : `Biometrisches Foto-Beispiel für ${data.breadcrumbLabel} (${doc.sizeLabel}) vor weißem Hintergrund`
+          }
           captionLeft={`${doc.sizeLabel} · ${doc.pixelLabel}`}
         />
 

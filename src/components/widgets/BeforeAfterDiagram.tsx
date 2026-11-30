@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
+import { EXAMPLE_PHOTOS } from "@/lib/example-photos";
 
 export default function BeforeAfterDiagram() {
   const [split, setSplit] = useState(50);
 
   return (
-    <div className="rounded-3xl bg-white p-5 ring-1 ring-gray-200 sm:p-6">
+    <div className="rounded-3xl bg-gray-50 p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-amber-700 uppercase">
@@ -23,27 +24,22 @@ export default function BeforeAfterDiagram() {
         </span>
       </div>
 
-      <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 select-none">
-        {/* Rechte Seite: Real user portrait (Nachher) */}
+      <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden bg-gray-50 select-none">
+        {/* Rechte Seite: Nachher */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute rounded-xl bg-white"
+          style={EXAMPLE_PHOTOS.biometrisch.cardInset}
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/user-portrait-1.jpg"
-          alt="Kalibriertes biometrisches Passfoto (Nachher)"
-          className="absolute inset-0 size-full object-cover object-top"
+          src={EXAMPLE_PHOTOS.biometrisch.src}
+          alt={EXAMPLE_PHOTOS.biometrisch.alt}
+          className="relative z-0 block size-full object-contain mix-blend-multiply"
           draggable={false}
         />
 
-        {/* Dezente Biometrie-Hilfslinien über Nachher */}
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-x-0 top-[10%] border-t border-dashed border-amber-500/85" />
-          <div className="absolute inset-x-0 top-[44%] border-t border-dashed border-black/50" />
-          <div className="absolute inset-x-0 top-[80%] border-t border-dashed border-amber-500/85" />
-          <span className="absolute right-2.5 bottom-2.5 rounded-full bg-amber-400 px-2.5 py-1 font-mono text-[10px] font-bold text-black shadow">
-            NACHHER · 35×45 mm
-          </span>
-        </div>
-
-        {/* Linke Seite: Real user selfie before background removal */}
+        {/* Linke Seite: Originalfoto vor Hintergrundentfernung */}
         <div
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
@@ -55,17 +51,14 @@ export default function BeforeAfterDiagram() {
             className="size-full object-cover object-center"
             draggable={false}
           />
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-black/85 px-2.5 py-1 font-mono text-[10px] font-bold text-white">
-            VORHER · Rohfoto
-          </span>
         </div>
 
         {/* Trennlinie */}
         <div
-          className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-500 shadow"
+          className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-500"
           style={{ left: `${split}%` }}
         >
-          <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-amber-400 px-2.5 py-1 font-mono text-[11px] font-bold text-black shadow-md">
+          <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400 px-2.5 py-1 font-mono text-[11px] font-bold text-black">
             ↔
           </span>
         </div>

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowDown, Lock, Printer, ShieldCheck } from "lucide-react";
+import ExamplePhotoDiagram from "@/components/ExamplePhotoDiagram";
+import { EXAMPLE_PHOTOS } from "@/lib/example-photos";
 
 export interface BreadcrumbItem {
   label: string;
@@ -43,10 +45,8 @@ export default function LandingHero({
   priceText,
   swissSpelling = false,
   features,
-  imageSrc = "/images/user-portrait-2.jpg",
+  imageSrc = EXAMPLE_PHOTOS.biometrisch.src,
   imageAlt,
-  captionLeft,
-  captionRight = "Normgeprüft",
 }: LandingHeroProps) {
   const defaultFeatures: [string, string, string] = [
     "Geprüft nach ICAO Doc 9303",
@@ -147,26 +147,8 @@ export default function LandingHero({
             </ul>
           </div>
 
-          <figure className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px]">
-            <div className="rounded-3xl bg-white p-3 ring-1 ring-gray-200">
-              <div className="relative overflow-hidden rounded-2xl bg-gray-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={imageSrc}
-                  alt={imageAlt}
-                  className="aspect-[7/9] h-auto w-full object-cover object-top"
-                />
-                <div className="pointer-events-none absolute inset-0">
-                  <div className="absolute inset-x-0 top-[10%] border-t border-dashed border-amber-500/85" />
-                  <div className="absolute inset-x-0 top-[44%] border-t border-dashed border-black/45" />
-                  <div className="absolute inset-x-0 top-[81%] border-t border-dashed border-amber-500/85" />
-                </div>
-              </div>
-              <figcaption className="mt-2.5 flex items-center justify-between gap-2 px-1 text-xs font-medium text-gray-600">
-                <span className="truncate">{captionLeft}</span>
-                <span className="shrink-0 font-semibold text-amber-700">{captionRight}</span>
-              </figcaption>
-            </div>
+          <figure className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px]">
+            <ExamplePhotoDiagram src={imageSrc} alt={imageAlt} />
           </figure>
         </div>
       </div>

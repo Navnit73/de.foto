@@ -124,7 +124,7 @@ export default function UmtauschfristRechner() {
                 id="fs-issue-year"
                 value={issueYear}
                 onChange={(e) => setIssueYear(e.target.value)}
-                className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500"
+                className="no-focus-outline min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500 focus:ring-2 focus:ring-amber-400/35"
               >
                 <option value="1999-2001">1999 – 2001</option>
                 <option value="2002-2004">2002 – 2004 (Aktuelle Frist)</option>
@@ -146,7 +146,7 @@ export default function UmtauschfristRechner() {
                 id="fs-birth"
                 value={birthGroup}
                 onChange={(e) => setBirthGroup(e.target.value)}
-                className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500"
+                className="no-focus-outline min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500 focus:ring-2 focus:ring-amber-400/35"
               >
                 <option value="1971+">1953 oder später</option>
                 <option value="vor-1953">Vor 1953 geboren</option>

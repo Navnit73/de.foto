@@ -9,7 +9,7 @@ export interface DachDocumentPreset {
   id: string;
   label: string;
   shortLabel: string;
-  category: "dach-dokument" | "visum" | "oesterreich-schweiz" | "alltag";
+  category: "dach-dokument" | "visum" | "oesterreich-schweiz" | "alltag" | "weltweit";
   regionTag: "DE" | "AT" | "CH" | "DACH" | "INTL";
   /** Verifizierter Ländercode für die Foto-Verarbeitungs-API. */
   apiCountryCode: string;
@@ -33,6 +33,8 @@ export interface DachDocumentPreset {
   routePath: string;
   officialSourceName: string;
   officialSourceUrl: string;
+  /** Zusätzliche Suchbegriffe (englischer Ländername, ISO-Code, Abkürzungen). */
+  searchKeywords?: string;
 }
 
 export const DACH_DOCUMENTS: DachDocumentPreset[] = [
@@ -59,6 +61,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     routePath: "/fuehrerschein-foto",
     officialSourceName: "Bundesregierung – Führerschein-Umtausch",
     officialSourceUrl: "https://www.bundesregierung.de/breg-de/aktuelles/fuehrerschein-umtausch-1842574",
+    searchKeywords: "Germany Deutschland Führerschein DE 35x45 413x531",
   },
   {
     id: "internationaler-fuehrerschein-de",
@@ -132,6 +135,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     routePath: "/oesterreich/passfoto",
     officialSourceName: "oesterreich.gv.at – Passbildkriterien",
     officialSourceUrl: "https://www.oesterreich.gv.at/themen/persoenliche_dokumente_und_bestaetigungen/reisepass/Seite.020500.html",
+    searchKeywords: "Austria Österreich Passbild Reisepass AT 35x45 413x531",
   },
   {
     id: "schweiz-fuehrerausweis",
@@ -156,6 +160,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     routePath: "/schweiz/fuehrerausweis-foto",
     officialSourceName: "fedpol (admin.ch) – Fotomustertafel",
     officialSourceUrl: "https://www.fedpol.admin.ch/",
+    searchKeywords: "Switzerland Schweiz CHE CH Führerausweis Passfoto 35x45 413x531",
   },
   {
     id: "schweiz-swisspass",
@@ -610,17 +615,121 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     routePath: "/biometrisches-passbild",
     officialSourceName: "BMI – Fotomustertafel & Biometrie",
     officialSourceUrl: "https://www.personalausweisportal.de/Webs/PA/DE/buergerinnen-und-buerger/der-personalausweis/biometrisches-passbild/biometrisches-passbild-node.html",
+    searchKeywords: "Germany Deutschland Passfoto Passbild 35x45 413x531",
   },
 ];
 
+interface WorldPassportSeed {
+  code: string;
+  nameDe: string;
+  nameEn: string;
+  widthPx: number;
+  heightPx: number;
+  widthMm: number;
+  heightMm: number;
+  note?: string;
+}
+
+const WORLD_PASSPORT_SEEDS: WorldPassportSeed[] = [
+  { code: "DZ", nameDe: "Algerien", nameEn: "Algeria", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "AR", nameDe: "Argentinien", nameEn: "Argentina", widthPx: 945, heightPx: 945, widthMm: 40, heightMm: 40 },
+  { code: "AU", nameDe: "Australien (Reisepass)", nameEn: "Australia Passport", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "BH", nameDe: "Bahrain", nameEn: "Bahrain", widthPx: 945, heightPx: 1417, widthMm: 40, heightMm: 60 },
+  { code: "BE", nameDe: "Belgien", nameEn: "Belgium", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "BT", nameDe: "Bhutan", nameEn: "Bhutan", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "BR-3*4", nameDe: "Brasilien (Foto 3×4 cm)", nameEn: "Brazil Foto-3x4", widthPx: 354, heightPx: 472, widthMm: 30, heightMm: 40 },
+  { code: "BR", nameDe: "Brasilien (Reisepass 5×7 cm)", nameEn: "Brazil Passport", widthPx: 591, heightPx: 827, widthMm: 50, heightMm: 70 },
+  { code: "BG", nameDe: "Bulgarien", nameEn: "Bulgaria", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "CN", nameDe: "China (Reisepass)", nameEn: "China Passport", widthPx: 420, heightPx: 560, widthMm: 33, heightMm: 48 },
+  { code: "DK", nameDe: "Dänemark", nameEn: "Denmark", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "EE", nameDe: "Estland", nameEn: "Estonia", widthPx: 1300, heightPx: 1600, widthMm: 40, heightMm: 50 },
+  { code: "FI", nameDe: "Finnland", nameEn: "Finland", widthPx: 500, heightPx: 653, widthMm: 36, heightMm: 47 },
+  { code: "FR", nameDe: "Frankreich", nameEn: "France", widthPx: 630, heightPx: 810, widthMm: 35, heightMm: 45 },
+  { code: "GR", nameDe: "Griechenland", nameEn: "Greece", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "GB", nameDe: "Großbritannien (Reisepass)", nameEn: "United Kingdom Passport UK", widthPx: 600, heightPx: 750, widthMm: 35, heightMm: 45 },
+  { code: "HK", nameDe: "Hongkong", nameEn: "Hong Kong", widthPx: 1280, heightPx: 1600, widthMm: 40, heightMm: 50 },
+  { code: "IN", nameDe: "Indien (Reisepass)", nameEn: "India Passport", widthPx: 630, heightPx: 810, widthMm: 35, heightMm: 45 },
+  { code: "ID", nameDe: "Indonesien", nameEn: "Indonesia", widthPx: 400, heightPx: 600, widthMm: 38, heightMm: 57 },
+  { code: "IQ", nameDe: "Irak", nameEn: "Iraq", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "IR", nameDe: "Iran", nameEn: "Iran", widthPx: 600, heightPx: 400, widthMm: 60, heightMm: 40 },
+  { code: "IE", nameDe: "Irland", nameEn: "Ireland", widthPx: 715, heightPx: 951, widthMm: 35, heightMm: 45 },
+  { code: "IS", nameDe: "Island", nameEn: "Iceland", widthPx: 827, heightPx: 1063, widthMm: 35, heightMm: 45 },
+  { code: "IT", nameDe: "Italien", nameEn: "Italy", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "JP", nameDe: "Japan (Reisepass 35×45 mm)", nameEn: "Japan Passport", widthPx: 827, heightPx: 1063, widthMm: 35, heightMm: 45 },
+  { code: "CA", nameDe: "Kanada (Reisepass 50×70 mm)", nameEn: "Canada Passport", widthPx: 1200, heightPx: 1680, widthMm: 50, heightMm: 70 },
+  { code: "KZ", nameDe: "Kasachstan", nameEn: "Kazakhstan", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "CO", nameDe: "Kolumbien", nameEn: "Colombia", widthPx: 709, heightPx: 945, widthMm: 30, heightMm: 40 },
+  { code: "HR", nameDe: "Kroatien", nameEn: "Croatia", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "LV", nameDe: "Lettland", nameEn: "Latvia", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "LT", nameDe: "Litauen", nameEn: "Lithuania", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "LU", nameDe: "Luxemburg", nameEn: "Luxembourg", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "MW", nameDe: "Malawi", nameEn: "Malawi", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "MY", nameDe: "Malaysia", nameEn: "Malaysia", widthPx: 827, heightPx: 1181, widthMm: 35, heightMm: 50 },
+  { code: "MT", nameDe: "Malta", nameEn: "Malta", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "MX", nameDe: "Mexiko", nameEn: "Mexico", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "NP", nameDe: "Nepal", nameEn: "Nepal", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "NZ", nameDe: "Neuseeland (Reisepass)", nameEn: "New Zealand Passport", widthPx: 900, heightPx: 1200, widthMm: 35, heightMm: 45 },
+  { code: "NL", nameDe: "Niederlande", nameEn: "Netherlands Holland", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "NI", nameDe: "Nigeria", nameEn: "Nigeria", widthPx: 600, heightPx: 800, widthMm: 45, heightMm: 60 },
+  { code: "NO", nameDe: "Norwegen", nameEn: "Norway", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "PER", nameDe: "Peru", nameEn: "Peru", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "PH", nameDe: "Philippinen", nameEn: "Philippines", widthPx: 827, heightPx: 1063, widthMm: 35, heightMm: 45 },
+  { code: "PL", nameDe: "Polen", nameEn: "Poland", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "PT", nameDe: "Portugal", nameEn: "Portugal", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "RO", nameDe: "Rumänien", nameEn: "Romania", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "EU", nameDe: "Schengen-Raum (Pass & Visum)", nameEn: "Schengen Area EU", widthPx: 630, heightPx: 810, widthMm: 35, heightMm: 45 },
+  { code: "SE", nameDe: "Schweden", nameEn: "Sweden", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "SG", nameDe: "Singapur", nameEn: "Singapore", widthPx: 400, heightPx: 514, widthMm: 35, heightMm: 45 },
+  { code: "SK", nameDe: "Slowakei", nameEn: "Slovakia", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "SI", nameDe: "Slowenien", nameEn: "Slovenia", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "ES", nameDe: "Spanien", nameEn: "Spain", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "LK", nameDe: "Sri Lanka", nameEn: "Sri Lanka", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "ZA", nameDe: "Südafrika", nameEn: "South Africa", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "KR", nameDe: "Südkorea", nameEn: "South Korea", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "TJ", nameDe: "Tadschikistan", nameEn: "Tajikistan", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "TH", nameDe: "Thailand", nameEn: "Thailand", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "CZ", nameDe: "Tschechien", nameEn: "Czechia Czech Republic", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "TR", nameDe: "Türkei (Reisepass 50×60 mm)", nameEn: "Turkey Passport", widthPx: 591, heightPx: 709, widthMm: 50, heightMm: 60 },
+  { code: "HU", nameDe: "Ungarn", nameEn: "Hungary", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+  { code: "US", nameDe: "USA (Reisepass 51×51 mm)", nameEn: "United States Passport", widthPx: 600, heightPx: 600, widthMm: 51, heightMm: 51 },
+  { code: "AE", nameDe: "Vereinigte Arabische Emirate (VAE)", nameEn: "United Arab Emirates UAE Dubai", widthPx: 413, heightPx: 531, widthMm: 35, heightMm: 45 },
+];
+
+export const WORLD_PASSPORT_PRESETS: DachDocumentPreset[] = WORLD_PASSPORT_SEEDS.map((s) => ({
+  id: `land-${s.code.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+  label: `${s.nameDe} · Passfoto`,
+  shortLabel: s.nameDe,
+  category: "weltweit",
+  regionTag: "INTL",
+  apiCountryCode: s.code,
+  apiDocumentType: "passport",
+  widthMm: s.widthMm,
+  heightMm: s.heightMm,
+  sizeLabel: `${s.widthMm} × ${s.heightMm} mm`,
+  targetWidthPx: s.widthPx,
+  targetHeightPx: s.heightPx,
+  pixelLabel: `${s.widthPx} × ${s.heightPx} px`,
+  fileSizeLabel: `JPEG (${s.widthPx} × ${s.heightPx} px) + 10×15-cm-Druckbogen`,
+  backgroundNote: "Einfarbig heller, neutraler Hintergrund ohne Schatten",
+  glassesRule: "Ohne Reflexion, möglichst ohne Brille",
+  acceptanceStatus: "erlaubt",
+  acceptanceNote: `Exaktes Pass- und Dokumentenformat für ${s.nameDe} (${s.widthPx} × ${s.heightPx} px).`,
+  routePath: "/biometrisches-passbild",
+  officialSourceName: "ICAO Doc 9303",
+  officialSourceUrl: "https://www.icao.int/",
+  searchKeywords: `${s.nameDe} ${s.nameEn} ${s.code} ${s.widthPx}x${s.heightPx} ${s.widthMm}x${s.heightMm}`,
+}));
+
+export const ALL_DOCUMENTS: DachDocumentPreset[] = [...DACH_DOCUMENTS, ...WORLD_PASSPORT_PRESETS];
+
 export function getDocumentById(id: string | null | undefined): DachDocumentPreset {
   if (id) {
-    const found = DACH_DOCUMENTS.find((d) => d.id === id);
+    const found = ALL_DOCUMENTS.find((d) => d.id === id);
     if (found) return found;
   }
   return DACH_DOCUMENTS[0];
 }
 
 export function getDocumentsByCategory(category: DachDocumentPreset["category"]): DachDocumentPreset[] {
-  return DACH_DOCUMENTS.filter((d) => d.category === category);
+  return ALL_DOCUMENTS.filter((d) => d.category === category);
 }

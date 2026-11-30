@@ -7,12 +7,12 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  ChevronDown,
   ImagePlus,
   Loader2,
   Lock,
 } from "lucide-react";
-import { DACH_DOCUMENTS, getDocumentById, type DachDocumentPreset } from "@/config/dach-documents";
+import DocumentSearchSelect from "@/components/DocumentSearchSelect";
+import { getDocumentById, type DachDocumentPreset } from "@/config/dach-documents";
 import { compressImageTo3MB } from "@/lib/image-compress";
 import {
   makePreviewDataUrl,
@@ -210,47 +210,11 @@ export default function PhotoStudioUploader({
             )}
 
             {!lockDocument && (
-              <div>
-                <label htmlFor="defoto-doc-select" className="mb-1.5 block text-sm font-medium text-gray-700">
-                  Für welches Dokument, Visum oder Land ist dieses Foto?
-                </label>
-                <div className="relative">
-                  <select
-                    id="defoto-doc-select"
-                    value={selectedId}
-                    onChange={(e) => setSelectedId(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 py-3 pr-10 pl-3.5 text-sm font-medium text-black transition-colors hover:border-gray-300 focus:border-amber-400"
-                  >
-                    <optgroup label="Deutschland · Führerschein, Krankenkasse & Alltag">
-                      {DACH_DOCUMENTS.filter(
-                        (d) => d.category === "dach-dokument" || d.category === "alltag"
-                      ).map((d) => (
-                        <option key={d.id} value={d.id}>
-                          {d.label} — {d.sizeLabel}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="Österreich & Schweiz">
-                      {DACH_DOCUMENTS.filter((d) => d.category === "oesterreich-schweiz").map((d) => (
-                        <option key={d.id} value={d.id}>
-                          {d.label} — {d.sizeLabel}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="Internationale Visa & Einreise (UK ETA, USA, Indien …)">
-                      {DACH_DOCUMENTS.filter((d) => d.category === "visum").map((d) => (
-                        <option key={d.id} value={d.id}>
-                          {d.label} — {d.sizeLabel}
-                        </option>
-                      ))}
-                    </optgroup>
-                  </select>
-                  <ChevronDown
-                    className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-gray-500"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
+              <DocumentSearchSelect
+                value={selectedId}
+                onChange={setSelectedId}
+                swissSpelling={swissSpelling}
+              />
             )}
 
             {/* Drag & Drop Upload-Zone */}

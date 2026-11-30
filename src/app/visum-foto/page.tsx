@@ -9,6 +9,7 @@ import Section from "@/components/Section";
 import PhotoStudioUploader from "@/components/PhotoStudioUploader";
 import FaqAccordion from "@/components/widgets/FaqAccordion";
 import { VISA_PAGES, VISA_SLUGS } from "@/data/visa-pages";
+import { EXAMPLE_PHOTOS } from "@/lib/example-photos";
 import { LAST_REVIEWED, SITE_NAME } from "@/lib/site";
 
 const TITLE = "Visum Foto erstellen — USA, UK ETA, Indien, China & 12 Länder";
@@ -82,8 +83,8 @@ export default function VisumFotoHubPage() {
             "Exakte KB-Limits geprüft",
             "Inkl. 10×15-cm-Druckbogen",
           ]}
-          imageSrc="/images/user-portrait-3.jpg"
-          imageAlt="Beispiel eines digitalen Visumfotos mit neutralem Hintergrund und normgerechter Kopfgröße"
+          imageSrc={EXAMPLE_PHOTOS.usa.src}
+          imageAlt={EXAMPLE_PHOTOS.usa.alt}
           captionLeft="USA, UK ETA, Türkei, Indien, China …"
         />
 

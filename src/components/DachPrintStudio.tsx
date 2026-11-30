@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { PDFDocument } from "pdf-lib";
 import { Download, FileText, Printer, Scissors, Upload } from "lucide-react";
 
@@ -71,8 +71,24 @@ export default function DachPrintStudio({
   initialHeightMm = 45,
   allowCustomUpload = false,
 }: DachPrintStudioProps) {
+  const sizeOptions = useMemo(
+    () =>
+      PHOTO_SIZES.some((s) => s.widthMm === initialWidthMm && s.heightMm === initialHeightMm)
+        ? PHOTO_SIZES
+        : [
+            {
+              id: `${initialWidthMm}x${initialHeightMm}`,
+              label: `${initialWidthMm} × ${initialHeightMm} mm (Passfoto-Maß)`,
+              widthMm: initialWidthMm,
+              heightMm: initialHeightMm,
+            },
+            ...PHOTO_SIZES,
+          ],
+    [initialWidthMm, initialHeightMm]
+  );
+
   const matchedSize =
-    PHOTO_SIZES.find((s) => s.widthMm === initialWidthMm && s.heightMm === initialHeightMm)?.id ||
+    sizeOptions.find((s) => s.widthMm === initialWidthMm && s.heightMm === initialHeightMm)?.id ||
     "35x45";
 
   const [paperId, setPaperId] = useState<DachPaperOption["id"]>(initialPaperId);
@@ -88,7 +104,7 @@ export default function DachPrintStudio({
   const imageSrc = customImageSrc ?? initialImageUrl;
 
   const paper = PAPERS.find((p) => p.id === paperId) || PAPERS[0];
-  const photoSize = PHOTO_SIZES.find((s) => s.id === sizeId) || PHOTO_SIZES[0];
+  const photoSize = sizeOptions.find((s) => s.id === sizeId) || sizeOptions[0];
 
   const renderSheet = useCallback(async () => {
     const canvas = canvasRef.current;
@@ -309,7 +325,7 @@ export default function DachPrintStudio({
               id="print-paper"
               value={paperId}
               onChange={(e) => setPaperId(e.target.value as DachPaperOption["id"])}
-              className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500"
+              className="no-focus-outline min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500 focus:ring-2 focus:ring-amber-400/35"
             >
               {PAPERS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -328,9 +344,9 @@ export default function DachPrintStudio({
               id="print-size"
               value={sizeId}
               onChange={(e) => setSizeId(e.target.value)}
-              className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500"
+              className="no-focus-outline min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500 focus:ring-2 focus:ring-amber-400/35"
             >
-              {PHOTO_SIZES.map((s) => (
+              {sizeOptions.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.label}
                 </option>
