@@ -1,0 +1,707 @@
+import type { VisaPageConfig } from "@/components/archetypes/VisaPortalStudioView";
+
+export const VISA_PAGES: Record<string, VisaPageConfig> = {
+  usa: {
+    slug: "usa",
+    path: "/visum-foto/usa",
+    countryName: "USA",
+    primaryKeyword: "foto für us visum",
+    seoTitle: "Foto für US-Visum & DV-Lottery (51×51 mm / 600×600 px) erstellen",
+    metaDescription:
+      "US-Visum Foto (DS-160, B1/B2, F1, J1) & GreenCard DV-Lottery exakt im 2×2 Zoll Format (600×600 px, ≤ 240 KB, ohne Brille) online erstellen & kostenlos prüfen.",
+    h1: "Foto für US-Visum & DV-Lottery online erstellen",
+    intro:
+      "Das US-Außenministerium verlangt ein exakt quadratisches 2×2 Zoll Bild (51 × 51 mm) mit reinweißem Hintergrund und strengen Grenzen für Kopf- und Augenposition. Laden Sie ein Smartphone-Foto hoch und erhalten Sie die DS-160- und DV-Lottery-konforme 600×600 px Datei.",
+    documentId: "visum-usa",
+    portalName: "CEAC / DS-160 & DV-Lottery Portal",
+    requirements: [
+      { label: "Physisches Maß", value: "51 × 51 mm (2 × 2 Zoll)" },
+      { label: "Digitale Pixel", value: "600 × 600 px (1:1)" },
+      { label: "Max. Dateigröße", value: "≤ 240 KB (JPEG)" },
+      { label: "Kopfhöhe", value: "50 % – 69 % der Bildhöhe" },
+      { label: "Brille", value: "Strikt verboten (seit 2016)" },
+      { label: "Hintergrund", value: "Reinweiß, schattenfrei" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Image dimensions must be square (600×600 px to 1200×1200 px)“",
+        fix: "Standard-Passbilder (35×45 mm) sind hochkant und werden im CEAC-Portal sofort blockiert. Unser Export liefert exakt 600×600 Pixel im Verhältnis 1:1.",
+      },
+      {
+        errorText: "„File size exceeds 240 KB maximum“",
+        fix: "Moderne Smartphone-Kameras erzeugen 3–8 MB große Dateien. Unsere Komprimierung kalibriert die JPEG-Datei automatisch unter 240 KB ohne Qualitätsverlust.",
+      },
+      {
+        errorText: "„Background is not uniform / head height out of range“",
+        fix: "Wir ersetzen den Raumhintergrund durch Reinweiß und positionieren Ihre Augenlinie exakt zwischen 56 % und 69 % vom unteren Rand.",
+      },
+    ],
+    notes: [
+      "Brillen sind bei US-Visumfotos seit November 2016 generell unzulässig (einzige Ausnahme: dokumentierte medizinische OP-Gründe mit Attest).",
+      "Das Foto darf maximal 6 Monate alt sein und muss Ihr aktuelles Erscheinungsbild zeigen.",
+      "Falls Sie beim Konsulatstermin in Frankfurt, München, Berlin, Wien oder Bern zusätzlich ein gedrucktes 51×51 mm Foto mitbringen müssen, nutzen Sie den enthaltenen 10×15 cm Druckbogen.",
+    ],
+    faqs: [
+      {
+        question: "Welche Maße braucht ein Foto für das US-Visum (DS-160)?",
+        answer:
+          "Digital benötigt das CEAC-Portal ein quadratisches JPEG mit mindestens 600 × 600 Pixeln und maximal 240 KB. Gedruckt für das Konsulat gilt 2 × 2 Zoll (51 × 51 mm).",
+      },
+      {
+        question: "Darf ich für das US-Visum eine Brille tragen?",
+        answer:
+          "Nein. Das U.S. Department of State lehnt Fotos mit Brille bei DS-160- und DV-Lottery-Anträgen ausnahmslos ab (außer mit ärztlichem Attest nach Augen-OP).",
+      },
+      {
+        question: "Funktioniert die Datei auch für die GreenCard DV-Lottery?",
+        answer:
+          "Ja. Die DV-Lottery verwendet dieselbe technische Norm (600 × 600 px, 1:1, ≤ 240 KB, sRGB-JPEG).",
+      },
+      {
+        question: "Brauche ich für ESTA ein Passfoto?",
+        answer:
+          "Für die normale ESTA-Reisegenehmigung wird in der Regel nur die Reisepass-Datenseite benötigt; für alle echten Visa (B1/B2, F1, J1, L1, H1B) und die DV-Lottery ist das 2×2 Zoll Foto Pflicht.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/grossbritannien", label: "UK ETA Foto", description: "Pflichtfoto für Großbritannien (600×750 px)" },
+      { href: "/visum-foto/kanada", label: "Kanada Visum", description: "IRCC & Working Holiday IEC Spezifikation" },
+      { href: "/visum-foto/indien", label: "Indien e-Visum", description: "1:1 Quadrat-Format für indianvisaonline" },
+      { href: "/ratgeber/passfoto-mit-brille", label: "Brillen-Regeln", description: "Wo Brillen erlaubt oder verboten sind" },
+    ],
+  },
+
+  grossbritannien: {
+    slug: "grossbritannien",
+    path: "/visum-foto/grossbritannien",
+    countryName: "Großbritannien (UK ETA)",
+    primaryKeyword: "uk eta foto",
+    seoTitle: "UK ETA Foto & Großbritannien Visum (600×750 px) online erstellen",
+    metaDescription:
+      "Digitales UK ETA Foto für Großbritannien (Pflicht seit April 2025 für DE/AT/CH): exakt 600×750 px, 50 KB–6 MB, heller Hintergrund. Kostenlos prüfen!",
+    h1: "UK ETA Foto & Großbritannien-Visum online erstellen",
+    intro:
+      "Seit April 2025 benötigen alle Staatsangehörigen aus Deutschland, Österreich und der Schweiz für die Einreise nach Großbritannien eine elektronische UK ETA. Statt umständlicher Kameraversuche in der App laden Sie hier ein klares Foto hoch und erhalten eine geprüfte GOV.UK-konforme Datei.",
+    documentId: "visum-uk-eta",
+    portalName: "UK ETA / UKVI Online-Portal",
+    requirements: [
+      { label: "Mindestauflösung", value: "600 × 750 px (4:5)" },
+      { label: "Dateigröße", value: "50 KB – 6 MB (JPEG)" },
+      { label: "Druckmaß (falls Visum)", value: "35 × 45 mm" },
+      { label: "Hintergrund", value: "Hellgrau oder Cremeweiß" },
+      { label: "Aktualität", value: "Nicht älter als 1 Monat" },
+      { label: "Brille", value: "Ohne Brille empfohlen" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Your photo could not be verified / shadows behind head“",
+        fix: "Handy-Selfies im Innenraum werfen oft Schlagschatten an die Wand. Wir stellen den Hintergrund sauber auf ein gleichmäßiges, helles Neutralgrau/Weiß frei.",
+      },
+      {
+        errorText: "„Photo must show head, shoulders and upper torso“",
+        fix: "Zu eng zugeschnittene Passfotos scheitern bei der GOV.UK-KI. Unser Ausschnitt lässt ausreichend Raum über dem Scheitel und zeigt die Schulterpartie.",
+      },
+      {
+        errorText: "„Do not upload the same photo as in your passport“",
+        fix: "Das UK Home Office prüft gegen das Reisepassbild: Nutzen Sie ein frisches Foto von heute statt einen Scan Ihres alten Passes.",
+      },
+    ],
+    notes: [
+      "Wichtig: Verwenden Sie für die UK ETA niemals das identische Foto aus Ihrem Reisepass — es muss eine aktuelle Aufnahme (jünger als 1 Monat) sein.",
+      "Auch Babys und Kleinkinder benötigen eine eigene UK ETA inklusive regelkonformem Einzelfoto ohne Elternhände oder Spielzeug.",
+      "Laden Sie das Foto nicht mit Schönheitsfiltern oder als Screenshot hoch — unsere Kalibrierung liefert ein natürliches, unretuschiertes Portrait.",
+    ],
+    faqs: [
+      {
+        question: "Welche Pixel-Größe braucht das UK ETA Foto?",
+        answer:
+          "GOV.UK verlangt eine vertikale JPEG-Datei mit mindestens 600 Pixeln Breite und 750 Pixeln Höhe sowie einer Dateigröße zwischen 50 KB und 6 MB.",
+      },
+      {
+        question: "Darf ich das UK ETA Foto zu Hause mit dem Handy machen?",
+        answer:
+          "Ja, das britische Innenministerium erlaubt ausdrücklich selbst aufgenommene Digitalfotos — wichtig sind gleichmäßiges Licht, neutraler Ausdruck und ein einfarbiger heller Hintergrund.",
+      },
+      {
+        question: "Gilt die Datei auch für ein UK-Studenten- oder Arbeitsvisum (UKVI)?",
+        answer:
+          "Ja, die technischen Anforderungen (600 × 750 px bzw. 35 × 45 mm im Antragszentrum) sind bei UK ETA und UKVI-Visa identisch.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/baby-passfoto", label: "Baby-Passfoto", description: "Tipps für UK ETA Fotos mit Kleinkindern" },
+      { href: "/visum-foto/usa", label: "USA Visum Foto", description: "51×51 mm Format für DS-160 & DV-Lottery" },
+      { href: "/visum-foto/neuseeland", label: "Neuseeland NZeTA", description: "900×1200 px für Neuseeland" },
+      { href: "/visum-foto", label: "Alle Visum-Länder", description: "Übersicht aller 12 Länderformate" },
+    ],
+  },
+
+  indien: {
+    slug: "indien",
+    path: "/visum-foto/indien",
+    countryName: "Indien",
+    primaryKeyword: "foto visum indien",
+    seoTitle: "Foto für Indien Visum & e-Visum (1:1 & 35×45 mm) erstellen",
+    metaDescription:
+      "Indien e-Visum Foto (quadratisch 1:1, ≤ 300 KB) oder Botschafts-Visum (35×45 mm) online erstellen — ohne Brille, weißer Hintergrund, sofortiger Download.",
+    h1: "Foto für Indien e-Visum & Botschaftsvisum erstellen",
+    intro:
+      "Das indische e-Visum-Portal akzeptiert ausschließlich quadratische Fotos (Seitenverhältnis 1:1) zwischen 350×350 und 1000×1000 Pixeln. Wählen Sie oben im Tool bequem zwischen dem digitalen e-Visum-Format und dem klassischen Botschafts-/OCI-Format.",
+    documentId: "visum-indien-evisa",
+    variantOptions: ["visum-indien-evisa", "visum-indien-botschaft"],
+    portalName: "Indian Visa Online (indianvisaonline.gov.in)",
+    requirements: [
+      { label: "e-Visum Format", value: "1:1 (600 × 600 px)" },
+      { label: "Dateigröße e-Visum", value: "10 KB – 300 KB (JPEG)" },
+      { label: "Botschaft / OCI", value: "35 × 45 mm (630×810 px)" },
+      { label: "Hintergrund", value: "Reinweiß, ohne Rahmen" },
+      { label: "Brille", value: "Abnehmen empfohlen" },
+      { label: "Kopfposition", value: "Zentriert, Augen offen" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Photo height and width must be equal (Square 1:1)“",
+        fix: "Viele Reisende laden ein 35×45 mm Passbild im e-Visum-Portal hoch — das scheitert sofort. Unsere e-Visum-Voreinstellung erzeugt ein exaktes 600×600 px Quadrat.",
+      },
+      {
+        errorText: "„Image file size must be between 10 KB and 300 KB“",
+        fix: "Unser Export garantiert eine Dateigröße sicher innerhalb des erlaubten KB-Korridors.",
+      },
+    ],
+    notes: [
+      "Für das indische Tourist-, Business- und Medical-e-Visum immer die quadratische 1:1-Option wählen.",
+      "Falls Sie ein langfristiges Papiervisum über VFS Global / die Botschaft oder eine OCI-Karte beantragen, schalten Sie per Klick auf „Indien Botschaft/OCI (35×45 mm)“ um.",
+      "Keine Brille und keine Schatten auf der weißen Wand — Gesichtsausdruck vollständig neutral.",
+    ],
+    faqs: [
+      {
+        question: "Welches Format braucht das Indien e-Visum?",
+        answer:
+          "Für das Online-e-Visum muss das Foto exakt quadratisch (1:1) sein, mindestens 350 × 350 px (ideal 600 × 600 px) messen und als JPEG unter 300 KB (bei einigen Formularen 1 MB) hochgeladen werden.",
+      },
+      {
+        question: "Muss ich das Bild für das Indien-e-Visum auch ausdrucken?",
+        answer:
+          "Für den Online-Antrag laden Sie nur die digitale JPEG-Datei hoch. Mit dem kostenlosen 10×15 cm Druckbogen haben Sie bei Bedarf aber auch Papierabzüge parat.",
+      },
+      {
+        question: "Was ist beim indischen Visum-Foto bezüglich Brillen zu beachten?",
+        answer:
+          "Nehmen Sie Ihre Brille vor dem Fotografieren ab — Reflexionen auf Gläsern sind einer der häufigsten Gründe für manuelle Nachforderungen.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/china", label: "China Visum Foto", description: "COVA-Format 33×48 mm (40–120 KB)" },
+      { href: "/visum-foto/saudi-arabien", label: "Saudi-Arabien e-Visum", description: "Exakt 200×200 px Quadrat" },
+      { href: "/visum-foto/usa", label: "USA Visum Foto", description: "51×51 mm (600×600 px)" },
+      { href: "/visum-foto", label: "Alle Visum-Formate", description: "12 Länder direkt im Überblick" },
+    ],
+  },
+
+  china: {
+    slug: "china",
+    path: "/visum-foto/china",
+    countryName: "China",
+    primaryKeyword: "china visum foto",
+    seoTitle: "China Visum Foto (33×48 mm · 40–120 KB COVA) online erstellen",
+    metaDescription:
+      "China Visum Foto exakt für das COVA-Portal: 33×48 mm, 420×560 px, strikt zwischen 40 KB und 120 KB, reinweißer Hintergrund, Ohren sichtbar.",
+    h1: "China Visum Foto für das COVA-Portal erstellen",
+    intro:
+      "Kaum ein Visumportal prüft Fotos so streng wie Chinas COVA-System: Auflösung, weißer Hintergrund und vor allem das schmale Dateigrößen-Fenster von exakt 40 bis 120 KB führen bei normalen Bildprogrammen fast immer zu Fehlermeldungen.",
+    documentId: "visum-china",
+    portalName: "COVA / Chinese Visa Application Service Center",
+    requirements: [
+      { label: "Physisches Maß", value: "33 × 48 mm" },
+      { label: "Digitale Pixel", value: "420 × 560 px (354×472–420×560)" },
+      { label: "Strikte Dateigröße", value: "40 KB – 120 KB (JPEG)" },
+      { label: "Kopfhöhe", value: "28 – 33 mm (Kinn–Scheitel)" },
+      { label: "Hintergrund", value: "Reinweiß, randlos" },
+      { label: "Besonderheit", value: "Ohren sichtbar, dunkle Kleidung" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Photo file size must be between 40 KB and 120 KB“",
+        fix: "Unser Export prüft die JPEG-Komprimierung automatisch und stellt sicher, dass Ihre Datei exakt in diesem schmalen KB-Fenster landet.",
+      },
+      {
+        errorText: "„Pixel dimensions invalid (must be 354×472 to 420×560)“",
+        fix: "Ein normales EU-Passbild (413×531 px) wird oft wegen Seitenverhältnis oder Breite verworfen. Wir exportieren punktgenau 420 × 560 Pixel (33 × 48 mm).",
+      },
+      {
+        errorText: "„White clothing blends with background / ears covered“",
+        fix: "Tragen Sie bei der Aufnahme ein dunkles oder farbiges Oberteil und streichen Sie die Haare hinter beide Ohren.",
+      },
+    ],
+    notes: [
+      "Tragen Sie kein weißes oder sehr helles Hemd/Shirt — Chinas Prüfalgorithmus verlangt einen klaren Kontrast zwischen Schultern und weißem Hintergrund.",
+      "Beide Ohren und die Augenbrauen müssen vollständig sichtbar sein.",
+      "Keinen Schmuck (große Ohrringe, Ketten) und möglichst keine Brille tragen.",
+    ],
+    faqs: [
+      {
+        question: "Warum lehnt das China-COVA-Portal mein normales Passfoto ab?",
+        answer:
+          "China verwendet das Sondermaß 33 × 48 mm (statt 35 × 45 mm) und akzeptiert digital nur JPEG-Dateien zwischen 354×472 und 420×560 Pixeln sowie exakt 40 bis 120 KB.",
+      },
+      {
+        question: "Sind Ohren und Kleidung beim China-Visum wirklich wichtig?",
+        answer:
+          "Ja. Wenn Haare die Ohren verdecken oder ein weißes T-Shirt mit dem Hintergrund verschmilzt, lehnt das COVA-System oder das Visa-Center das Foto häufig ab.",
+      },
+      {
+        question: "Erhalte ich auch gedruckte 33×48 mm Fotos?",
+        answer:
+          "Ja, unser enthaltener 10×15 cm Druckbogen legt das korrekte 33×48 mm Maß inklusive Schnittmarken an.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/japan", label: "Japan Visum Foto", description: "Quadratisches 45×45 mm Format" },
+      { href: "/visum-foto/russland", label: "Russland e-Visum", description: "450×600 px für das e-Visum" },
+      { href: "/visum-foto/indien", label: "Indien e-Visum", description: "1:1 Format ≤ 300 KB" },
+      { href: "/ratgeber/passfoto-kleidung-und-regeln", label: "Kleidungs-Guide", description: "Welche Farben am besten funktionieren" },
+    ],
+  },
+
+  russland: {
+    slug: "russland",
+    path: "/visum-foto/russland",
+    countryName: "Russland",
+    primaryKeyword: "russland visum foto",
+    seoTitle: "Russland e-Visum & Konsularvisum Foto (450×600 px / 35×45 mm)",
+    metaDescription:
+      "Foto für das russische e-Visum (450×600 px, 20–350 KB) und das klassische Konsularvisum (35×45 mm) schnell online erstellen & kostenlos prüfen.",
+    h1: "Foto für Russland e-Visum & Visum online erstellen",
+    intro:
+      "Für das russische einheitliche e-Visum benötigen Sie eine digitale JPEG-Datei mit idealerweise 450×600 Pixeln (Seitenverhältnis 3:4). Für klassische Konsularvisa erhalten Sie gleichzeitig den druckfertigen 35×45 mm Bogen.",
+    documentId: "visum-russland",
+    portalName: "MFA Russia e-Visa Portal (electronic-visa.kdmid.ru)",
+    requirements: [
+      { label: "e-Visum Pixel", value: "450 × 600 px (3:4)" },
+      { label: "Dateigröße", value: "20 KB – 350 KB (JPEG)" },
+      { label: "Konsular-Druck", value: "35 × 45 mm" },
+      { label: "Gesichtsanteil", value: "70 % – 80 % (31–36 mm)" },
+      { label: "Hintergrund", value: "Weiß oder sehr hellgrau" },
+      { label: "Brille", value: "Ohne Reflexion / ohne Tönung" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Incorrect aspect ratio / face proportion out of bounds“",
+        fix: "Das e-Visum-Portal prüft streng, ob der Kopf 70–80 % der Höhe einnimmt. Unsere Kalibrierung richtet Kinn und Scheitel automatisch aus.",
+      },
+      {
+        errorText: "„Background contains shadows or patterns“",
+        fix: "Die Hintergrund-Entfernung ersetzt unruhige Wände durch einen gleichmäßigen hellen Ton ohne Schlagschatten.",
+      },
+    ],
+    notes: [
+      "Das Foto muss aktuell sein (nicht älter als 6 Monate) und exakt frontal aufgenommen werden.",
+      "Beim elektronischen Visum (e-Visum) genügt der digitale JPEG-Upload; für langfristige Visa via Visa-Center drucken Sie einfach den 10×15 cm Bogen aus.",
+    ],
+    faqs: [
+      {
+        question: "Welche Bildgröße braucht das Russland e-Visum?",
+        answer:
+          "Empfohlen wird ein JPEG im Hochformat mit 450 × 600 Pixeln (Verhältnis 3:4) und einer Dateigröße zwischen 20 KB und 350 KB.",
+      },
+      {
+        question: "Reicht dieses Foto auch für ein normales Konsularvisum (35×45 mm)?",
+        answer:
+          "Ja, auf der Download-Seite können Sie neben der digitalen e-Visum-Datei auch den fertigen 10×15 cm Druckbogen mit 35×45 mm Abzügen erzeugen.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/china", label: "China Visum Foto", description: "COVA-Format 33×48 mm" },
+      { href: "/visum-foto/tuerkei", label: "Türkei Visum", description: "50×60 mm Biometrie-Format" },
+      { href: "/visum-foto/schengen", label: "Schengen-Visum", description: "35×45 mm ICAO-Norm" },
+      { href: "/ratgeber/passfoto-drucken", label: "Passfoto drucken", description: "10×15 cm bei dm & Rossmann" },
+    ],
+  },
+
+  "saudi-arabien": {
+    slug: "saudi-arabien",
+    path: "/visum-foto/saudi-arabien",
+    countryName: "Saudi-Arabien",
+    primaryKeyword: "saudi arabien visum foto",
+    seoTitle: "Saudi-Arabien e-Visum Foto (exakt 200×200 px, ≤ 100 KB) erstellen",
+    metaDescription:
+      "Passendes Foto für das Saudi-Arabien e-Visum: exakt 200×200 Pixel, reinweißer Hintergrund, 5–100 KB JPEG. Sofort automatisch zuschneiden & prüfen.",
+    h1: "Foto für Saudi-Arabien e-Visum (200×200 px) erstellen",
+    intro:
+      "Das saudische e-Visum-Portal (ksavisa.sa / visitsaudi.com) besitzt eine ungewöhnlich kleine Pixel-Vorgabe: exakt 200 × 200 Pixel bei maximal 100 KB. Normale Passbilder scheitern hier fast immer beim Hochladen — unser Konverter skaliert und komprimiert auf den Pixel genau.",
+    documentId: "visum-saudi",
+    portalName: "KSA Visa / Visit Saudi eVisa Portal",
+    requirements: [
+      { label: "Exakte Pixel", value: "200 × 200 px (1:1)" },
+      { label: "Dateigröße", value: "5 KB – 100 KB (JPEG)" },
+      { label: "Gesichtsanteil", value: "70 % – 80 %" },
+      { label: "Hintergrund", value: "Reinweiß" },
+      { label: "Blickrichtung", value: "Frontal, neutral" },
+      { label: "Kopfbedeckung", value: "Nur religiös (Gesicht frei)" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Image dimensions must be exactly 200×200 pixels“",
+        fix: "Wir liefern die bezahlte Einzeldatei automatisch auf exakt 200 × 200 Pixel herunterskaliert, ohne dass das Gesicht abgeschnitten wird.",
+      },
+      {
+        errorText: "„File size exceeds 100 KB“",
+        fix: "Unser Export hält die Datei sicher unter 100 KB bei klarer Erkennbarkeit aller Gesichtszüge.",
+      },
+    ],
+    notes: [
+      "Laden Sie bei ksavisa.sa unsere 200×200 px Einzeldatei direkt und unverändert hoch.",
+      "Religiöse Kopfbedeckungen sind erlaubt, solange das gesamte Gesicht vom Kinn bis zum Stirnansatz ohne Schatten sichtbar bleibt.",
+    ],
+    faqs: [
+      {
+        question: "Warum verlangt Saudi-Arabien 200×200 Pixel?",
+        answer:
+          "Das e-Visum-System von Saudi-Arabien skaliert nicht automatisch herunter und verlangt für das Profilbild im Antrag exakt quadratische 200 × 200 px (5–100 KB).",
+      },
+      {
+        question: "Ist ein weißer Hintergrund beim Saudi-Visum Pflicht?",
+        answer:
+          "Ja, ein einfarbiger, reinweißer Hintergrund ohne Schatten oder Gegenstände ist vorgeschrieben.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/indien", label: "Indien e-Visum", description: "Quadratisches 600×600 px Format" },
+      { href: "/visum-foto/tuerkei", label: "Türkei Visum", description: "50×60 mm Konsularformat" },
+      { href: "/visum-foto/usa", label: "USA Visum Foto", description: "600×600 px ≤ 240 KB" },
+      { href: "/visum-foto", label: "Alle Visum-Länder", description: "12 Länder direkt vergleichen" },
+    ],
+  },
+
+  neuseeland: {
+    slug: "neuseeland",
+    path: "/visum-foto/neuseeland",
+    countryName: "Neuseeland (NZeTA)",
+    primaryKeyword: "neuseeland nzeta foto",
+    seoTitle: "Neuseeland NZeTA & Visum Foto (900×1200 px, 512 KB–3 MB) erstellen",
+    metaDescription:
+      "NZeTA & Neuseeland Visum Foto online erstellen: exakt im 3:4-Format (900×1200 px) und oberhalb der 512 KB Mindestgröße für Immigration New Zealand.",
+    h1: "Neuseeland NZeTA & Visum Foto online erstellen",
+    intro:
+      "Immigration New Zealand lehnt Fotos sehr häufig aus zwei ungewöhnlichen Gründen ab: zu geringe Dateigröße (unter 512 KB) oder ein falsches Seitenverhältnis (3:4 statt 7:9). Unsere NZeTA-Vorlage erfüllt alle Grenzwerte exakt.",
+    documentId: "visum-neuseeland",
+    portalName: "Immigration New Zealand (NZeTA & Online Visa)",
+    requirements: [
+      { label: "Seitenverhältnis", value: "3 : 4 (Hochformat)" },
+      { label: "Digitale Pixel", value: "900 × 1200 px" },
+      { label: "Dateigröße", value: "512 KB – 3,14 MB (JPEG)" },
+      { label: "Hintergrund", value: "Hellgrau / Off-White" },
+      { label: "Papierantrag", value: "35 × 45 mm" },
+      { label: "Brille", value: "Möglichst ohne Brille" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Image file size is too small (minimum 512 KB required)“",
+        fix: "Standard-Passbilddateien (ca. 60–150 KB) werden bei NZeTA abgelehnt. Unser 900×1200 px Export erreicht die erforderliche Qualität oberhalb von 512 KB.",
+      },
+      {
+        errorText: "„Aspect ratio must be 3:4 portrait“",
+        fix: "Statt 35×45 mm (7:9) generiert die NZeTA-Einstellung ein exaktes 3:4-Hochformat.",
+      },
+    ],
+    notes: [
+      "Neuseeland empfiehlt ausdrücklich einen hellgrauen oder leicht cremefarbenen Hintergrund — bei hellem Hautton liefert dies besseren Kontrast als grelles Weiß.",
+      "Keine Bearbeitung von Muttermalen oder Hautunreinheiten; das Foto muss die natürliche Gesichtskontur zeigen.",
+    ],
+    faqs: [
+      {
+        question: "Welche Auflösung braucht das NZeTA Foto?",
+        answer:
+          "Immigration New Zealand fordert zwischen 900 × 1200 px und 2250 × 3000 px im exakten 3:4-Seitenverhältnis bei 512 KB bis 3,14 MB (einige Portale bis 10 MB).",
+      },
+      {
+        question: "Kann ich mein normales deutsches Passfoto für die NZeTA nutzen?",
+        answer:
+          "Meist nicht direkt: Deutsche Dateien haben oft nur ~100 KB und das Seitenverhältnis 35:45 statt 3:4. Unsere NZeTA-Option konvertiert das Format passend.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/australien", label: "Australien Visum", description: "ImmiAccount Foto-Vorgaben" },
+      { href: "/visum-foto/grossbritannien", label: "UK ETA Foto", description: "600×750 px für Großbritannien" },
+      { href: "/visum-foto/kanada", label: "Kanada Visum", description: "IRCC & Working Holiday IEC" },
+      { href: "/visum-foto", label: "Alle Visum-Länder", description: "Überblick aller Formate" },
+    ],
+  },
+
+  kanada: {
+    slug: "kanada",
+    path: "/visum-foto/kanada",
+    countryName: "Kanada",
+    primaryKeyword: "kanada visum foto",
+    seoTitle: "Kanada Visum & Working Holiday (IEC) Foto online erstellen",
+    metaDescription:
+      "Foto für Kanada-Visum, Working Holiday (IEC), Study- & Work-Permit (≥ 420×540 px, ≤ 4 MB, 35×45 mm) nach IRCC-Vorgaben online erstellen.",
+    h1: "Foto für Kanada Visum & Working Holiday (IEC) erstellen",
+    intro:
+      "Während für eine reine eTA-Reisegenehmigung kein Foto benötigt wird, verlangt das kanadische IRCC-Portal für Working Holiday (IEC), Study Permits, Work Permits und Visitor Visa ein streng geprüftes digitales Passbild.",
+    documentId: "visum-kanada",
+    portalName: "IRCC Kanada Online-Portal",
+    requirements: [
+      { label: "Digitale Pixel", value: "600 × 771 px (≥ 420×540 px)" },
+      { label: "Max. Dateigröße", value: "≤ 4 MB (JPEG)" },
+      { label: "Kopfhöhe", value: "31 – 36 mm (auf 35×45 mm)" },
+      { label: "Ausdruck", value: "35 × 45 mm (oder 50×70 mm)" },
+      { label: "Hintergrund", value: "Weiß oder sehr hell" },
+      { label: "Ausdruck", value: "Neutral, Mund geschlossen" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Head size or eye position does not meet IRCC standard“",
+        fix: "Kanada verlangt eine Kopfhöhe von 31–36 mm (etwas präziser zentriert). Unser Tool skaliert Kinn und Scheitel automatisch passend.",
+      },
+      {
+        errorText: "„File format or minimum dimensions not met“",
+        fix: "Mit 600 × 771 px übertreffen Sie die IRCC-Mindestauflösung von 420 × 540 px deutlich und bleiben sicher unter 4 MB.",
+      },
+    ],
+    notes: [
+      "Ehrlicher Hinweis: Für die elektronische Einreisegenehmigung Kanada eTA (Kurzurlaub bis 6 Monate) benötigen deutsche, österreichische und Schweizer Staatsbürger kein separates Passfoto.",
+      "Pflicht ist das Foto hingegen bei Working Holiday (IEC), Studentenvisa (Study Permit), Arbeitsvisa und klassischem Visitor Visa.",
+    ],
+    faqs: [
+      {
+        question: "Brauche ich für die Kanada eTA ein Foto?",
+        answer:
+          "Nein. Für den reinen eTA-Antrag über canada.ca wird kein Passfoto hochgeladen. Sie benötigen das Foto erst für Working Holiday (IEC), Study/Work Permits oder reguläre Visa.",
+      },
+      {
+        question: "Welche Größe gilt beim Kanada-Online-Visum (IEC)?",
+        answer:
+          "Mindestens 420 × 540 Pixel im JPEG-Format unter 4 MB. Unsere Vorlage exportiert saubere 600 × 771 px.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/usa", label: "USA Visum Foto", description: "51×51 mm (600×600 px)" },
+      { href: "/visum-foto/australien", label: "Australien Visum", description: "Subclass 417 / 600 Foto" },
+      { href: "/visum-foto/neuseeland", label: "Neuseeland NZeTA", description: "900×1200 px (3:4)" },
+      { href: "/internationaler-fuehrerschein-foto", label: "Int. Führerschein", description: "Für Mietwagen in Nordamerika" },
+    ],
+  },
+
+  australien: {
+    slug: "australien",
+    path: "/visum-foto/australien",
+    countryName: "Australien",
+    primaryKeyword: "australien visum foto",
+    seoTitle: "Australien Visum Foto (ImmiAccount / Subclass 417 & 600) erstellen",
+    metaDescription:
+      "Biometrisches Foto für Australien-Visa im ImmiAccount (Working Holiday 417, Visitor 600, Student Visa) im 35×45 mm Maß online erstellen.",
+    h1: "Foto für Australien-Visum (ImmiAccount) erstellen",
+    intro:
+      "Für das kostenlose Touristen-eVisitor (Subclass 651) brauchen EU-Bürger meist kein Foto — beantragen Sie jedoch ein Working Holiday Visum (Subclass 417), ein Studentenvisum oder das Visitor Visa 600 im ImmiAccount, ist ein hochauflösendes biometrisches Portrait Pflicht.",
+    documentId: "visum-australien",
+    portalName: "Australian Department of Home Affairs (ImmiAccount)",
+    requirements: [
+      { label: "Normgröße", value: "35 × 45 mm" },
+      { label: "Digitale Pixel", value: "413 × 531 px (JPEG)" },
+      { label: "Kopfhöhe", value: "32 – 36 mm" },
+      { label: "Hintergrund", value: "Weiß oder Hellgrau" },
+      { label: "Brille", value: "Möglichst abnehmen" },
+      { label: "Bearbeitung", value: "Keine Schönheitsfilter" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Facial features obscured by shadow or glare“",
+        fix: "Unsere automatische Lichtanpassung und der neutrale Hintergrund beseitigen störende Schlagschatten aus Smartphone-Aufnahmen.",
+      },
+      {
+        errorText: "„Incorrect head framing“",
+        fix: "Das australische Innenministerium verlangt eine Kopfhöhe von 32–36 mm ohne abgeschnittene Haare oder Schultern.",
+      },
+    ],
+    notes: [
+      "Hinweis: Für einen kurzen Urlaub mit dem kostenlosen eVisitor (Subclass 651) verlangt Australien in der Regel nur Ihre Reisepassdaten — ein separates Foto brauchen Sie für Working Holiday (417), Student (500) oder Visitor (600).",
+      "Keinerlei Hautglättung oder Instagram-Filter verwenden; das Gesicht muss natürlich erkennbar bleiben.",
+    ],
+    faqs: [
+      {
+        question: "Wann brauche ich ein Australien-Visumfoto?",
+        answer:
+          "Immer bei Working-Holiday-Visa (Subclass 417), Studenten- und Arbeitsvisa sowie längeren Besuchervisa (Subclass 600) über den ImmiAccount.",
+      },
+      {
+        question: "Welche Maße gelten für das australische Visumfoto?",
+        answer:
+          "Standardmäßig 35–40 mm Breite auf 45–50 mm Höhe (35 × 45 mm bzw. mindestens 413 × 531 px digital) vor einem einfarbigen hellen Hintergrund.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/neuseeland", label: "Neuseeland NZeTA", description: "900×1200 px für Neuseeland" },
+      { href: "/visum-foto/kanada", label: "Kanada IEC Visum", description: "Working Holiday Foto-Norm" },
+      { href: "/internationaler-fuehrerschein-foto", label: "Int. Führerschein", description: "Pflicht für Mietwagen in Australien" },
+      { href: "/visum-foto/grossbritannien", label: "UK ETA Foto", description: "Großbritannien Einreisefoto" },
+    ],
+  },
+
+  japan: {
+    slug: "japan",
+    path: "/visum-foto/japan",
+    countryName: "Japan",
+    primaryKeyword: "japan visum foto",
+    seoTitle: "Japan Visum Foto (45×45 mm quadratisch) online erstellen",
+    metaDescription:
+      "Japan Visum Foto im exakten Sonderformat 45×45 mm (531×531 px @ 300 DPI) inkl. 10×15 cm Druckbogen für Botschaft & Konsulat erstellen.",
+    h1: "Japan Visum Foto (45 × 45 mm) online erstellen",
+    intro:
+      "Während Touristen aus Deutschland, Österreich und der Schweiz bis 90 Tage visumfrei einreisen, verlangen japanische Botschaften für Arbeits-, Studenten-, Ehegatten- und Working-Holiday-Visa ein seltenes quadratisches 45 × 45 mm Foto — das in fast keinem Drogerieautomaten auswählbar ist.",
+    documentId: "visum-japan",
+    portalName: "Botschaft & Generalkonsulate von Japan / JAPAN eVISA",
+    requirements: [
+      { label: "Exaktes Sondermaß", value: "45 × 45 mm (quadratisch)" },
+      { label: "Digitale Pixel", value: "531 × 531 px (300 DPI)" },
+      { label: "Hintergrund", value: "Reinweiß, ohne Rand" },
+      { label: "Kopfgröße", value: "Ca. 70 % (32–36 mm)" },
+      { label: "Ohren / Stirn", value: "Vollständig sichtbar" },
+      { label: "Ausdruck", value: "Auf 10×15 cm Bogen enthalten" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Standard 35×45 mm Passbild abgelehnt (falsches Format)“",
+        fix: "Deutsche 35×45 mm Passfotos passen nicht auf den japanischen Visa-Antrag. Unser Studio schneidet automatisch auf exakt 45 × 45 mm zu — digital und auf dem Druckbogen.",
+      },
+      {
+        errorText: "„Schatten oder getönter Hintergrund“",
+        fix: "Japan prüft einen sauberen, schattenfreien weißen Hintergrund ohne graue Ränder.",
+      },
+    ],
+    notes: [
+      "Der enthaltene 10×15 cm Druckbogen platziert Ihre 45 × 45 mm Fotos maßstabsgetreu mit feinen Schnittmarken — einfach bei dm, Rossmann oder zu Hause drucken.",
+      "Achten Sie darauf, dass keine Haarsträhnen über Stirn oder Augenbrauen fallen.",
+    ],
+    faqs: [
+      {
+        question: "Warum hat Japan das Format 45 × 45 mm?",
+        answer:
+          "Japanische Visum- und Aufenthaltsanträge nutzen traditionell ein quadratisches 4,5 × 4,5 cm Feld. Ein schmaleres 35×45 mm Bild lässt Ränder frei und wird am Konsulat häufig zurückgewiesen.",
+      },
+      {
+        question: "Wie drucke ich das 45 × 45 mm Foto am günstigsten aus?",
+        answer:
+          "Laden Sie unseren fertigen 10×15 cm Druckbogen herunter und lassen Sie ihn für ca. 0,29 € als normales Foto am Terminal bei dm, Rossmann, Müller oder BIPA ausdrucken.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/china", label: "China Visum Foto", description: "33×48 mm Sonderformat (COVA)" },
+      { href: "/visum-foto/tuerkei", label: "Türkei Visum Foto", description: "50×60 mm Sonderformat" },
+      { href: "/ratgeber/passfoto-drucken", label: "Druck-Anleitung", description: "10×15 cm richtig schneiden" },
+      { href: "/internationaler-fuehrerschein-foto", label: "Int. Führerschein", description: "Für Autofahrten in Japan (inkl. Übersetzung)" },
+    ],
+  },
+
+  tuerkei: {
+    slug: "tuerkei",
+    path: "/visum-foto/tuerkei",
+    countryName: "Türkei (Konsulat & Ikamet)",
+    primaryKeyword: "türkei visum foto",
+    seoTitle: "Türkei Visum, Ikamet & Konsulat Foto (50×60 mm) erstellen",
+    metaDescription:
+      "Biometrisches Foto für türkisches Konsularvisum, Aufenthaltserlaubnis (Ikamet) & T.C. Dokumente exakt im Format 50 × 60 mm (591×709 px) erstellen.",
+    h1: "Türkei Visum & Ikamet Foto (50 × 60 mm) erstellen",
+    intro:
+      "Für die türkische Aufenthaltserlaubnis (Ikamet), Langzeitvisa und viele konsularische Anträge ist in der Regel das größere türkische Biometrie-Format 50 × 60 mm vorgeschrieben. Unser Studio erstellt dieses Sondermaß digital und als druckfertigen 10×15 cm Bogen.",
+    documentId: "visum-tuerkei",
+    portalName: "e-İkamet / Türkische Konsulate & Botschaften",
+    requirements: [
+      { label: "Türkisches Maß", value: "50 × 60 mm (5 × 6 cm)" },
+      { label: "Digitale Pixel", value: "591 × 709 px (300 DPI)" },
+      { label: "Hintergrund", value: "Reinweiß, schattenfrei" },
+      { label: "Kopfhöhe", value: "32 – 36 mm (70–80 %)" },
+      { label: "Brille", value: "Ohne Reflexion & Tönung" },
+      { label: "Aktualität", value: "Max. 6 Monate alt" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Foto zu klein (35×45 mm statt 50×60 mm)“",
+        fix: "Standard-Passbilder aus Deutschland sind für Ikamet und türkische Ausweisanträge oft zu klein. Unser Export liefert exakt 50 × 60 mm.",
+      },
+      {
+        errorText: "„Unruhiger Hintergrund im e-Ikamet Upload“",
+        fix: "Unsere automatische Freistellung erzeugt den geforderten neutralweißen Hintergrund ohne Wandstrukturen.",
+      },
+    ],
+    notes: [
+      "Im Paket enthalten ist sowohl die digitale JPEG-Datei für das e-İkamet-Portal als auch ein 10×15 cm Druckbogen mit exakt vermessenen 50×60 mm Feldern.",
+      "Falls ein deutsches Konsularvisum ausnahmsweise 2×2 Zoll (51×51 mm) verlangt, können Sie oben im Dokumentenmenü direkt wechseln.",
+    ],
+    faqs: [
+      {
+        question: "Welche Maße gilt für die türkische Aufenthaltserlaubnis (Ikamet)?",
+        answer:
+          "Die türkische Migrationsbehörde (Göç İdaresi) verlangt für e-İkamet-Anträge ein biometrisches Foto im Maß 50 × 60 mm mit reinweißem Hintergrund.",
+      },
+      {
+        question: "Wo kann ich die 50 × 60 mm Fotos ausdrucken lassen?",
+        answer:
+          "Nutzen Sie unseren 10×15 cm Druckbogen an jedem dm-, Rossmann-, Müller- oder BIPA-Sofortdrucker und schneiden Sie entlang der Schnittmarken aus.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/schengen", label: "Schengen-Visum Foto", description: "35×45 mm für Deutschland/AT/CH" },
+      { href: "/visum-foto/saudi-arabien", label: "Saudi-Arabien e-Visum", description: "200×200 px für Mekka/Umrah-Reisen" },
+      { href: "/visum-foto/japan", label: "Japan Visum Foto", description: "45×45 mm Sonderformat" },
+      { href: "/ratgeber/passfoto-drucken", label: "Druckbogen-Anleitung", description: "Sonderformate günstig drucken" },
+    ],
+  },
+
+  schengen: {
+    slug: "schengen",
+    path: "/visum-foto/schengen",
+    countryName: "Schengen-Visum",
+    primaryKeyword: "schengen visum foto",
+    seoTitle: "Schengen-Visum Foto (35×45 mm ICAO) online erstellen",
+    metaDescription:
+      "Biometrisches Foto für Schengen-Visum (Typ C) und Nationales Visum (Typ D) im offiziellen 35×45 mm ICAO-Format (630×810 px) + 10×15 cm Druckbogen.",
+    h1: "Schengen-Visum Foto (35 × 45 mm) online erstellen",
+    intro:
+      "Für ein Schengen-Kurzzeitvisum (Typ C), ein nationales Visum (Typ D) oder die Beantragung über VFS Global und TLScontact gelten einheitliche ICAO-Standards. Erstellen Sie das biometrische Foto zu Hause — inklusive fertigem 10×15 cm Druckbogen.",
+    documentId: "visum-schengen",
+    portalName: "Auslandsvertretungen, VFS Global & TLScontact",
+    requirements: [
+      { label: "Pflichtformat", value: "35 × 45 mm" },
+      { label: "Digitale Pixel", value: "630 × 810 px (ICAO)" },
+      { label: "Gesichtshöhe", value: "70 % – 80 % (32–36 mm)" },
+      { label: "Hintergrund", value: "Einfarbig hell / weiß" },
+      { label: "Ausdruck", value: "Neutral, Mund geschlossen" },
+      { label: "Aktualität", value: "Jünger als 6 Monate" },
+    ],
+    portalErrors: [
+      {
+        errorText: "„Gesicht zu klein oder zu nah am Rand“",
+        fix: "Viele Smartphone-Portraits erfüllen die strenge ICAO-Kopfproportion von 70–80 % nicht. Unser Zuschnitt vermisst Kinn und Scheitel automatisch.",
+      },
+      {
+        errorText: "„Schatten auf der Wand oder ungleichmäßige Beleuchtung“",
+        fix: "Die Hintergrund-Entfernung ersetzt dunkle oder graue Zimmerwände sauber durch ein gleichmäßiges Hell.",
+      },
+    ],
+    notes: [
+      "Hinweis zur Abgrenzung: Für das Schengen-Visum (Antrag bei einer Botschaft/VFS/TLScontact im Ausland oder Verlängerung) ist ein selbst gedrucktes 35×45 mm Foto zulässig. Für deutsche Aufenthaltstitel (eAT) im Inland gilt dagegen das digitale Behörden-Verfahren nach BSI TR-03170.",
+      "Zwei gedruckte Fotos erhalten Sie direkt über unseren 10×15 cm Bogen auf Fotopapier.",
+    ],
+    faqs: [
+      {
+        question: "Welche Größe hat ein Schengen-Visumfoto?",
+        answer:
+          "Ein Schengen-Visumfoto misst exakt 35 × 45 mm (digital 630 × 810 px), wobei das Gesicht zwischen 32 und 36 mm hoch sein muss.",
+      },
+      {
+        question: "Darf auf einem Schengen-Visumfoto gelächelt werden?",
+        answer:
+          "Nein. Der Gesichtsausdruck muss neutral sein, der Mund vollständig geschlossen und beide Augen klar in die Kamera gerichtet.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/visum-foto/grossbritannien", label: "UK ETA Foto", description: "Großbritannien Einreise-Foto" },
+      { href: "/visum-foto/usa", label: "USA Visum Foto", description: "51×51 mm (2×2 Zoll) Format" },
+      { href: "/biometrisches-passbild", label: "Biometrisches Passbild", description: "Allgemeine 35×45 mm Norm" },
+      { href: "/ratgeber/passfoto-kleidung-und-regeln", label: "Biometrie-Regeln", description: "Kleidung, Haare & Kopfhaltung" },
+    ],
+  },
+};
+
+export const VISA_SLUGS = Object.keys(VISA_PAGES);
