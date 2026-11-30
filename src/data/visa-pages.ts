@@ -5,17 +5,20 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     slug: "usa",
     path: "/visum-foto/usa",
     countryName: "USA",
-    primaryKeyword: "foto für us visum",
-    seoTitle: "Foto für US-Visum & DV-Lottery (51×51 mm / 600×600 px) erstellen",
+    // Primary: foto visum usa
+    // Secondary: foto für usa visum · foto für visum usa · foto usa visum · us visa foto
+    //            visum foto usa · visum usa foto · usa visum foto · amerikanisches visum foto
+    primaryKeyword: "foto visum usa",
+    seoTitle: "Foto Visum USA erstellen – 51×51 mm / 600×600 px (DS-160)",
     metaDescription:
-      "US-Visum Foto (DS-160, B1/B2, F1, J1) & GreenCard DV-Lottery exakt im 2×2 Zoll Format (600×600 px, ≤ 240 KB, ohne Brille) online erstellen & kostenlos prüfen.",
-    h1: "Foto für US-Visum & DV-Lottery online erstellen",
+      "Foto Visum USA online erstellen: 51×51 mm (2×2 Zoll), 600×600 px, ≤ 240 KB, ohne Brille. Für DS-160, B1/B2, F1, J1 & DV-Lottery. Kostenlos prüfen.",
+    h1: "Foto Visum USA erstellen – DS-160 & DV-Lottery",
     intro:
-      "Das US-Außenministerium verlangt ein exakt quadratisches 2×2 Zoll Bild (51 × 51 mm) mit reinweißem Hintergrund und strengen Grenzen für Kopf- und Augenposition. Laden Sie ein Smartphone-Foto hoch und erhalten Sie die DS-160- und DV-Lottery-konforme 600×600 px Datei.",
+      "Für Ihr amerikanisches Visum Foto verlangt das US-Außenministerium ein exakt quadratisches 2×2-Zoll-Bild (51 × 51 mm) mit reinweißem Hintergrund und strengen Grenzen für Kopf- und Augenposition. Laden Sie ein Smartphone-Foto hoch, prüfen Sie die Vorschau kostenlos und erhalten Sie das Visum Foto für die USA als DS-160- und DV-Lottery-konforme 600×600-px-Datei – plus 10×15-cm-Druckbogen für das Konsulat.",
     documentId: "visum-usa",
     portalName: "CEAC / DS-160 & DV-Lottery Portal",
     requirements: [
-      { label: "Physisches Maß", value: "51 × 51 mm (2 × 2 Zoll)" },
+      { label: "Foto USA Visum – Maß", value: "51 × 51 mm (2 × 2 Zoll)" },
       { label: "Digitale Pixel", value: "600 × 600 px (1:1)" },
       { label: "Max. Dateigröße", value: "≤ 240 KB (JPEG)" },
       { label: "Kopfhöhe", value: "50 % – 69 % der Bildhöhe" },
@@ -25,7 +28,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     portalErrors: [
       {
         errorText: "„Image dimensions must be square (600×600 px to 1200×1200 px)“",
-        fix: "Standard-Passbilder (35 × 45 mm) sind im Hochformat und werden im CEAC-Portal sofort blockiert. Unser Export liefert exakt 600 × 600 Pixel im Verhältnis 1:1.",
+        fix: "Standard-Passbilder (35 × 45 mm) sind im Hochformat und werden im CEAC-Portal sofort blockiert. Unser Export für Ihr USA Visum Foto liefert exakt 600 × 600 Pixel im Verhältnis 1:1.",
       },
       {
         errorText: "„File size exceeds 240 KB maximum“",
@@ -39,18 +42,29 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     notes: [
       "Brillen sind bei US-Visumfotos seit November 2016 generell unzulässig (einzige Ausnahme: dokumentierte medizinische Gründe mit ärztlichem Attest).",
       "Das Foto darf maximal 6 Monate alt sein und muss Ihr aktuelles Erscheinungsbild zeigen.",
+      "Keine Retusche, keine Beauty-Filter und keine Uniform oder Kleidung, die an eine Uniform erinnert. Kopfbedeckungen sind nur aus religiösen oder medizinischen Gründen erlaubt, das Gesicht muss dabei komplett frei bleiben.",
       "Falls Sie beim Konsulatstermin in Frankfurt, München, Berlin, Wien oder Bern zusätzlich ein gedrucktes 51×51-mm-Foto mitbringen müssen, nutzen Sie den enthaltenen 10×15-cm-Druckbogen.",
     ],
     faqs: [
       {
-        question: "Welche Maße braucht ein Foto für das US-Visum (DS-160)?",
+        question: "Welche Maße braucht ein Foto für das USA Visum (DS-160)?",
         answer:
-          "Digital benötigt das CEAC-Portal ein quadratisches JPEG mit mindestens 600 × 600 Pixeln und maximal 240 KB. Gedruckt für das Konsulat gilt 2 × 2 Zoll (51 × 51 mm).",
+          "Digital benötigt das CEAC-Portal ein quadratisches JPEG mit mindestens 600 × 600 Pixeln und maximal 240 KB. Gedruckt für das Konsulat gilt 2 × 2 Zoll (51 × 51 mm), der Kopf nimmt 50–69 % der Bildhöhe ein.",
+      },
+      {
+        question: "Kann ich das Foto für das US-Visum selber mit dem Smartphone machen?",
+        answer:
+          "Ja. Fotografieren Sie sich bei Tageslicht vor einer hellen Wand (Frontkamera ca. 40–50 cm, Rückkamera 1–2 m Abstand), laden Sie das Bild hoch und wählen Sie „USA Visum“. Hintergrund, Zuschnitt, Pixelmaß und Dateigröße werden automatisch angepasst. Nutzen Sie keinen Porträtmodus und keine Filter.",
       },
       {
         question: "Darf ich für das US-Visum eine Brille tragen?",
         answer:
           "Nein. Das U.S. Department of State lehnt Fotos mit Brille bei DS-160- und DV-Lottery-Anträgen ausnahmslos ab (außer mit ärztlichem Attest nach Augen-OP).",
+      },
+      {
+        question: "Darf ich auf dem Visum Foto für die USA lächeln?",
+        answer:
+          "Am sichersten ist ein neutraler Gesichtsausdruck mit geschlossenem Mund und beiden Augen offen. Ein auffälliges Lächeln mit Zähnen oder eine Grimasse kann zur Ablehnung führen.",
       },
       {
         question: "Funktioniert die Datei auch für die GreenCard DV-Lottery?",
@@ -61,6 +75,16 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
         question: "Brauche ich für ESTA ein Passfoto?",
         answer:
           "Für die normale ESTA-Reisegenehmigung wird in der Regel nur die Reisepass-Datenseite benötigt; für alle echten Visa (B1/B2, F1, J1, L1, H1B) und die DV-Lottery ist das 2×2 Zoll Foto Pflicht.",
+      },
+      {
+        question: "Wo kann ich ein Foto für das USA Visum ausdrucken – Fotoautomat oder Drogerie?",
+        answer:
+          "Laden Sie den 10×15-cm-Druckbogen herunter und drucken Sie ihn auf Fotopapier am Fototerminal einer Drogerie aus. Ein gewöhnlicher Bürodruck auf Normalpapier ist für das Konsulat nicht geeignet. Für den Online-Antrag im CEAC-Portal reicht die digitale JPEG-Datei.",
+      },
+      {
+        question: "Darf ich Kopfbedeckung tragen und was darf ich anziehen?",
+        answer:
+          "Kopfbedeckungen sind nur aus religiösen oder medizinischen Gründen zulässig und müssen Kinn bis Stirn frei lassen. Uniformen und Kleidung, die an eine Uniform erinnert (z. B. Tarnmuster), sollten Sie vermeiden; ansonsten gibt es keine Kleiderordnung.",
       },
     ],
     relatedLinks: [
@@ -136,24 +160,26 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     ],
   },
 
-  indien: {
+ indien: {
     slug: "indien",
     path: "/visum-foto/indien",
     countryName: "Indien",
-    primaryKeyword: "foto visum indien",
-    seoTitle: "Foto für Indien Visum & e-Visum (1:1 & 35×45 mm) erstellen",
+    // Primary: foto für indien visum
+    // Secondary: visum foto indien · passbild für indien visum · e visum indien foto
+    primaryKeyword: "foto für indien visum",
+    seoTitle: "Foto für Indien Visum erstellen – e-Visum 1:1 & 35×45 mm",
     metaDescription:
-      "Indien e-Visum Foto (quadratisch 1:1, ≤ 300 KB) oder Botschafts-Visum (35×45 mm) online erstellen — ohne Brille, weißer Hintergrund, sofortiger Download.",
-    h1: "Foto für Indien e-Visum & Botschaftsvisum erstellen",
+      "Foto für Indien Visum erstellen: e-Visum Foto quadratisch 1:1 (≤ 300 KB) oder Passbild für Botschaft/OCI 35×45 mm. Weißer Hintergrund, sofort laden.",
+    h1: "Foto für Indien Visum erstellen – e-Visum & Botschaft",
     intro:
-      "Das indische e-Visum-Portal akzeptiert ausschließlich quadratische Fotos (Seitenverhältnis 1:1) zwischen 350×350 und 1000×1000 Pixeln. Wählen Sie oben im Tool einfach zwischen dem digitalen e-Visum-Format und dem klassischen Botschafts- bzw. OCI-Format.",
+      "Welches Foto für das Indien Visum gilt, hängt vom Antragsweg ab: Das indische e-Visum-Portal akzeptiert ausschließlich quadratische Fotos (Seitenverhältnis 1:1) zwischen 350×350 und 1000×1000 Pixeln. Für das Visum über Botschaft, VFS Global oder die OCI-Karte brauchen Sie dagegen ein klassisches Passbild im Format 35×45 mm. Wählen Sie oben im Tool einfach das passende Visum-Foto-Format für Indien.",
     documentId: "visum-indien-evisa",
     variantOptions: ["visum-indien-evisa", "visum-indien-botschaft"],
     portalName: "Indian Visa Online (indianvisaonline.gov.in)",
     requirements: [
-      { label: "e-Visum Format", value: "1:1 (600 × 600 px)" },
+      { label: "e-Visum Indien Foto", value: "1:1 (600 × 600 px)" },
       { label: "Dateigröße e-Visum", value: "10 KB – 300 KB (JPEG)" },
-      { label: "Botschaft / OCI", value: "35 × 45 mm (630×810 px)" },
+      { label: "Passbild Botschaft / OCI", value: "35 × 45 mm (630×810 px)" },
       { label: "Hintergrund", value: "Reinweiß, ohne Rahmen" },
       { label: "Brille", value: "Abnehmen empfohlen" },
       { label: "Kopfposition", value: "Zentriert, Augen offen" },
@@ -161,7 +187,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     portalErrors: [
       {
         errorText: "„Photo height and width must be equal (Square 1:1)“",
-        fix: "Viele Reisende laden ein 35×45 mm Passbild im e-Visum-Portal hoch — das scheitert sofort. Unsere e-Visum-Voreinstellung erzeugt ein exaktes 600×600 px Quadrat.",
+        fix: "Viele Reisende laden als Foto für das Indien Visum ein 35×45 mm Passbild im e-Visum-Portal hoch — das scheitert sofort. Unsere e-Visum-Voreinstellung erzeugt ein exaktes 600×600 px Quadrat.",
       },
       {
         errorText: "„Image file size must be between 10 KB and 300 KB“",
@@ -170,19 +196,29 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     ],
     notes: [
       "Für das indische Tourist-, Business- und Medical-e-Visum immer die quadratische 1:1-Option wählen.",
-      "Falls Sie ein langfristiges Papiervisum über VFS Global / die Botschaft oder eine OCI-Karte beantragen, schalten Sie per Klick auf „Indien Botschaft/OCI (35×45 mm)“ um.",
+      "Falls Sie ein langfristiges Papiervisum über VFS Global / die Botschaft oder eine OCI-Karte beantragen, schalten Sie per Klick auf „Indien Botschaft/OCI (35×45 mm)“ um – dort gilt das klassische Passbild für das Indien Visum.",
       "Keine Brille und keine Schatten auf der weißen Wand — Gesichtsausdruck vollständig neutral.",
     ],
     faqs: [
       {
-        question: "Welches Format braucht das Indien e-Visum?",
+        question: "Wie erstelle ich ein Foto für das Indien Visum?",
+        answer:
+          "Fotografieren Sie sich bei Tageslicht vor einer hellen Wand, ohne Brille und mit neutralem Ausdruck. Laden Sie das Bild oben hoch, wählen Sie e-Visum (1:1) oder Botschaft/OCI (35×45 mm) und prüfen Sie die kostenlose Vorschau. Anschließend laden Sie die fertige JPEG-Datei herunter.",
+      },
+      {
+        question: "Welches Format braucht das e-Visum Indien Foto?",
         answer:
           "Für das Online-e-Visum muss das Foto exakt quadratisch (1:1) sein, mindestens 350 × 350 px (ideal 600 × 600 px) messen und als JPEG unter 300 KB (bei einigen Formularen 1 MB) hochgeladen werden.",
       },
       {
-        question: "Muss ich das Bild für das Indien-e-Visum auch ausdrucken?",
+        question: "Welches Passbild brauche ich für den Indien Visum Antrag bei Botschaft oder VFS?",
         answer:
-          "Für den Online-Antrag laden Sie nur die digitale JPEG-Datei hoch. Mit dem enthaltenen 10×15-cm-Druckbogen haben Sie bei Bedarf aber auch Papierabzüge parat.",
+          "Für ein Papiervisum über Botschaft oder VFS Global sowie für die OCI-Karte ist in der Regel ein Passbild im Format 35 × 45 mm (630 × 810 px digital) üblich. Prüfen Sie vor dem Druck die aktuellen Vorgaben Ihrer Vertretung. Im Tool wählen Sie dafür die Variante „Indien Botschaft/OCI“.",
+      },
+      {
+        question: "Muss ich das Visum Foto für Indien auch ausdrucken?",
+        answer:
+          "Für den Online-Antrag laden Sie nur die digitale JPEG-Datei hoch. Mit dem enthaltenen 10×15-cm-Druckbogen haben Sie bei Bedarf aber auch Papierabzüge parat, etwa für Botschaft oder VFS.",
       },
       {
         question: "Was ist beim indischen Visum-Foto bezüglich Brillen zu beachten?",

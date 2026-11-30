@@ -24,9 +24,11 @@ import ExamplePhotoDiagram from "@/components/ExamplePhotoDiagram";
 import { EXAMPLE_PHOTOS } from "@/lib/example-photos";
 import { LAST_REVIEWED, SITE_NAME } from "@/lib/site";
 
-const PAGE_TITLE = "Passfoto online erstellen — Führerschein, Visum, eGK & DACH (2026)";
+// Primary keyword: biometrisches Passbild selber machen
+// Secondary: biometrisches Passbild kostenlos · Generator · Größe · Automat
+const PAGE_TITLE = "Biometrisches Passbild selber machen – kostenlos prüfen (2026)";
 const PAGE_DESCRIPTION =
-  "Biometrisches Passfoto, Führerschein-Foto, UK ETA, USA-Visum & Gesundheitskarte online erstellen. Kostenlose Prüfung und Vorschau für Deutschland, Österreich und die Schweiz.";
+  "Biometrisches Passbild selber machen mit dem Generator: kostenlos prüfen, Größe automatisch anpassen, 10×15-Bogen drucken. Für Führerschein, Visum & DACH.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -74,16 +76,16 @@ const PHOTO_SIZES = [
 
 const HOW_TO_STEPS = [
   {
-    name: "Foto bei Tageslicht aufnehmen",
+    name: "Foto für Ihr Passbild aufnehmen",
     text: "Stellen Sie sich ca. 1–1,5 m vor das Smartphone in gleichmäßiges Tageslicht. Blick gerade in die Linse, neutraler Ausdruck, ohne Brille.",
   },
   {
     name: "Dokument oder Visum wählen",
-    text: "Wählen Sie Ihr Zielformat – z. B. Führerschein, UK ETA, USA-Visum, Krankenkasse, Österreich oder Schweiz.",
+    text: "Wählen Sie Ihr Zielformat – z. B. Führerschein, UK ETA, USA-Visum, Krankenkasse, Österreich oder Schweiz. Die richtige Passbild-Größe wird automatisch gesetzt.",
   },
   {
-    name: "Automatische Kalibrierung",
-    text: "Wir entfernen den Hintergrund, richten Kopfgröße sowie Augenlinie nach Norm aus und skalieren auf exakte Pixel und KB.",
+    name: "Generator kalibriert das Passbild",
+    text: "Der Generator entfernt den Hintergrund, richtet Kopfgröße sowie Augenlinie nach Norm aus und skaliert auf exakte Pixel und KB.",
   },
   {
     name: "Kostenlos prüfen & laden",
@@ -92,12 +94,13 @@ const HOW_TO_STEPS = [
 ];
 
 const COMPARISON = [
-  ["Exakte Portal-Pixel & KB-Grenzen", "Ja, automatisch je Land", "Meist nur Papierabzug", "Oft manuell"],
-  ["Automatische Hintergrund-Entfernung", "Ja (Weiß / Hellgrau)", "Leinwand vor Ort", "Selten"],
-  ["Kostenlose Vorschau vor Zahlung", "Ja (0,00 €)", "Nein", "Teils mit Werbung"],
-  ["10×15-cm-Druckbogen (dm/Rossmann/BIPA)", "Inklusive (300 DPI)", "Nur teure Abzüge", "Oft ohne Marken"],
-  ["Verfügbarkeit", "24/7 in 60 Sekunden", "Anfahrt & Öffnungszeiten", "Variiert"],
-  ["Preis (inkl. MwSt.)", "7,99 € (CH: CHF 8.99)", "15 € – 25 €", "Oft ohne Biometrie-Check"],
+  ["Passbild-Größe & Portal-Pixel/KB-Grenzen", "Ja, automatisch je Land", "Ein Festformat pro Automat", "Nach Absprache", "Oft manuell"],
+  ["Hintergrund weiß oder hellgrau", "Automatisch freigestellt", "Fester Vorhang/Wand", "Leinwand vor Ort", "Selten"],
+  ["Kostenlose Vorschau vor Zahlung", "Ja (0,00 €)", "Nein", "Nein", "Teils mit Werbung"],
+  ["Digitale Datei für Online-Portale", "Ja, exakt kalibriert", "Meist nur Papierabzug", "Auf Anfrage", "Ja, ohne Biometrie-Check"],
+  ["10×15-cm-Druckbogen (dm/Rossmann/BIPA)", "Inklusive (300 DPI)", "Nicht vorgesehen", "Nur teure Abzüge", "Oft ohne Marken"],
+  ["Verfügbarkeit", "24/7 in 60 Sekunden", "Standort & Öffnungszeiten", "Anfahrt & Termin", "Variiert"],
+  ["Preis (inkl. MwSt.)", "7,99 € (CH: CHF 8.99)", "Je Automat unterschiedlich", "15 € – 25 €", "Oft kostenlos, aber ohne Prüfung"],
 ];
 
 const ACCEPTABLE = [
@@ -152,6 +155,26 @@ const EXAMPLES = [
 ];
 
 const FAQS = [
+  {
+    question: "Wie kann ich ein biometrisches Passbild selber machen?",
+    answer:
+      "Fotografieren Sie sich bei Tageslicht vor einer hellen Wand, laden Sie das Foto im Generator hoch und wählen Sie Ihr Dokument. Hintergrund, Kopfgröße, Augenlinie und Dateigröße werden automatisch an die Norm angepasst. Danach prüfen Sie das Ergebnis kostenlos und laden die fertige Datei sowie den 10×15-cm-Druckbogen herunter. Wichtig: Für deutsche Personalausweise und Reisepässe reicht ein selbst erstelltes Foto seit 1. Mai 2025 nicht mehr aus.",
+  },
+  {
+    question: "Ist ein biometrisches Passbild kostenlos möglich?",
+    answer:
+      "Die biometrische Prüfung und die Vorschau sind bei uns kostenlos, ohne Konto und ohne Abo. Erst für die fertige Datei und den Druckbogen zahlen Sie einmalig 7,99 € (CH: CHF 8.99). Reine Gratis-Zuschnitt-Tools schneiden meist nur zu, prüfen aber weder Hintergrund noch Kopfgröße noch Portal-Limits – das Risiko einer Ablehnung bleibt bei Ihnen.",
+  },
+  {
+    question: "Welche Größe hat ein biometrisches Passbild?",
+    answer:
+      "In Deutschland, Österreich und der Schweiz beträgt die Größe eines biometrischen Passbilds 35 × 45 mm (digital 413 × 531 px), das Gesicht füllt 70–80 % der Bildhöhe. Visa weichen ab: USA und Indien nutzen 51 × 51 mm (600 × 600 px), China 33 × 48 mm (420 × 560 px). Der Generator setzt das passende Format nach Ihrer Dokumentauswahl automatisch.",
+  },
+  {
+    question: "Passbildautomat oder biometrisches Passbild selber machen – was ist besser?",
+    answer:
+      "Ein Fotoautomat liefert ein Papierfoto im festen Format vor Ort und kostet pro Versuch erneut. Beim Selbermachen mit dem Generator sehen Sie das Ergebnis vorab, erhalten die exakte Digitaldatei für Online-Portale und einen günstig druckbaren 10×15-cm-Bogen. Für deutsche Personalausweise und Reisepässe gilt dagegen: Das Foto muss über Amt, Studio oder zertifiziertes Terminal (BSI TR-03170) kommen.",
+  },
   {
     question: "Für welche Dokumente in Deutschland, Österreich und der Schweiz gilt das Foto?",
     answer:
@@ -257,15 +280,15 @@ export default function HomePage() {
         description={PAGE_DESCRIPTION}
         dateModified={LAST_REVIEWED.iso}
         faqItems={FAQS}
-        howToName="Passfoto online erstellen und biometrisch kalibrieren"
+        howToName="Biometrisches Passbild selber machen und kalibrieren"
         howToSteps={HOW_TO_STEPS}
         citations={SOURCES.map((s) => s.url)}
-        topic="passfoto online erstellen"
+        topic="biometrisches Passbild selber machen"
       />
       <Navbar />
 
       <main id="main-content" className="flex flex-1 flex-col">
-        {/* HERO — exakter Aufbau wie icao/src/app/page.tsx */}
+        {/* HERO */}
         <section className="relative isolate px-4 pt-24 pb-4 sm:px-6 sm:pt-32">
           <div className="absolute inset-x-2 top-2 bottom-0 -z-10 mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gray-100 sm:inset-x-6 sm:top-4 sm:rounded-[32px] lg:inset-x-12">
             <div className="bg-dots absolute inset-0" />
@@ -281,18 +304,18 @@ export default function HomePage() {
               </p>
 
               <h1 className="mt-5 text-[clamp(2.1rem,8.5vw,3.1rem)] leading-[1.05] font-bold tracking-[-0.03em] text-balance text-black sm:mt-6 lg:text-[3.5rem]">
-                Biometrisches Passfoto –{" "}
+                Biometrisches Passbild selber machen –{" "}
                 <span className="text-amber-700">
                   online in einer Minute.
                 </span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-gray-600 sm:text-lg lg:mx-0">
-                Erstellen Sie normgerechte Fotos für <strong className="font-semibold text-black">Führerschein, UK ETA, USA-Visum, Krankenkasse, Österreich &amp; Schweiz</strong> – mit weißem oder hellgrauem Hintergrund, exakter Kopfgröße und 10×15-cm-Druckbogen.
+                Mit dem biometrischen Passbild Generator erstellen Sie normgerechte Fotos für <strong className="font-semibold text-black">Führerschein, UK ETA, USA-Visum, Krankenkasse, Österreich &amp; Schweiz</strong> – mit weißem oder hellgrauem Hintergrund, exakter Passbild-Größe und 10×15-cm-Druckbogen. Statt zum Automaten zu fahren, kontrollieren Sie das Ergebnis vorab kostenlos.
               </p>
 
               <div className="mx-auto mt-7 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start">
                 <a href="#foto-studio" className={ctaClass}>
-                  Foto hochladen
+                  Passbild selber machen
                   <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
                 </a>
                 <a href="#behoerden-ampel" className={ctaSecondaryClass}>
@@ -300,7 +323,7 @@ export default function HomePage() {
                 </a>
               </div>
               <p className="mt-4 text-sm text-gray-600">
-                <span className="font-semibold text-black">Kostenlose Prüfung &amp; Vorschau</span> · danach einmalig 7,99 € (CH: CHF 8.99)
+                <span className="font-semibold text-black">Biometrisches Passbild kostenlos prüfen &amp; ansehen</span> · danach einmalig 7,99 € (CH: CHF 8.99)
               </p>
 
               <ul className="mx-auto mt-6 grid max-w-xs gap-2 text-left text-sm text-gray-600 sm:max-w-none sm:grid-cols-3 sm:gap-3 sm:text-center lg:text-left">
@@ -317,7 +340,6 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* Nahtlos integriertes biometrisches Beispielbild */}
             <figure className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px]">
               <ExamplePhotoDiagram
                 src={EXAMPLE_PHOTOS.biometrisch.src}
@@ -328,12 +350,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* UPLOAD / CHECKER */}
+        {/* UPLOAD / GENERATOR */}
         <Section
           id="foto-studio"
-          eyebrow="Kostenloser Biometrie-Check"
-          title="Passfoto online erstellen & kostenlos prüfen"
-          subtitle="Wählen Sie Ihr Dokument oder Visumland, laden Sie ein Smartphone-Foto hoch und prüfen Sie das korrigierte Ergebnis sofort kostenlos."
+          eyebrow="Passbild Generator"
+          title="Biometrisches Passbild Generator – selber machen & kostenlos prüfen"
+          subtitle="Wählen Sie Ihr Dokument oder Visumland, laden Sie ein Smartphone-Foto hoch und prüfen Sie das korrigierte Passbild sofort kostenlos."
           className="scroll-mt-2 pt-8 sm:pt-10 lg:pt-12"
         >
           <div className="mx-auto max-w-3xl">
@@ -369,10 +391,10 @@ export default function HomePage() {
         <Section
           id="behoerden-ampel"
           eyebrow="Aktuelle Rechtslage 2026"
-          title="Wo Sie Ihr Online-Foto sofort verwenden dürfen"
+          title="Wo Sie Ihr biometrisches Passbild selber machen dürfen"
         >
           <AnswerBox>
-            Seit dem <strong>1. Mai 2025</strong> gilt in Deutschland für <strong>Personalausweis und Reisepass</strong> die digitale BSI-TR-03170-Übermittlung vor Ort. Für <strong>Führerschein, Gesundheitskarte (eGK), internationale Visa, UK ETA, Österreich &amp; Schweiz</strong> ist die Online-Erstellung jedoch weiterhin ohne Einschränkung zulässig.
+            Seit dem <strong>1. Mai 2025</strong> gilt in Deutschland für <strong>Personalausweis und Reisepass</strong> die digitale BSI-TR-03170-Übermittlung vor Ort – hier ersetzt weder ein selbst erstelltes Foto noch ein klassischer Fotoautomat ohne sichere Übermittlung den Behördenweg. Für <strong>Führerschein, Gesundheitskarte (eGK), internationale Visa, UK ETA, Österreich &amp; Schweiz</strong> ist das Selbermachen online jedoch weiterhin ohne Einschränkung zulässig.
           </AnswerBox>
           <div className="mx-auto mt-8 max-w-5xl">
             <BehoerdenAmpel />
@@ -383,11 +405,11 @@ export default function HomePage() {
         <Section
           id="anforderungen"
           eyebrow="Anforderungen"
-          title="Biometrische Passbild-Vorgaben im Überblick"
+          title="Biometrisches Passbild: Vorgaben im Überblick"
           className="bg-gray-50"
         >
           <AnswerBox>
-            Ein biometrisches Foto benötigt einen hellen, gleichmäßigen Hintergrund, einen neutralen Gesichtsausdruck mit geschlossenem Mund, eine gerade Kopfhaltung ohne Brillenreflexe sowie eine Gesichtshöhe von rund <strong>70–80 % (32–36 mm)</strong>.
+            Ein biometrisches Passbild benötigt einen hellen, gleichmäßigen Hintergrund, einen neutralen Gesichtsausdruck mit geschlossenem Mund, eine gerade Kopfhaltung ohne Brillenreflexe sowie eine Gesichtshöhe von rund <strong>70–80 % (32–36 mm)</strong>.
           </AnswerBox>
           <div className="mx-auto mt-10 max-w-5xl">
             <InfoTable
@@ -413,7 +435,7 @@ export default function HomePage() {
         <Section
           id="beispiele"
           eyebrow="Beispiele"
-          title="Geprüfte Beispiele nach Norm"
+          title="Geprüfte Beispiele für biometrische Passbilder"
           subtitle="Exakte Proportionen, sauber freigestellter Hintergrund und geprüfte Kopf- sowie Augenmaße für DACH und internationale Visa."
         >
           <ul className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
@@ -430,7 +452,7 @@ export default function HomePage() {
 
           <div className="mx-auto mt-6 max-w-5xl rounded-2xl bg-white p-5 ring-1 ring-gray-200 sm:p-8">
             <h3 className="text-xl font-bold tracking-tight text-black sm:text-2xl">
-              Baby- und Kinderpassfotos zu Hause
+              Baby- und Kinderpassfotos zu Hause selber machen
             </h3>
             <div className="grid gap-x-8 md:grid-cols-2">
               <CheckList items={INFANT_RULES.acceptable} />
@@ -440,15 +462,20 @@ export default function HomePage() {
         </Section>
 
         {/* SIZES */}
-        <Section id="groessen" eyebrow="Passfoto-Größen" title="Offizielle Maße in mm & Pixel nach Dokument" className="bg-gray-50">
+        <Section
+          id="groessen"
+          eyebrow="Passbild-Größe"
+          title="Biometrisches Passbild Größe: Maße in mm & Pixel nach Dokument"
+          className="bg-gray-50"
+        >
           <AnswerBox>
-            In Deutschland, Österreich und der Schweiz gilt meist <strong>35 × 45 mm (413 × 531 px)</strong>. Internationale Visa nutzen jedoch oft abweichende Formate wie <strong>600 × 600 px (USA/Indien)</strong> oder <strong>420 × 560 px bei 40–120 KB (China)</strong>.
+            Die Größe eines biometrischen Passbilds beträgt in Deutschland, Österreich und der Schweiz meist <strong>35 × 45 mm (413 × 531 px)</strong>. Internationale Visa nutzen jedoch oft abweichende Formate wie <strong>600 × 600 px (USA/Indien)</strong> oder <strong>420 × 560 px bei 40–120 KB (China)</strong>.
           </AnswerBox>
           <div className="mx-auto mt-10 max-w-5xl">
-            <InfoTable head={["Dokument / Land", "Druckgröße", "Digitaler Upload"]} rows={PHOTO_SIZES} />
+            <InfoTable head={["Dokument / Land", "Passbild-Größe (Druck)", "Digitaler Upload"]} rows={PHOTO_SIZES} />
             <p className="mt-3 flex items-start gap-1.5 px-1 text-xs text-gray-600">
               <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />
-              Behörden und Botschaften können technische Limits anpassen. Unser Tool kalibriert die genannten Vorgaben automatisch.
+              Behörden und Botschaften können technische Limits anpassen. Unser Generator kalibriert die genannten Vorgaben automatisch.
             </p>
           </div>
         </Section>
@@ -457,8 +484,8 @@ export default function HomePage() {
         <Section
           id="ablauf"
           eyebrow="So funktioniert es"
-          title="In 4 Schritten zum fertigen Passfoto"
-          subtitle="Vom Smartphone-Foto zum druck- und portalfertigen Ergebnis in rund 60 Sekunden."
+          title="Biometrisches Passbild selber machen in 4 Schritten"
+          subtitle="Vom Smartphone-Foto zum druck- und portalfertigen Passbild in rund 60 Sekunden – ganz ohne Automat."
         >
           <ol className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_TO_STEPS.map((s, i) => (
@@ -473,7 +500,7 @@ export default function HomePage() {
           </ol>
           <div className="mt-8 text-center">
             <a href="#foto-studio" className={ctaClass}>
-              Foto jetzt anpassen
+              Passbild jetzt selber machen
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </div>
@@ -483,13 +510,13 @@ export default function HomePage() {
         <Section
           id="vergleich"
           eyebrow="Vergleich"
-          title="Online-Service vs. Fotostudio vs. kostenlose Zuschnitt-Tools"
-          subtitle="Der schnelle Weg zu exakten digitalen Visum-Dateien und günstigen 10×15-cm-Drogerieabzügen."
+          title="Passbild selber machen vs. Fotoautomat vs. Fotostudio"
+          subtitle="Wann sich der Generator gegenüber dem Passbildautomat lohnt – für exakte digitale Visum-Dateien und günstige 10×15-cm-Drogerieabzüge."
           className="bg-gray-50"
         >
           <div className="mx-auto max-w-5xl">
             <InfoTable
-              head={["Funktion", SITE_NAME, "Fotostudio", "Gratis-Zuschnitt-Tools"]}
+              head={["Funktion", `${SITE_NAME} (Generator)`, "Fotoautomat", "Fotostudio", "Gratis-Zuschnitt-Tools"]}
               rows={COMPARISON}
               highlightCol={1}
             />
@@ -551,7 +578,7 @@ export default function HomePage() {
         </Section>
 
         {/* FAQ */}
-        <Section id="faq" eyebrow="FAQ" title="Häufige Fragen zum Passfoto-Generator" className="bg-gray-50">
+        <Section id="faq" eyebrow="FAQ" title="Häufige Fragen zum biometrischen Passbild selber machen" className="bg-gray-50">
           <div className="mx-auto flex max-w-3xl flex-col gap-2">
             {FAQS.map((f, i) => (
               <details key={f.question} className="faq-item group rounded-2xl bg-white ring-1 ring-gray-200" open={i === 0}>
@@ -567,7 +594,7 @@ export default function HomePage() {
           </div>
         </Section>
 
-        {/* SPEZIALISIERTE TOOLS (30 Launch-Seiten verlinkt) */}
+        {/* SPEZIALISIERTE TOOLS */}
         <Section
           id="tools"
           eyebrow="Alle Spezial-Tools"
@@ -613,19 +640,19 @@ export default function HomePage() {
           </ul>
         </Section>
 
-        {/* FINAL CTA — identisch zu icao */}
+        {/* FINAL CTA */}
         <section className="px-4 pt-14 pb-14 sm:px-6 sm:pt-20 sm:pb-20">
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-black px-6 py-14 text-center [--dot:oklch(100%_0_0/0.08)] sm:py-20">
             <div className="bg-dots absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true" />
             <div className="relative">
               <h2 className="text-3xl font-bold tracking-tight text-balance text-white sm:text-5xl">
-                Ein Passfoto, das im ersten Anlauf passt.
+                Biometrisches Passbild selber machen – und im ersten Anlauf richtig.
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-pretty text-gray-400 sm:mt-4 sm:text-lg">
                 Foto hochladen, kostenlos prüfen und erst nach der Vorschau entscheiden.
               </p>
               <a href="#foto-studio" className={`${ctaClass} mt-8 w-full max-w-xs sm:w-auto`}>
-                Foto hochladen
+                Passbild selber machen
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             </div>
