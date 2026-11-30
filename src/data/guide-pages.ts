@@ -1,4 +1,5 @@
 import type { GuidePageConfig } from "@/components/archetypes/GuideArticleView";
+import { SITE_NAME } from "@/lib/site";
 
 export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
   "passfoto-qr-code": {
@@ -26,7 +27,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
         id: "wo-kein-qr",
         heading: "2. Für welche Dokumente weiterhin kein QR-Code nötig ist",
         paragraphs: [
-          "Die strikte BSI-TR-03170-Pflicht gilt ausschließlich für hoheitliche Bundesausweise (Personalausweis, Reisepass, elektronischer Aufenthaltstitel eAT). Bei folgenden Dokumenten sind selbstgemachte Online-Fotos und 10×15 cm Druckabzüge weiterhin regulär zulässig:",
+          "Die strikte BSI-TR-03170-Pflicht gilt ausschließlich für hoheitliche Bundesausweise (Personalausweis, Reisepass, elektronischer Aufenthaltstitel eAT). Bei folgenden Dokumenten sind selbst erstellte Online-Fotos und 10×15-cm-Druckabzüge weiterhin regulär zulässig:",
         ],
         bullets: [
           "Deutscher Führerschein (Neuantrag & EU-Pflichtumtausch 2026–2033) sowie Internationaler Führerschein",
@@ -41,7 +42,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
         heading: "3. Vorsicht vor irreführenden „QR-Code-Apps“ im Internet",
         paragraphs: [
           "Einige Online-Generatoren bewerben Selfies weiterhin pauschal als „gültig für Ihren deutschen Personalausweis“. Das stimmt nach geltendem Recht nicht: Wer einen deutschen Personalausweis oder Reisepass mit einem privat ausgedruckten Foto oder nicht zertifiziertem QR-Code beantragt, wird am Schalter zurückgewiesen.",
-          "Bei de.foto setzen wir bewusst auf Transparenz: Unser System prüft und formatiert perfekt alle zulässigen Dokumente (Führerschein, Visa, eGK, Österreich & Schweiz) und weist bei deutschen Ausweisen klar auf das zertifizierte Verfahren vor Ort hin.",
+          `${SITE_NAME} prüft und formatiert ausschließlich Dokumente, für die selbst aufgenommene Fotos zulässig sind (Führerschein, Visa, eGK, Österreich & Schweiz), und weist bei deutschen Ausweisen klar auf das zertifizierte Verfahren vor Ort hin.`,
         ],
       },
     ],
@@ -50,9 +51,9 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
       headers: ["Dokument / Land", "QR-Code Pflicht?", "Passender Weg"],
       rows: [
         ["Personalausweis & Reisepass (DE)", "Ja (BSI TR-03170)", "Bürgeramt-Terminal oder zertifizierter Fotograf/dm"],
-        ["Führerschein & Int. Führerschein (DE)", "Nein", "35×45 mm Ausdruck mit de.foto (ca. 0,29 € bei dm)"],
+        ["Führerschein & Int. Führerschein (DE)", "Nein", `35×45-mm-Ausdruck mit ${SITE_NAME} (ca. 0,29 € bei dm)`],
         ["Krankenkasse eGK (DE)", "Nein", "Direkter Online-JPG-Upload im Kassenportal"],
-        ["UK ETA & alle Visa (USA, Indien, China)", "Nein", "Exakte Portal-JPEG-Datei mit de.foto"],
+        ["UK ETA & alle Visa (USA, Indien, China)", "Nein", `Exakte Portal-JPEG-Datei mit ${SITE_NAME}`],
         ["Reisepass & ID (Österreich)", "Nein", "Selbstgemachtes 35×45 mm Fotopapier zulässig"],
         ["Führerausweis & SwissPass (Schweiz)", "Nein", "35×45 mm Druck bzw. SwissPass-Upload"],
       ],
@@ -75,7 +76,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
       {
         question: "Kann ich zu Hause ein Foto machen und selbst in einen QR-Code für das Bürgeramt umwandeln?",
         answer:
-          "Nein. Nach BSI TR-03170 muss sich der Ersteller kryptografisch als zertifizierter Fotodienstleister authentifizieren — reine Privat-Selfies vom Smartphone lassen sich nicht rechtsgültig in die Behörden-Cloud hochladen.",
+          "Nein. Nach BSI TR-03170 muss sich der Ersteller kryptografisch als zertifizierter Fotodienstleister authentifizieren – private Smartphone-Selfies lassen sich nicht rechtsgültig in die Behörden-Cloud hochladen.",
       },
       {
         question: "Gilt der QR-Code auch für meinen Führerschein-Umtausch?",
@@ -136,11 +137,11 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
       headers: ["Dokument / Land", "Physisch (mm)", "Digital (Pixel)", "Dateigröße"],
       rows: [
         ["DACH Standard (Führerschein, AT, CH)", "35 × 45 mm", "413 × 531 px", "JPEG (300 DPI Druck)"],
-        ["Krankenkasse eGK (TK, AOK …)", "35 × 45 mm Ratio", "≥ 300 × 400 px", "≤ 5 MB"],
-        ["SwissPass (SBB)", "35 × 45 mm Ratio", "≥ 400 × 512 px", "≤ 6 MB"],
+        ["Krankenkasse eGK (TK, AOK …)", "35 × 45 mm (Hochformat)", "≥ 300 × 400 px", "≤ 5 MB"],
+        ["SwissPass (SBB)", "35 × 45 mm (Hochformat)", "≥ 400 × 512 px", "≤ 6 MB"],
         ["UK ETA & Visum", "35 × 45 mm", "≥ 600 × 750 px", "50 KB – 6 MB"],
         ["USA Visum & DV-Lottery", "51 × 51 mm (2×2\")", "600 × 600 px (1:1)", "≤ 240 KB"],
-        ["Indien e-Visum", "51 × 51 mm Ratio", "350×350 – 1000×1000 px", "10 KB – 300 KB"],
+        ["Indien e-Visum", "51 × 51 mm (1:1)", "350×350 – 1000×1000 px", "10 KB – 300 KB"],
         ["China Visum (COVA)", "33 × 48 mm", "354×472 – 420×560 px", "exakt 40 – 120 KB"],
         ["Russland e-Visum", "35 × 45 mm", "450 × 600 px", "20 – 350 KB"],
         ["Saudi-Arabien e-Visum", "1:1 Quadrat", "exakt 200 × 200 px", "5 – 100 KB"],
@@ -175,10 +176,10 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
       },
     ],
     ctaBanner: {
-      heading: "Keine Lust auf manuelles Pixel- & Millimeter-Rechnen?",
-      body: "Wählen Sie Ihr Ziel-Dokument im Studio — unsere Engine kalibriert Kopfhöhe, Pixel und KB-Grenze automatisch.",
+      heading: "Pixel und Millimeter nicht selbst umrechnen?",
+      body: `Wählen Sie Ihr Ziel-Dokument im Studio – ${SITE_NAME} passt Kopfhöhe, Pixel und Dateigröße automatisch an.`,
       href: "/#foto-studio",
-      buttonLabel: "Jetzt Format automatisch zuschneiden",
+      buttonLabel: "Format jetzt automatisch zuschneiden",
     },
     relatedLinks: [
       { href: "/biometrisches-passbild", label: "35×45 mm Generator", description: "DACH-Standardfoto sofort erstellen" },
@@ -209,7 +210,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
         ],
         bullets: [
           "USA Visum (DS-160 & DV-Lottery): Strikt verboten seit 2016 — keine Ausnahme ohne ärztliches Attest nach Augen-OP.",
-          "Indien e-Visum & Konsularvisum: Brillen werden vom Portal-Prüfer regelmäßig abgelehnt.",
+          "Indien e-Visum & Konsularvisum: Brillen werden bei der Portalprüfung regelmäßig abgelehnt.",
           "UK ETA & Großbritannien: GOV.UK rät ausdrücklich zum Abnehmen der Brille.",
           "China, Neuseeland & Australien: Nur bei extrem klarer Sicht akzeptiert — ohne Brille deutlich sicherer.",
         ],
@@ -222,7 +223,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
         ],
         bullets: [
           "Keinerlei Lichtreflexe oder Spiegelungen auf den Gläsern",
-          "Der Brillenrahmen darf weder Pupillen noch Augenbrauen/Augenränder verdecken",
+          "Der Brillenrahmen darf weder Pupillen noch Augenbrauen oder Augenpartien verdecken",
           "Keine getönten Gläser, keine selbsttönenden (phototropen) Gläser und keine Sonnenbrille",
           "Beide Augen sind vollständig und scharf erkennbar",
         ],
@@ -256,9 +257,9 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
     ],
     faqs: [
       {
-        question: "Muss ich auf dem Führerschein-Foto die Brille tragen, wenn ich eine Sehhilfe eingetragen habe?",
+        question: "Muss ich auf dem Führerschein-Foto die Brille tragen, wenn eine Sehhilfe eingetragen ist?",
         answer:
-          "Nein! Auch wenn im Führerschein die Schlüsselzahl 01 (Sehhilfe) steht, dürfen Sie auf dem biometrischen Passfoto ohne Brille fotografiert sein — das wird von vielen Ämtern sogar empfohlen, um Reflexionen zu vermeiden.",
+          "Nein. Auch wenn im Führerschein die Schlüsselzahl 01 (Sehhilfe) vermerkt ist, dürfen Sie auf dem biometrischen Passfoto ohne Brille fotografiert sein – das wird von vielen Ämtern sogar empfohlen, um Reflexionen zu vermeiden.",
       },
       {
         question: "Darf ich Kontaktlinsen auf dem Passbild tragen?",
@@ -298,7 +299,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
         heading: "1. Die optimale Kleiderfarbe: Kontrast zum hellen Hintergrund",
         paragraphs: [
           "Da der Hintergrund bei fast allen Pass- und Visumfotos weiß oder hellgrau ist, sorgt ein dunkles oder mittelkräftiges Oberteil (Marineblau, Anthrazit, Dunkelgrün, Weinrot oder Schwarz) für eine saubere Abgrenzung der Schultern.",
-          "Vermeiden Sie reinweiße Tops/Hemden (besonders beim China-Visum wird Weiß oft abgelehnt), auffällige Neonfarben sowie große Logos oder Schriftzüge im Kragenbereich.",
+          "Vermeiden Sie reinweiße Tops oder Hemden (besonders beim China-Visum wird Weiß oft abgelehnt), Neonfarben sowie große Logos oder Schriftzüge im Kragenbereich.",
         ],
       },
       {
@@ -310,7 +311,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
         bullets: [
           "Haare: Lange Haare hinter die Ohren streichen oder zurückbinden — kein Pony über den Augenbrauen.",
           "Schmuck: Kleine Ohrstecker sind unkritisch; große reflektierende Ohrringe, auffällige Halsketten oder Nasen-Piercings können Reflexionen verursachen.",
-          "Kopfbedeckung: Mützen, Caps oder Stirnbänder sind verboten. Ausnahmen gelten ausschließlich aus religiösen Gründen (z. B. Hijab) — das Gesicht muss von Kinn bis Stirn frei sichtbar bleiben.",
+          "Kopfbedeckungen: Mützen, Caps oder Stirnbänder sind nicht erlaubt. Ausnahmen gelten ausschließlich aus religiösen Gründen (z. B. Hijab) – das Gesicht muss von Kinn bis Stirn frei sichtbar bleiben.",
           "Bart: Ein gepflegter Alltagsbart ist völlig in Ordnung, sofern er Ihrem aktuellen Aussehen entspricht.",
         ],
       },
@@ -329,7 +330,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
         "Alltägliches, dezentes Make-up ohne Glitzer oder extreme Konturierung",
       ],
       donts: [
-        "Weißes T-Shirt oder trägerlose Tops (auf dem engen Ausschnitt wirkt man oft nackt)",
+        "Weißes T-Shirt oder trägerlose Tops (im engen Porträtausschnitt wirkt man schnell unbekleidet)",
         "Uniformen, Tarnmuster oder große Marken-Prints",
         "Kopfhörer, Caps, Haarreifen mit großen Schleifen oder Schönheitsfilter",
       ],
@@ -376,10 +377,10 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
     primaryKeyword: "passfoto selber ausdrucken",
     seoTitle: "Passfoto selber ausdrucken (10×15 cm bei dm/Rossmann & DIN A4)",
     metaDescription:
-      "Passbilder günstig drucken: fertiger 10×15 cm Bogen bei dm, Rossmann, BIPA oder Migros (ab 0,29 €) oder maßstabstreu auf DIN A4 zu Hause ausdrucken.",
+      "Passbilder günstig drucken: fertiger 10×15-cm-Bogen bei dm, Rossmann, BIPA oder Migros (ab 0,29 €) oder maßstabsgetreu auf DIN A4 zu Hause ausdrucken.",
     h1: "Passfoto selber ausdrucken: 10×15 cm in der Drogerie & DIN A4 zu Hause",
     intro:
-      "Warum 6 bis 15 Euro am Drogerie-Passbildautomaten zahlen? Wenn Sie ein zulässiges Dokument (z. B. Führerschein, internationaler Führerschein, Visum, Österreich-Pass oder Schweizer Führerausweis) benötigen, drucken Sie unseren 10×15 cm Bogen als ganz normales Foto für ca. 0,29 € aus.",
+      "Warum 6 bis 15 Euro am Drogerie-Passbildautomaten zahlen? Wenn Sie ein zulässiges Dokument (z. B. Führerschein, internationaler Führerschein, Visum, Österreich-Pass oder Schweizer Führerausweis) benötigen, drucken Sie unseren 10×15-cm-Bogen als ganz normales Foto für ca. 0,29 € aus.",
     readingTime: "3 Min. Lesezeit",
     widget: "druck-studio",
     sections: [
@@ -390,14 +391,14 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
           "An Fotostationen in Drogerien gibt es zwei Menüs: „Passbilder“ (teuer, ca. 5,95 € bis 9,95 €) und „Standard-Fotoabzüge / Sofortfoto 10×15 cm“ (ca. 0,27 € bis 0,39 € pro Bild). Weil unser Bogen exakt 10 × 15 cm bei 300 DPI misst und bereits 4 bzw. 6 fertige Passbilder enthält, wählen Sie einfach das normale 10×15 cm Foto!",
         ],
         bullets: [
-          "Datei per Smartphone-Kabel, WLAN-Übertragung oder USB-Stick ans Fototerminal senden.",
+          "Datei per USB-Kabel, WLAN-Übertragung oder USB-Stick ans Fototerminal senden.",
           "Format „10 × 15 cm Sofortdruck“ ohne automatisches „Optimieren/Zuschneiden“ wählen.",
           "Zuhause mit scharfer Schere oder Cutter entlang der feinen Schnittmarken exakt auf 35 × 45 mm trennen.",
         ],
       },
       {
         id: "heimdrucker-a4",
-        heading: "2. Maßstabstreu zu Hause auf DIN A4 ausdrucken",
+        heading: "2. Maßstabsgetreu zu Hause auf DIN A4 ausdrucken",
         paragraphs: [
           "Wenn Sie einen Farbtintenstrahl-Drucker und glattes Fotopapier (mind. 200 g/m²) zu Hause haben, nutzen Sie unseren PDF-Export für DIN A4. Entscheidend ist die Druckereinstellung: Deaktivieren Sie unbedingt „An Seite anpassen / Verkleinern“ und wählen Sie „Tatsächliche Größe / 100 % Skalierung“.",
         ],
@@ -405,7 +406,7 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
     ],
     dosAndDonts: {
       dos: [
-        "Glattes, glänzendes oder halb-mattes Fotopapier verwenden",
+        "Glattes, glänzendes oder halbmattes Fotopapier verwenden",
         "Beim Terminaldruck eventuelle „Auto-Bildoptimierung / Ränder abschneiden“ deaktivieren",
         "Beim A4-PDF immer mit 100 % Skalierung drucken und nachmessen (35 × 45 mm)",
       ],
@@ -429,22 +430,22 @@ export const GUIDE_PAGES: Record<string, GuidePageConfig> = {
       {
         question: "Darf ich das fertige Passfoto auf normales Druckerpapier drucken?",
         answer:
-          "Nein. Behörden akzeptieren ausschließlich echtes, glattes Fotopapier (glänzend oder halbmatt). Nutzen Sie entweder Fotopapier im Heimdrucker oder drucken Sie unseren 10×15 cm Bogen für ca. 0,29 € direkt bei dm, Rossmann, Müller oder BIPA aus.",
+          "Nein. Behörden akzeptieren ausschließlich echtes, glattes Fotopapier (glänzend oder halbmatt). Nutzen Sie entweder Fotopapier im Heimdrucker oder drucken Sie unseren 10×15-cm-Bogen für ca. 0,29 € direkt bei dm, Rossmann, Müller oder BIPA aus.",
       },
       {
-        question: "Bleibt das 35×45 mm Maß am Drogerie-Terminal exakt erhalten?",
+        question: "Bleibt das 35×45-mm-Maß am Drogerie-Terminal exakt erhalten?",
         answer:
-          "Ja, sofern Sie den 10×15 cm Bogen als 10×15 cm Sofortdruck ausgeben und darauf achten, dass das Terminal keinen starken Zoom-Beschnitt aktiviert.",
+          "Ja, sofern Sie den 10×15-cm-Bogen als 10×15-cm-Sofortdruck ausgeben und darauf achten, dass das Terminal keinen starken Zoom-Beschnitt aktiviert.",
       },
     ],
     ctaBanner: {
-      heading: "Erst KI-Kalibrierung — dann Druckbogen inklusive",
-      body: "Laden Sie Ihr Ausgangsbild im Studio hoch: Wir entfernen den Hintergrund, richten den Kopf aus und erstellen Ihren 10×15 cm sowie DIN A4 Druckbogen automatisch.",
+      heading: "Foto normgerecht zuschneiden – Druckbogen direkt inklusive",
+      body: "Laden Sie Ihr Ausgangsbild im Studio hoch: Wir entfernen den Hintergrund, richten den Kopf aus und erstellen Ihren 10×15-cm- sowie DIN-A4-Druckbogen automatisch.",
       href: "/#foto-studio",
-      buttonLabel: "Jetzt Foto im Studio kalibrieren",
+      buttonLabel: "Jetzt Foto im Studio anpassen",
     },
     relatedLinks: [
-      { href: "/fuehrerschein-foto", label: "Führerschein-Foto", description: "Ideal für den 10×15 cm Druckbogen" },
+      { href: "/fuehrerschein-foto", label: "Führerschein-Foto", description: "Ideal für den 10×15-cm-Druckbogen" },
       { href: "/oesterreich/passfoto", label: "Passfoto Österreich", description: "Inkl. BIPA & dm AT Druckhinweisen" },
       { href: "/ratgeber/passbild-groesse", label: "Passbild-Größe", description: "Alle Maße in mm, cm & Pixel" },
       { href: "/ratgeber/passfoto-qr-code", label: "QR-Code Regeln (DE)", description: "Wann kein Druck erlaubt ist" },

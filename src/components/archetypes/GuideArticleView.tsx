@@ -72,38 +72,40 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
           <div className="relative overflow-hidden rounded-3xl bg-gray-100 p-6 sm:p-10">
             <div className="bg-dots pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="relative z-10">
-            <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 font-mono text-xs text-slate">
-              <Link href="/" className="hover:text-ink">Startseite</Link>
-              <span>/</span>
-              <span>Ratgeber</span>
-              <span>/</span>
-              <span className="font-semibold text-ink">{data.breadcrumbLabel}</span>
-            </nav>
+              <nav aria-label="Breadcrumb" className="mb-4 font-mono text-xs text-gray-600">
+                <ol className="flex flex-wrap items-center gap-1.5">
+                  <li><Link href="/" className="hover:text-black">Startseite</Link></li>
+                  <li aria-hidden="true">/</li>
+                  <li>Ratgeber</li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page" className="font-semibold text-black">{data.breadcrumbLabel}</li>
+                </ol>
+              </nav>
 
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-ink">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-bold">
-                <BookOpenCheck className="size-3.5 text-cta" aria-hidden="true" />
-                Geprüfter Behörden-Ratgeber
-              </span>
-              <span>Stand: {LAST_REVIEWED.label}</span>
-              <span>· {data.readingTime}</span>
-            </div>
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-gray-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-semibold text-black ring-1 ring-gray-200">
+                  <BookOpenCheck className="size-3.5 text-amber-700" aria-hidden="true" />
+                  Geprüfter Behörden-Ratgeber
+                </span>
+                <span>Stand: {LAST_REVIEWED.label}</span>
+                <span>· {data.readingTime}</span>
+              </div>
 
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl lg:leading-[1.08]">
-              {data.h1}
-            </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed font-medium text-gray-600 sm:text-lg">
-              {data.intro}
-            </p>
+              <h1 className="mt-4 text-3xl font-bold tracking-tight text-black sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+                {data.h1}
+              </h1>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed font-medium text-gray-600 sm:text-lg">
+                {data.intro}
+              </p>
             </div>
           </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
+          <div className="grid gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
             <aside className="hidden lg:block">
-              <div className="sticky top-24 rounded-3xl border border-line bg-surface p-5">
-                <p className="font-mono text-xs font-bold tracking-wider text-slate uppercase">
+              <div className="sticky top-24 rounded-2xl bg-white p-5 ring-1 ring-gray-200">
+                <p className="font-mono text-xs font-bold tracking-wider text-gray-600 uppercase">
                   Inhaltsverzeichnis
                 </p>
                 <nav aria-label="Inhaltsverzeichnis" className="mt-3 space-y-2 text-sm">
@@ -111,19 +113,19 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
                     <a
                       key={s.id}
                       href={`#${s.id}`}
-                      className="block leading-snug text-slate transition-colors hover:text-cta"
+                      className="block leading-snug text-gray-600 transition-colors hover:text-amber-700"
                     >
                       {s.heading}
                     </a>
                   ))}
-                  <a href="#faq" className="block text-slate hover:text-cta">
+                  <a href="#faq" className="block text-gray-600 hover:text-amber-700">
                     Häufige Fragen
                   </a>
                 </nav>
-                <div className="mt-5 border-t border-line pt-4">
+                <div className="mt-5 border-t border-gray-200 pt-4">
                   <Link
                     href={data.ctaBanner.href}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-cta px-4 py-2.5 text-xs font-bold text-cta-ink hover:bg-cta-hover"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-amber-500 active:bg-amber-500"
                   >
                     {data.ctaBanner.buttonLabel}
                     <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -132,7 +134,7 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
               </div>
             </aside>
 
-            <article className="space-y-8">
+            <article className="min-w-0 space-y-8">
               {data.widget === "qr-baum" && <QrEntscheidungsbaum />}
               {data.widget === "druck-studio" && <DachPrintStudio allowCustomUpload />}
 
@@ -140,21 +142,21 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
                 <section
                   key={sec.id}
                   id={sec.id}
-                  className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-8"
+                  className="scroll-mt-24 rounded-2xl bg-white p-6 ring-1 ring-gray-200 sm:p-8"
                 >
-                  <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+                  <h2 className="text-xl font-bold tracking-tight text-black sm:text-2xl">
                     {sec.heading}
                   </h2>
-                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate sm:text-base">
+                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-gray-700 sm:text-base">
                     {sec.paragraphs.map((p) => (
                       <p key={p}>{p}</p>
                     ))}
                   </div>
                   {sec.bullets && (
-                    <ul className="mt-4 space-y-2 text-sm text-ink">
+                    <ul className="mt-4 space-y-2 text-sm text-black">
                       {sec.bullets.map((b) => (
                         <li key={b} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" />
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -164,27 +166,27 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
               ))}
 
               {data.comparisonTable && (
-                <section className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
-                  <h2 className="text-xl font-extrabold text-ink">{data.comparisonTable.caption}</h2>
+                <section className="rounded-2xl bg-white p-6 ring-1 ring-gray-200 sm:p-8">
+                  <h2 className="text-xl font-bold text-black">{data.comparisonTable.caption}</h2>
                   <div className="mt-4 overflow-x-auto">
                     <table className="w-full text-left text-xs sm:text-sm">
                       <thead>
-                        <tr className="border-b border-line text-slate">
+                        <tr className="border-b border-gray-200 text-gray-600">
                           {data.comparisonTable.headers.map((h) => (
-                            <th key={h} className="py-2.5 pr-4 font-bold">
+                            <th key={h} scope="col" className="py-2.5 pr-4 font-bold">
                               {h}
                             </th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-line">
+                      <tbody className="divide-y divide-gray-100">
                         {data.comparisonTable.rows.map((r, i) => (
                           <tr key={i}>
                             {r.map((cell, ci) => (
                               <td
                                 key={ci}
                                 className={`py-2.5 pr-4 ${
-                                  ci === 0 ? "font-semibold text-ink" : "font-mono text-xs text-slate sm:text-sm"
+                                  ci === 0 ? "font-semibold text-black" : "font-mono text-xs text-gray-600 sm:text-sm"
                                 }`}
                               >
                                 {cell}
@@ -200,23 +202,23 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
 
               {data.dosAndDonts && (
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-3xl border border-line bg-sage p-6">
-                    <p className="font-mono text-xs font-bold text-ok uppercase">Erlaubt / Empfohlen</p>
-                    <ul className="mt-3 space-y-2 text-sm text-ink">
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+                    <p className="font-mono text-xs font-bold text-emerald-900 uppercase">Erlaubt / Empfohlen</p>
+                    <ul className="mt-3 space-y-2 text-sm text-black">
                       {data.dosAndDonts.dos.map((d) => (
                         <li key={d} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" />
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
                           <span>{d}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <div className="rounded-3xl border border-line bg-blush p-6">
-                    <p className="font-mono text-xs font-bold text-cta uppercase">Häufige Ablehnungsgründe</p>
-                    <ul className="mt-3 space-y-2 text-sm text-ink">
+                  <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6">
+                    <p className="font-mono text-xs font-bold text-amber-950 uppercase">Häufige Ablehnungsgründe</p>
+                    <ul className="mt-3 space-y-2 text-sm text-black">
                       {data.dosAndDonts.donts.map((d) => (
                         <li key={d} className="flex items-start gap-2">
-                          <XCircle className="mt-0.5 size-4 shrink-0 text-cta" aria-hidden="true" />
+                          <XCircle className="mt-0.5 size-4 shrink-0 text-red-700" aria-hidden="true" />
                           <span>{d}</span>
                         </li>
                       ))}
@@ -225,9 +227,9 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
                 </div>
               )}
 
-              <div className="rounded-3xl border border-line bg-surface p-5">
-                <p className="font-mono text-xs font-bold text-slate uppercase">
-                  Verwendete offizielle Quellen (E-E-A-T)
+              <div className="rounded-2xl bg-white p-5 ring-1 ring-gray-200">
+                <p className="font-mono text-xs font-bold text-gray-600 uppercase">
+                  Verwendete offizielle Quellen
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {data.sources.map((src) => (
@@ -236,21 +238,22 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
                       href={src.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-cta hover:text-cta"
+                      className="inline-flex min-h-10 items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1.5 text-xs font-semibold text-black hover:border-amber-400 hover:bg-amber-50 hover:text-amber-800"
                     >
                       {src.name}
                       <ExternalLink className="size-3" aria-hidden="true" />
+                      <span className="sr-only"> (öffnet in neuem Tab)</span>
                     </a>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-[28px] bg-ink p-6 text-white sm:p-8">
-                <h2 className="text-xl font-extrabold sm:text-2xl">{data.ctaBanner.heading}</h2>
+              <div className="rounded-3xl bg-black p-6 text-white sm:p-8">
+                <h2 className="text-xl font-bold sm:text-2xl">{data.ctaBanner.heading}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-gray-300">{data.ctaBanner.body}</p>
                 <Link
                   href={data.ctaBanner.href}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-bold text-cta-ink hover:bg-cta-hover"
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-500 active:bg-amber-500"
                 >
                   {data.ctaBanner.buttonLabel}
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -260,12 +263,12 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
           </div>
         </section>
 
-        <div className="border-t border-line bg-surface px-4 sm:px-6 lg:px-8">
+        <div className="border-t border-gray-200 bg-gray-50 px-4 sm:px-6 lg:px-8">
           <FaqAccordion items={data.faqs} />
         </div>
 
         <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs font-bold tracking-wider text-slate uppercase">
+          <p className="font-mono text-xs font-bold tracking-wider text-gray-600 uppercase">
             Weiterführende Seiten
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -273,13 +276,13 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
               <Link
                 key={l.href}
                 href={l.href}
-                className="group rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-cta"
+                className="group rounded-2xl bg-white p-4 ring-1 ring-gray-200 transition-colors hover:bg-amber-50 hover:ring-amber-400"
               >
-                <span className="flex items-center justify-between font-bold text-ink group-hover:text-cta">
+                <span className="flex items-center justify-between font-bold text-black group-hover:text-amber-800">
                   {l.label}
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-slate">{l.description}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-gray-600">{l.description}</span>
               </Link>
             ))}
           </div>

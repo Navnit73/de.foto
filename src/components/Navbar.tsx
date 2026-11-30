@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
@@ -40,6 +40,7 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [scrollingDown, setScrollingDown] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -56,8 +57,13 @@ export default function Navbar({
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const wide = window.matchMedia("(min-width: 768px)");
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    const wide = window.matchMedia("(min-width: 1024px)");
     const onWide = () => wide.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
@@ -94,39 +100,40 @@ export default function Navbar({
             <span className="truncate">{SITE_NAME}</span>
           </Link>
 
-          <nav aria-label="Hauptnavigation" className="flex shrink-0 items-center gap-1.5 text-sm md:gap-1">
+          <nav aria-label="Hauptnavigation" className="flex shrink-0 items-center gap-1.5 text-sm lg:gap-1">
             {resolvedLinks.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className="hidden rounded-lg px-3 py-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-black md:block"
+                className="hidden rounded-lg px-3 py-2.5 text-gray-600 transition-colors hover:bg-gray-100 hover:text-black lg:block"
               >
                 {label}
               </Link>
             ))}
             <a
               href={ctaHref}
-              className="ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 font-semibold whitespace-nowrap text-black transition-colors hover:bg-amber-500 active:bg-amber-500 sm:px-4"
+              className="ml-1 inline-flex min-h-11 max-w-[190px] items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 font-semibold whitespace-nowrap text-black transition-colors hover:bg-amber-500 active:bg-amber-500 sm:max-w-none sm:px-4"
             >
-              {ctaText}
+              <span className="truncate">{ctaText}</span>
               {priceText && <span className="max-[379px]:hidden">· {priceText}</span>}
             </a>
             <button
+              ref={menuBtnRef}
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "Menü schließen" : "Menü öffnen"}
-              className="flex size-10 items-center justify-center rounded-lg text-black transition-colors active:bg-gray-100 md:hidden"
+              aria-label={open ? (swissSpelling ? "Menü schliessen" : "Menü schließen") : "Menü öffnen"}
+              className="flex size-11 items-center justify-center rounded-lg text-black transition-colors hover:bg-gray-100 active:bg-gray-100 lg:hidden"
             >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
           </nav>
         </div>
 
         <div
           id="mobile-menu"
-          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out lg:hidden ${
             open ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
           }`}
           inert={!open}
@@ -138,10 +145,10 @@ export default function Navbar({
                   key={href}
                   href={href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between border-b border-gray-100 px-1 py-3.5 text-base font-medium text-black last:border-0 active:text-amber-700"
+                  className="flex min-h-11 items-center justify-between border-b border-gray-100 px-1 py-3.5 text-base font-medium text-black last:border-0 active:text-amber-700"
                 >
                   {label}
-                  <ArrowRight className="size-4 text-gray-400" />
+                  <ArrowRight className="size-4 text-gray-500" aria-hidden="true" />
                 </Link>
               ))}
             </nav>
@@ -149,12 +156,12 @@ export default function Navbar({
               <a
                 href={ctaHref}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 font-semibold text-black active:bg-amber-500"
+                className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 font-semibold text-black active:bg-amber-500"
               >
                 {ctaText}
                 {priceText && <> · {priceText}</>}
               </a>
-              <p className="mt-2 text-center text-xs text-gray-500">
+              <p className="mt-2 text-center text-xs text-gray-600">
                 Kostenlose Vorschau · Zahlung erst beim Download
               </p>
             </div>

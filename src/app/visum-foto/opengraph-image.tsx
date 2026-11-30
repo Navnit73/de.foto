@@ -7,6 +7,6 @@ export default function OpenGraphImage() {
   return renderOgImage({
     eyebrow: "Internationale Visa & ETA",
     title: "Visum-Foto für 12 Länder online erstellen",
-    detail: "USA · UK ETA · Indien · China · Russland · Saudi · Neuseeland",
+    detail: "USA · UK ETA · Indien · China · Russland · Saudi-Arabien · Neuseeland",
   });
 }

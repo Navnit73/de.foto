@@ -54,10 +54,10 @@
   --color-cta-soft: var(--color-cta-soft);
   --color-cta-soft-ink: var(--color-cta-soft-ink);
 
-  --color-cobalt: #d97706;
-  --color-cobalt-dark: #b45309;
+  --color-cobalt: #b45309;
+  --color-cobalt-dark: #92400e;
   --color-cobalt-soft: #fffbeb;
-  --color-copper: #d97706;
+  --color-copper: #b45309;
   --color-copper-soft: #fffbeb;
 
   --color-ok: var(--color-ok);

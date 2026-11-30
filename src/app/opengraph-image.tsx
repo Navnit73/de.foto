@@ -5,8 +5,8 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderOgImage({
-    eyebrow: "DE · AT · CH Präzisions-Studio",
+    eyebrow: "DE · AT · CH Passfoto-Studio",
     title: "Passfoto & Visumfoto online erstellen",
-    detail: "Führerschein · UK ETA · Visa · eGK · 10×15 cm Druckbogen",
+    detail: "Führerschein · UK ETA · Visa · eGK · 10×15-cm-Druckbogen",
   });
 }

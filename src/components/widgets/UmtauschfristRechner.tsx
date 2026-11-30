@@ -64,47 +64,49 @@ export default function UmtauschfristRechner() {
     } else {
       deadline = "19. Januar 2033";
       status = "zukunft";
-      note = "Ausstellungsjahr 2012 bis 18.01.2013 muss bis zum 19. Januar 2033 getauscht werden.";
+      note = "Führerscheine mit Ausstellungsdatum von 2012 bis zum 18.01.2013 müssen bis zum 19. Januar 2033 umgetauscht werden.";
     }
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
-      <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-cobalt uppercase">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-gray-200 sm:p-7">
+      <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-amber-700 uppercase">
         <CalendarClock className="size-4" aria-hidden="true" />
         Interaktiver Umtauschfrist-Rechner (DE)
       </div>
-      <h2 className="mt-1 text-xl font-extrabold text-ink sm:text-2xl">
+      <h2 className="mt-1 text-xl font-bold text-black sm:text-2xl">
         Wann müssen Sie Ihren Führerschein umtauschen?
       </h2>
-      <p className="mt-1 text-sm text-slate">
+      <p className="mt-1 text-sm text-gray-600">
         Prüfen Sie Ihre gesetzliche Frist — für jeden Umtausch benötigen Sie ein aktuelles biometrisches 35×45 mm Foto.
       </p>
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         <div>
-          <span className="mb-1.5 block text-xs font-bold text-slate uppercase">
+          <span className="mb-1.5 block text-xs font-bold text-gray-600 uppercase">
             1. Aktueller Führerschein
           </span>
-          <div className="grid grid-cols-2 gap-2">
+          <div role="group" aria-label="Aktuellen Führerschein wählen" className="grid grid-cols-2 gap-2">
             <button
               type="button"
+              aria-pressed={cardType === "karte"}
               onClick={() => setCardType("karte")}
-              className={`rounded-xl border px-3 py-2.5 text-left text-xs font-semibold sm:text-sm ${
+              className={`min-h-11 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-colors sm:text-sm ${
                 cardType === "karte"
-                  ? "border-cobalt bg-cobalt-soft text-cobalt"
-                  : "border-line bg-canvas text-ink"
+                  ? "border-amber-400 bg-amber-400 text-black"
+                  : "border-gray-200 bg-gray-50 text-black hover:border-amber-400"
               }`}
             >
               Scheckkarte (ab 1999)
             </button>
             <button
               type="button"
+              aria-pressed={cardType === "papier"}
               onClick={() => setCardType("papier")}
-              className={`rounded-xl border px-3 py-2.5 text-left text-xs font-semibold sm:text-sm ${
+              className={`min-h-11 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-colors sm:text-sm ${
                 cardType === "papier"
-                  ? "border-cobalt bg-cobalt-soft text-cobalt"
-                  : "border-line bg-canvas text-ink"
+                  ? "border-amber-400 bg-amber-400 text-black"
+                  : "border-gray-200 bg-gray-50 text-black hover:border-amber-400"
               }`}
             >
               Papier (grau / rosa)
@@ -115,14 +117,14 @@ export default function UmtauschfristRechner() {
         <div>
           {cardType === "karte" ? (
             <>
-              <label htmlFor="fs-issue-year" className="mb-1.5 block text-xs font-bold text-slate uppercase">
+              <label htmlFor="fs-issue-year" className="mb-1.5 block text-xs font-bold text-gray-600 uppercase">
                 2. Ausstellungsjahr (Feld 4a auf Vorderseite)
               </label>
               <select
                 id="fs-issue-year"
                 value={issueYear}
                 onChange={(e) => setIssueYear(e.target.value)}
-                className="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm font-semibold text-ink"
+                className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500"
               >
                 <option value="1999-2001">1999 – 2001</option>
                 <option value="2002-2004">2002 – 2004 (Aktuelle Frist)</option>
@@ -137,16 +139,16 @@ export default function UmtauschfristRechner() {
             </>
           ) : (
             <>
-              <label htmlFor="fs-birth" className="mb-1.5 block text-xs font-bold text-slate uppercase">
+              <label htmlFor="fs-birth" className="mb-1.5 block text-xs font-bold text-gray-600 uppercase">
                 2. Ihr Geburtsjahr
               </label>
               <select
                 id="fs-birth"
                 value={birthGroup}
                 onChange={(e) => setBirthGroup(e.target.value)}
-                className="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm font-semibold text-ink"
+                className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500"
               >
-                <option value="1971+">1953 oder später (inkl. ab 1971)</option>
+                <option value="1971+">1953 oder später</option>
                 <option value="vor-1953">Vor 1953 geboren</option>
               </select>
             </>
@@ -155,18 +157,22 @@ export default function UmtauschfristRechner() {
       </div>
 
       <div
+        aria-live="polite"
         className={`mt-5 flex items-start gap-3 rounded-xl border p-4 ${
           status === "abgelaufen"
             ? "border-red-200 bg-red-50 text-red-950"
             : status === "akut"
-              ? "border-amber-200 bg-warn-soft text-amber-950"
-              : "border-emerald-200 bg-ok-soft text-emerald-950"
+              ? "border-amber-300 bg-amber-50 text-amber-950"
+              : "border-emerald-200 bg-emerald-50 text-emerald-950"
         }`}
       >
         {status === "zukunft" ? (
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-ok" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-700" aria-hidden="true" />
         ) : (
-          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-warn" aria-hidden="true" />
+          <AlertTriangle
+            className={`mt-0.5 size-5 shrink-0 ${status === "abgelaufen" ? "text-red-700" : "text-amber-700"}`}
+            aria-hidden="true"
+          />
         )}
         <div>
           <p className="font-mono text-xs font-bold uppercase">Ihre gesetzliche Frist</p>

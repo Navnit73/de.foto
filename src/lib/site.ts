@@ -4,10 +4,10 @@
  * (NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SITE_NAME, NEXT_PUBLIC_CONTACT_EMAIL).
  */
 
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME?.trim() || "de.foto";
+export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME?.trim() || "fotonorm.de";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://de.foto"
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://fotonorm.de"
 ).replace(/\/+$/, "");
 
 export function getSiteUrl(): string {
@@ -17,7 +17,7 @@ export function getSiteUrl(): string {
 export const SUPPORT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
   process.env.SUPPORT_EMAIL?.trim() ||
-  "support@de.foto";
+  "support@fotonorm.de";
 
 export const LAST_REVIEWED = {
   iso: "2026-11-29",

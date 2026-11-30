@@ -9,6 +9,6 @@ export default function OpenGraphImage() {
   return renderOgImage({
     eyebrow: data.breadcrumbLabel,
     title: data.h1,
-    detail: "35 × 45 mm · 413 × 531 px · 10×15 cm Druckbogen",
+    detail: "35 × 45 mm · 413 × 531 px · 10×15-cm-Druckbogen",
   });
 }

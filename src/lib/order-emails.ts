@@ -59,7 +59,7 @@ export function customerOrderEmail(o: OrderRecord): { subject: string; html: str
   ${row("Gesamtbetrag (inkl. MwSt.)", price)}
 </table>
 <p style="margin:18px 0 0;padding:12px 14px;background:#f9f8f6;border:1px solid #e4e0d8;border-radius:10px;font-size:13px;color:#3d4654;line-height:1.6">
-  <strong>Praxis-Tipp:</strong> Laden Sie die JPG-Datei für Online-Portale unverändert hoch (ohne zusätzliches Zuschneiden). Für Papierabzüge können Sie den 10×15 cm Druckbogen direkt auf der Download-Seite erstellen und bei dm, Rossmann, Müller, BIPA oder Migros ausdrucken.
+  <strong>Praxis-Tipp:</strong> Laden Sie die JPG-Datei für Online-Portale unverändert hoch (ohne zusätzliches Zuschneiden). Für Papierabzüge können Sie den 10×15-cm-Druckbogen direkt auf der Download-Seite erstellen und bei dm, Rossmann, Müller, BIPA oder Migros ausdrucken.
 </p>
 <p style="margin:14px 0 0;font-size:12px;color:#556070;line-height:1.6">
   <strong>Bestätigung gemäß § 356 Abs. 5 BGB:</strong> Sie haben vor Abschluss der Bestellung ausdrücklich zugestimmt, dass wir vor Ablauf der Widerrufsfrist mit der Bereitstellung der digitalen Inhalte beginnen, und Ihre Kenntnis bestätigt, dass Ihr Widerrufsrecht mit Beginn der Ausführung erlischt.

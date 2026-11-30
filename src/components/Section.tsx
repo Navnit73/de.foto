@@ -33,7 +33,7 @@ export default function Section({
             {title}
           </h2>
           {subtitle && (
-            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-pretty text-gray-500 sm:mt-4 sm:text-lg">
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-pretty text-gray-600 sm:mt-4 sm:text-lg">
               {subtitle}
             </p>
           )}
@@ -71,7 +71,7 @@ export function InfoTable({ caption, head, rows, highlightCol }: InfoTableProps)
       )}
       <div className="rounded-xl sm:overflow-x-auto sm:bg-white">
         <table className="block w-full text-left text-sm sm:table sm:min-w-[560px] sm:text-base">
-          <thead className="sr-only sm:not-sr-only sm:table-header-group sm:text-gray-500">
+          <thead className="sr-only sm:not-sr-only sm:table-header-group sm:text-gray-600">
             <tr>
               {head.map((h, i) => (
                 <th
@@ -102,7 +102,7 @@ export function InfoTable({ caption, head, rows, highlightCol }: InfoTableProps)
                   <td
                     key={`${first}-${i}`}
                     data-label={head[i + 1]}
-                    className={`block py-1 align-top before:block before:text-xs before:font-medium before:text-gray-400 before:content-[attr(data-label)] sm:table-cell sm:px-3 sm:py-3 sm:before:hidden ${
+                    className={`block py-1 align-top before:block before:text-xs before:font-medium before:text-gray-600 before:content-[attr(data-label)] sm:table-cell sm:px-3 sm:py-3 sm:before:hidden ${
                       i + 1 === highlightCol ? "font-semibold text-black" : "text-gray-600"
                     }`}
                   >

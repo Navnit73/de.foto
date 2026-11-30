@@ -1,12 +1,36 @@
 import Link from "next/link";
-import { AlertCircle, ArrowRight, CheckCircle2, ExternalLink, FileWarning, Globe2 } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, ExternalLink, FileWarning } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import LandingHero from "@/components/LandingHero";
+import Section from "@/components/Section";
 import PhotoStudioUploader from "@/components/PhotoStudioUploader";
 import FaqAccordion, { type FaqItem } from "@/components/widgets/FaqAccordion";
 import { getDocumentById } from "@/config/dach-documents";
 import { LAST_REVIEWED } from "@/lib/site";
+
+const HERO_PORTRAITS = [
+  "/images/user-portrait-2.jpg",
+  "/images/user-portrait-3.jpg",
+  "/images/user-portrait-4.jpg",
+] as const;
+
+function formatSplitHeading(h1: string) {
+  for (const sep of [" – ", " — ", ": "]) {
+    const idx = h1.indexOf(sep);
+    if (idx > 0) {
+      return (
+        <>
+          {h1.slice(0, idx)}
+          {sep}
+          <span className="text-amber-700">{h1.slice(idx + sep.length)}</span>
+        </>
+      );
+    }
+  }
+  return h1;
+}
 
 export interface VisaPageConfig {
   slug: string;
@@ -29,6 +53,7 @@ export interface VisaPageConfig {
 
 export default function VisaPortalStudioView({ data }: { data: VisaPageConfig }) {
   const doc = getDocumentById(data.documentId);
+  const portraitSrc = HERO_PORTRAITS[data.slug.length % HERO_PORTRAITS.length];
 
   return (
     <>
@@ -42,7 +67,7 @@ export default function VisaPortalStudioView({ data }: { data: VisaPageConfig })
         howToSteps={[
           { name: "Frontalaufnahme hochladen", text: "Smartphone-Foto bei gleichmäßigem Licht aufnehmen und hochladen." },
           { name: "Portal-Kalibrierung", text: `Automatischer Zuschnitt auf ${doc.pixelLabel} und ${doc.fileSizeLabel}.` },
-          { name: "Kostenlos prüfen & laden", text: "Vorschau kostenlos kontrollieren und fertige JPEG-Datei samt 10×15 cm Druckbogen speichern." },
+          { name: "Kostenlos prüfen & laden", text: "Vorschau kostenlos kontrollieren und fertige JPEG-Datei samt 10×15-cm-Druckbogen speichern." },
         ]}
         breadcrumbs={[
           { name: "Startseite", path: "/" },
@@ -56,145 +81,158 @@ export default function VisaPortalStudioView({ data }: { data: VisaPageConfig })
       <Navbar ctaHref="#foto-studio" ctaText={`${data.countryName}-Foto prüfen`} />
 
       <main id="main-content" className="flex-1">
-        {/* Hero im icao-Stil */}
-        <section className="mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-32 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 font-mono text-xs text-gray-500">
-            <Link href="/" className="hover:text-black">Startseite</Link>
-            <span>/</span>
-            <Link href="/visum-foto" className="hover:text-black">Visum-Foto</Link>
-            <span>/</span>
-            <span className="font-semibold text-black">{data.countryName}</span>
-          </nav>
+        <LandingHero
+          breadcrumbs={[
+            { label: "Startseite", href: "/" },
+            { label: "Visum-Foto", href: "/visum-foto" },
+            { label: data.countryName },
+          ]}
+          badgeText={`${data.portalName} · Stand ${LAST_REVIEWED.label}`}
+          h1={formatSplitHeading(data.h1)}
+          intro={data.intro}
+          primaryCtaLabel={`${data.countryName}-Foto hochladen`}
+          secondaryCtaHref="#spezifikation"
+          secondaryCtaLabel="Offizielle Maße"
+          features={[
+            doc.sizeLabel,
+            doc.pixelLabel,
+            "Inkl. 10×15-cm-Druckbogen",
+          ]}
+          imageSrc={portraitSrc}
+          imageAlt={`Biometrisches Visumfoto-Beispiel für ${data.countryName} (${doc.sizeLabel})`}
+          captionLeft={`${doc.sizeLabel} · ${doc.pixelLabel}`}
+        />
 
-          <h1 className="text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.08] font-bold tracking-tight text-black">
-            {data.h1}
-          </h1>
+        <Section
+          id="foto-studio"
+          eyebrow={`${data.countryName} Visum-Studio`}
+          title={`${data.countryName}-Foto jetzt erstellen & prüfen`}
+          subtitle={`Automatische Kalibrierung auf ${doc.sizeLabel} (${doc.pixelLabel})${doc.fileSizeLabel ? ` · ${doc.fileSizeLabel}` : ""}.`}
+          className="scroll-mt-2 pt-8 sm:pt-10 lg:pt-12"
+        >
+          <div className="mx-auto max-w-3xl">
+            <PhotoStudioUploader
+              initialDocumentId={data.documentId}
+              variantOptions={data.variantOptions}
+              ctaLabel={`${data.countryName}-Foto kostenlos prüfen`}
+            />
+          </div>
+        </Section>
 
-          <div className="relative mt-6 overflow-hidden rounded-3xl bg-gray-100 p-5 sm:p-8 lg:p-10">
-            <div className="bg-dots pointer-events-none absolute inset-0" aria-hidden="true" />
-            <div className="relative z-10 grid items-start gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-mono text-xs font-bold text-ink">
-                  <Globe2 className="size-3.5 text-cta" aria-hidden="true" />
-                  {data.portalName} · Stand {LAST_REVIEWED.label}
-                </span>
-
-                <p className="mt-4 text-base leading-relaxed font-medium text-ink sm:text-lg">{data.intro}</p>
-
-                {/* Kompaktes Portal-Datenblatt */}
-                <div className="mt-6 rounded-2xl border border-white/60 bg-surface p-4 sm:p-5">
-                  <p className="mb-2.5 font-mono text-[11px] font-bold tracking-wider text-cta uppercase">
-                    Offizielle Portal-Spezifikation
+        {/* Offizielle Portal-Spezifikation */}
+        <section id="spezifikation" className="scroll-mt-24 bg-gray-50 py-10 sm:py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl bg-white p-6 ring-1 ring-gray-200 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-mono text-xs font-bold tracking-wider text-amber-700 uppercase">
+                    Offizielle Portal-Spezifikation · {data.portalName}
                   </p>
-                  <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-sm">
-                    {data.requirements.map((req) => (
-                      <div key={req.label} className="border-t border-line/70 pt-2">
-                        <dt className="text-[11px] font-medium text-slate">{req.label}</dt>
-                        <dd className="font-mono font-semibold text-ink">{req.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-ok">
-                      <CheckCircle2 className="size-3.5" aria-hidden="true" />
-                      Vorgaben durch automatische Prüfung abgedeckt
-                    </span>
-                    <a
-                      href={doc.officialSourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-bold text-cta hover:underline"
-                    >
-                      {doc.officialSourceName}
-                      <ExternalLink className="size-3" aria-hidden="true" />
-                    </a>
+                  <h2 className="mt-1 text-xl font-bold text-black sm:text-2xl">
+                    Technische Foto-Vorgaben für {data.countryName}
+                  </h2>
+                </div>
+                <a
+                  href={doc.officialSourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 underline-offset-4 hover:underline"
+                >
+                  Quelle: {doc.officialSourceName}
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                  <span className="sr-only"> (öffnet in neuem Tab)</span>
+                </a>
+              </div>
+
+              <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {data.requirements.map((req) => (
+                  <div key={req.label} className="min-w-0 rounded-xl border border-gray-200 bg-gray-50 p-3.5">
+                    <dt className="text-xs font-medium text-gray-600">{req.label}</dt>
+                    <dd className="mt-1 break-words font-mono text-sm font-semibold text-black">{req.value}</dd>
                   </div>
+                ))}
+              </dl>
+
+              <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
+                <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                Alle genannten Grenzwerte werden beim Export automatisch geprüft und eingehalten.
+              </p>
+            </div>
+
+            {/* Typische Portal-Ablehnungsgründe & Lösung */}
+            <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+              <div className="min-w-0 rounded-2xl bg-white p-6 ring-1 ring-gray-200 sm:p-7">
+                <div className="flex items-center gap-2 font-mono text-xs font-bold text-amber-700 uppercase">
+                  <FileWarning className="size-4" aria-hidden="true" />
+                  Typische Upload-Fehler im {data.portalName}
+                </div>
+                <h2 className="mt-1 text-xl font-bold text-black sm:text-2xl">
+                  Warum selbst zugeschnittene Fotos oft abgelehnt werden
+                </h2>
+                <div className="mt-5 space-y-3">
+                  {data.portalErrors.map((err) => (
+                    <div key={err.errorText} className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
+                      <p className="flex items-start gap-2 font-mono text-xs font-bold text-amber-800 sm:text-sm">
+                        <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                        {err.errorText}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{err.fix}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div>
-                <PhotoStudioUploader
-                  initialDocumentId={data.documentId}
-                  variantOptions={data.variantOptions}
-                  ctaLabel={`${data.countryName}-Foto kostenlos prüfen`}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Typische Portal-Ablehnungsgründe & Lösung */}
-        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
-            <div className="rounded-[24px] border border-line bg-surface p-6 sm:p-7">
-              <div className="flex items-center gap-2 font-mono text-xs font-bold text-cta uppercase">
-                <FileWarning className="size-4" aria-hidden="true" />
-                Typische Upload-Fehler im {data.portalName}
-              </div>
-              <h2 className="mt-1 text-xl font-extrabold text-ink sm:text-2xl">
-                Warum selbst zugeschnittene Fotos oft abgelehnt werden
-              </h2>
-              <div className="mt-5 space-y-3">
-                {data.portalErrors.map((err) => (
-                  <div key={err.errorText} className="rounded-2xl border border-line bg-canvas p-4">
-                    <p className="flex items-start gap-2 font-mono text-xs font-bold text-cta sm:text-sm">
-                      <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                      {err.errorText}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate">{err.fix}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-[24px] border border-line bg-sage p-6 sm:p-7">
-              <h2 className="text-xl font-extrabold text-ink sm:text-2xl">
-                Besondere Regeln für {data.countryName}
-              </h2>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink">
-                {data.notes.map((n) => (
-                  <li key={n} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" />
-                    <span>{n}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 rounded-2xl bg-surface p-4">
-                <p className="text-sm font-bold text-ink">
-                  Digitaldatei + 10×15 cm Druckbogen in einem Paket
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate">
-                  Falls Ihr Visum einen zusätzlichen Papierabzug erfordert, erhalten Sie den passenden 300-DPI-Bogen direkt ohne Aufpreis mit.
-                </p>
+              <div className="min-w-0 rounded-2xl bg-gray-100 p-6 ring-1 ring-gray-200 sm:p-7">
+                <h2 className="text-xl font-bold text-black sm:text-2xl">
+                  Besondere Regeln für {data.countryName}
+                </h2>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-black">
+                  {data.notes.map((n) => (
+                    <li key={n} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                      <span>{n}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 rounded-2xl bg-white p-4 ring-1 ring-gray-200">
+                  <p className="text-sm font-bold text-black">
+                    Digitaldatei + 10×15-cm-Druckbogen in einem Paket
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                    Falls Ihr Visum einen zusätzlichen Papierabzug erfordert, erhalten Sie den passenden 300-DPI-Bogen direkt ohne Aufpreis mit.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* FAQ */}
-        <div className="border-t border-line bg-surface px-4 sm:px-6 lg:px-8">
+        <div className="border-t border-gray-200 bg-white px-4 sm:px-6 lg:px-8">
           <FaqAccordion heading={`Häufige Fragen zum ${data.countryName}-Visumfoto`} items={data.faqs} />
         </div>
 
         {/* Weiterführende Links */}
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs font-bold tracking-wider text-slate uppercase">
-            Weitere Visum- &amp; Passfoto-Tools
-          </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {data.relatedLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="group rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-cta"
-              >
-                <span className="flex items-center justify-between font-bold text-ink group-hover:text-cta">
-                  {l.label}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </span>
-                <span className="mt-1 block text-xs leading-relaxed text-slate">{l.description}</span>
-              </Link>
-            ))}
+        <section className="border-t border-gray-200 bg-gray-50 px-4 py-10 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <p className="font-mono text-xs font-bold tracking-wider text-gray-600 uppercase">
+              Weitere Visum- &amp; Passfoto-Tools
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {data.relatedLinks.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="group rounded-2xl bg-white p-4 ring-1 ring-gray-200 transition-colors hover:bg-amber-50 hover:ring-amber-400"
+                >
+                  <span className="flex items-center justify-between font-bold text-black group-hover:text-amber-800">
+                    {l.label}
+                    <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                  </span>
+                  <span className="mt-1 block text-xs leading-relaxed text-gray-600">{l.description}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       </main>

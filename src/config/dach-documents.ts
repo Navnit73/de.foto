@@ -52,7 +52,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     pixelLabel: "413 × 531 px (300 DPI)",
     fileSizeLabel: "JPEG für Druckbogen 10×15 cm / DIN A4",
     backgroundNote: "Einfarbig hell (Weiß oder Hellgrau), schattenfrei",
-    glassesRule: "Ohne Reflexion, Augen vollständig sichtbar (besser ohne Brille)",
+    glassesRule: "Ohne Reflexion, Augen vollständig sichtbar (am besten ohne Brille)",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
       "Gedrucktes biometrisches Passfoto wird für Neuausstellung und EU-Pflichtumtausch bei der Fahrerlaubnisbehörde weiterhin akzeptiert.",
@@ -79,7 +79,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     glassesRule: "Keine getönten Gläser, keine Spiegelungen",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
-      "Für den internationalen Führerschein ist ein physisches biometrisches Passbild (35×45 mm) erforderlich — kein BSI-QR-Code nötig.",
+      "Für den internationalen Führerschein ist ein physisches biometrisches Passbild (35 × 45 mm) erforderlich – ein BSI-QR-Code wird dafür nicht benötigt.",
     routePath: "/internationaler-fuehrerschein-foto",
     officialSourceName: "BMDV – Internationaler Führerschein",
     officialSourceUrl: "https://bmdv.bund.de/",
@@ -228,7 +228,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     glassesRule: "Möglichst ohne Brille; keinerlei Spiegelungen erlaubt",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
-      "Pflicht seit April 2025 für alle Reisenden aus DE, AT und CH nach Großbritannien. Exaktes Digitalformat für die UK ETA Website & App.",
+      "Pflicht seit April 2025 für alle Reisenden aus DE, AT und CH nach Großbritannien. Exaktes Digitalformat für die Website und App der UK ETA.",
     routePath: "/visum-foto/grossbritannien",
     officialSourceName: "GOV.UK – Digital Photo Rules (ETA & Visa)",
     officialSourceUrl: "https://www.gov.uk/photos-for-passports",
@@ -251,7 +251,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     maxKb: 290,
     fileSizeLabel: "JPEG, 10 KB bis 300 KB (indianvisaonline.gov.in)",
     backgroundNote: "Reinweißer Hintergrund ohne Schatten oder Rahmen",
-    glassesRule: "Brille abnehmen (starke Ablehnungsgefahr im e-Visum-Portal)",
+    glassesRule: "Brille abnehmen (wird im e-Visum-Portal häufig abgelehnt)",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
       "Direkt konform für das offizielle indische e-Visum-Portal (Tourist, Business, Medical). Für Botschafts-Aufklebervisum siehe 35×45 mm Option.",
@@ -302,7 +302,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     maxKb: 115,
     fileSizeLabel: "JPEG, exakt 40 KB bis 120 KB (COVA-Pflicht!)",
     backgroundNote: "Reinweißer Hintergrund, kein weißes Oberteil, Ohren sichtbar",
-    glassesRule: "Keine dicken Rahmen, keinerlei Reflexion (besser ohne Brille)",
+    glassesRule: "Keine dicken Rahmen, keinerlei Reflexion (am besten ohne Brille)",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
       "Das chinesische COVA-Portal weist Fotos außerhalb von 40–120 KB sofort ab. Unser Export trifft exakt dieses Fenster.",
@@ -327,7 +327,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     minKb: 25,
     maxKb: 320,
     fileSizeLabel: "JPEG, 20 KB bis 350 KB (electronic-visa.kdmid.ru)",
-    backgroundNote: "Weiß oder hellgrau, absolut gleichmäßig ausgeleuchtet",
+    backgroundNote: "Weiß oder Hellgrau, absolut gleichmäßig ausgeleuchtet",
     glassesRule: "Keine getönten Gläser, keine Spiegelungen",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
@@ -354,7 +354,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     maxKb: 95,
     fileSizeLabel: "JPEG, 5 KB bis 100 KB (ksavisa.sa / visitsaudi.com)",
     backgroundNote: "Reinweißer Hintergrund, neutraler Blick",
-    glassesRule: "Ohne Brille empfohlen, keinerlei Blendung",
+    glassesRule: "Ohne Brille empfohlen, keine Reflexionen",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
       "Saudi-Arabiens e-Visum-Portal verlangt exakt 200×200 Pixel und maximal 100 KB. Unsere Datei wird punktgenau zugeschnitten.",
@@ -379,7 +379,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     minKb: 520,
     maxKb: 3000,
     fileSizeLabel: "JPEG, 512 KB bis 3,14 MB (Immigration NZ)",
-    backgroundNote: "Helles Grau oder Off-White (kein überstrahltes Weiß empfohlen)",
+    backgroundNote: "Helles Grau oder Off-White (Reinweiß wird nicht empfohlen)",
     glassesRule: "Möglichst ohne Brille, Augen frei und klar",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
@@ -433,7 +433,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     glassesRule: "Keine Brille empfohlen, keine Schatten im Gesicht",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
-      "Geeignet für ImmiAccount-Anträge (Working Holiday 417, Visitor 600, Student Visa). Hinweis: Für das kostenlose eVisitor 651 für EU-Bürger ist meist kein Foto nötig.",
+      "Geeignet für ImmiAccount-Anträge (Working Holiday 417, Visitor 600, Student Visa). Hinweis: Für das kostenlose eVisitor 651 für Staatsangehörige aus DE, AT und CH ist meist kein Foto nötig.",
     routePath: "/visum-foto/australien",
     officialSourceName: "Department of Home Affairs Australia",
     officialSourceUrl: "https://immi.homeaffairs.gov.au/",
@@ -532,7 +532,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     glassesRule: "Keine Schnuller, Spielzeuge oder Elternhände im Bild",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
-      "Stressfrei zu Hause für Kinder-Visa (UK ETA, USA, Indien), Krankenkassenkarten und österreichische Kinderpässe. Hinweis: Für deutsche Kinderreisepässe/Personalausweise gilt seit Mai 2025 das digitale Behörden-Verfahren.",
+      "Entspannt zu Hause für Kinder-Visa (UK ETA, USA, Indien), Krankenkassenkarten und österreichische Kinderpässe. Hinweis: Für deutsche Kinderreisepässe/Personalausweise gilt seit Mai 2025 das digitale Behörden-Verfahren.",
     routePath: "/baby-passfoto",
     officialSourceName: "Bundesdruckerei – Fotomustertafel Kinder",
     officialSourceUrl: "https://www.personalausweisportal.de/",
@@ -557,7 +557,7 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     glassesRule: "Alltagsbrille erlaubt, sofern Augen sichtbar",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
-      "Versorgungsämter akzeptieren selbst erstellte digitale Fotos (Online-Antrag) sowie gedruckte Passfotos per Post — ideal ohne beschwerliche Anfahrt zum Studio.",
+      "Versorgungsämter akzeptieren selbst erstellte digitale Fotos (Online-Antrag) sowie gedruckte Passfotos per Post – ganz ohne Anfahrt ins Fotostudio.",
     routePath: "/schwerbehindertenausweis-foto",
     officialSourceName: "BMAS – Schwerbehindertenausweis",
     officialSourceUrl: "https://www.bmas.de/",
@@ -577,9 +577,9 @@ export const DACH_DOCUMENTS: DachDocumentPreset[] = [
     targetHeightPx: 800,
     pixelLabel: "600 × 800 px (3:4)",
     maxKb: 3000,
-    fileSizeLabel: "Hochauflösendes JPEG für PDF-Lebenslauf & Portale",
+    fileSizeLabel: "Hochauflösende JPEG-Datei für PDF-Lebenslauf & Bewerbungsportale",
     backgroundNote: "Sauberer, ruhiger Hintergrund (Hellgrau oder Reinweiß)",
-    glassesRule: "Freundliches Lächeln erlaubt; entspiegelte Brille problemlos",
+    glassesRule: "Freundliches Lächeln erlaubt; entspiegelte Brille ist kein Problem",
     acceptanceStatus: "erlaubt",
     acceptanceNote:
       "Direkt einsetzbar für deutsche, österreichische und Schweizer Bewerbungsunterlagen, StepStone, XING und LinkedIn.",

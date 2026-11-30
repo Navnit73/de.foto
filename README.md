@@ -1,4 +1,4 @@
-# de.foto
+# fotonorm.de
 
 Professioneller deutschsprachiger Passfoto- & Visumfoto-Generator für den DACH-Raum (Deutschland, Österreich, Schweiz).
 

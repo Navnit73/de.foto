@@ -22,9 +22,9 @@ export const PRICING = {
   currency: BASE_CURRENCY,
   currencySymbol: CURRENCIES[BASE_CURRENCY].symbol,
   productType: "digital_passport_photo",
-  productName: "Biometrisches Digital- & Druck-Paket",
+  productName: "Digital- & Druck-Paket",
   productDescription:
-    "Wasserzeichenfreie Digitaldatei im exakten Behörden-/Visum-Format inkl. druckfertigem 10×15 cm Bogen (dm, Rossmann, BIPA, Migros) und DIN A4 Vorlage.",
+    "Wasserzeichenfreie Digitaldatei im exakten Behörden- bzw. Visumformat inkl. druckfertigem 10×15-cm-Bogen (dm, Rossmann, BIPA, Migros) und DIN-A4-Vorlage.",
   businessName: SITE_NAME,
   supportEmail: SUPPORT_EMAIL,
   siteUrl: SITE_URL,

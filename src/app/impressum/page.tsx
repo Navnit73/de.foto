@@ -15,26 +15,26 @@ export default function ImpressumPage() {
     <>
       <Navbar ctaHref="/#foto-studio" ctaText="Zum Foto-Studio" />
       <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 pt-24 pb-12 sm:px-6 sm:pt-32">
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink">Impressum</h1>
-        <p className="mt-2 font-mono text-xs text-slate">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+        <h1 className="text-3xl font-bold tracking-tight text-black">Impressum</h1>
+        <p className="mt-2 font-mono text-xs text-gray-600">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
 
-        <div className="mt-6 space-y-6 rounded-2xl border border-line bg-surface p-6 text-sm leading-relaxed text-slate sm:p-8">
+        <div className="mt-6 space-y-6 rounded-2xl bg-white p-6 text-sm leading-relaxed text-gray-700 ring-1 ring-gray-200 sm:p-8">
           <section>
-            <h2 className="text-base font-bold text-ink">Diensteanbieter</h2>
+            <h2 className="text-base font-bold text-black">Diensteanbieter</h2>
             <p className="mt-1">
               <strong>[FIRMENNAME / BETREIBER EINTRAGEN]</strong>
               <br />
-              [STRASSE &amp; HAUSNUMMER EINTRAGEN]
+              [Straße &amp; Hausnummer eintragen]
               <br />
-              [PLZ &amp; ORT, LAND EINTRAGEN]
+              [PLZ &amp; Ort, Land eintragen]
             </p>
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-ink">Kontakt</h2>
+            <h2 className="text-base font-bold text-black">Kontakt</h2>
             <p className="mt-1">
               E-Mail:{" "}
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-cobalt underline">
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-amber-700 underline underline-offset-4 hover:text-black">
                 {SUPPORT_EMAIL}
               </a>
               <br />
@@ -45,7 +45,7 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-ink">Register- &amp; Steuerangaben</h2>
+            <h2 className="text-base font-bold text-black">Register- &amp; Steuerangaben</h2>
             <p className="mt-1">
               Vertretungsberechtigte Person(en): [NAME EINTRAGEN]
               <br />
@@ -56,21 +56,21 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-ink">Streitbeilegung</h2>
+            <h2 className="text-base font-bold text-black">Streitbeilegung</h2>
             <p className="mt-1">
               Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).
             </p>
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-ink">Unabhängigkeitshinweis</h2>
+            <h2 className="text-base font-bold text-black">Unabhängigkeitshinweis</h2>
             <p className="mt-1">
               {SITE_NAME} ist ein privater Online-Bildbearbeitungsservice und steht in keiner Verbindung zum Bundesministerium des Innern, dem BSI, der Bundesdruckerei oder ausländischen Botschaften.
             </p>
           </section>
 
-          <div className="border-t border-line pt-4 text-xs">
-            <Link href="/widerruf" className="font-semibold text-cobalt underline">
+          <div className="border-t border-gray-200 pt-4 text-xs">
+            <Link href="/widerruf" className="inline-block py-1 font-semibold text-amber-700 underline underline-offset-4 hover:text-black">
               Zum elektronischen Widerrufsformular (§ 356a BGB)
             </Link>
           </div>

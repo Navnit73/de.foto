@@ -201,7 +201,7 @@ export default function DachPrintStudio({
     ctx.font = `${mmToPx(2.3)}px monospace`;
     ctx.textAlign = "right";
     ctx.fillText(
-      `Maßstab 100% (300 DPI) · ${paper.label.split(" ")[0]} · ${photoSize.widthMm}x${photoSize.heightMm} mm`,
+      `Maßstab 100 % (300 DPI) · ${paper.label.split(" (")[0]} · ${photoSize.widthMm}×${photoSize.heightMm} mm`,
       sheetW - mmToPx(4),
       sheetH - mmToPx(2)
     );
@@ -272,12 +272,12 @@ export default function DachPrintStudio({
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6">
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-cobalt uppercase">
+    <div className="rounded-2xl bg-white p-4 ring-1 ring-gray-200 sm:p-6">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <div className="min-w-0 space-y-4">
+          <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-amber-700 uppercase">
             <Printer className="size-4" aria-hidden="true" />
-            300-DPI Druckbogen-Generator
+            Druckbogen-Generator (300 DPI)
           </div>
 
           {allowCustomUpload && (
@@ -285,7 +285,7 @@ export default function DachPrintStudio({
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-cobalt bg-cobalt-soft px-4 py-3 text-sm font-semibold text-cobalt hover:bg-cobalt-soft/70"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-amber-500 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 transition-colors hover:bg-amber-100"
               >
                 <Upload className="size-4" aria-hidden="true" />
                 Eigenes fertiges Passfoto auf Druckbogen setzen
@@ -295,20 +295,21 @@ export default function DachPrintStudio({
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 className="sr-only"
+                aria-label="Eigenes fertiges Passfoto vom Gerät auswählen"
                 onChange={onLocalUpload}
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="print-paper" className="mb-1 block text-xs font-bold text-slate uppercase">
+            <label htmlFor="print-paper" className="mb-1 block text-xs font-bold text-gray-600 uppercase">
               Papierformat wählen
             </label>
             <select
               id="print-paper"
               value={paperId}
               onChange={(e) => setPaperId(e.target.value as DachPaperOption["id"])}
-              className="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm font-semibold text-ink"
+              className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500"
             >
               {PAPERS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -316,18 +317,18 @@ export default function DachPrintStudio({
                 </option>
               ))}
             </select>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate">{paper.hint}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-gray-600">{paper.hint}</p>
           </div>
 
           <div>
-            <label htmlFor="print-size" className="mb-1 block text-xs font-bold text-slate uppercase">
+            <label htmlFor="print-size" className="mb-1 block text-xs font-bold text-gray-600 uppercase">
               Einzelbild-Maß
             </label>
             <select
               id="print-size"
               value={sizeId}
               onChange={(e) => setSizeId(e.target.value)}
-              className="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm font-semibold text-ink"
+              className="min-h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-black focus:border-amber-500"
             >
               {PHOTO_SIZES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -337,15 +338,15 @@ export default function DachPrintStudio({
             </select>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-medium text-black">
             <input
               type="checkbox"
               checked={cutMarks}
               onChange={(e) => setCutMarks(e.target.checked)}
-              className="size-4 accent-cobalt"
+              className="size-4 shrink-0 accent-amber-500"
             />
-            <Scissors className="size-4 text-slate" aria-hidden="true" />
-            Dezente Schnittmarken einblenden ({tileCount} Fotos auf Bogen)
+            <Scissors className="size-4 shrink-0 text-gray-600" aria-hidden="true" />
+            <span>Schnittmarken einblenden ({tileCount} Fotos auf dem Bogen)</span>
           </label>
 
           <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
@@ -353,29 +354,30 @@ export default function DachPrintStudio({
               type="button"
               onClick={downloadJpg}
               disabled={!imageSrc}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-500 active:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Download className="size-4" aria-hidden="true" />
-              JPG für Fotoautomat ({paper.id})
+              JPG für Fototerminal ({paper.id})
             </button>
             <button
               type="button"
               onClick={() => void downloadPdf()}
               disabled={!imageSrc || busyPdf}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-black ring-1 ring-gray-200 transition-colors ring-inset hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-black ring-1 ring-gray-200 transition-colors ring-inset hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <FileText className="size-4 text-cobalt" aria-hidden="true" />
-              {busyPdf ? "PDF wird erstellt…" : "Maßstabstreues PDF"}
+              <FileText className="size-4 text-amber-700" aria-hidden="true" />
+              {busyPdf ? "PDF wird erstellt…" : "Maßstabsgetreues PDF"}
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center rounded-xl border border-line bg-muted p-4">
+        <div className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-gray-200 bg-gray-100 p-4">
           <canvas
             ref={canvasRef}
-            className="max-h-72 w-auto max-w-full rounded border border-line bg-white shadow-sm"
+            aria-label={`Vorschau des 300-DPI Druckbogens (${tileCount} Fotos auf ${paper.label})`}
+            className="max-h-72 w-auto max-w-full rounded border border-gray-200 bg-white shadow-sm"
           />
-          <p className="mt-2.5 text-center font-mono text-[11px] text-slate">
+          <p className="mt-2.5 text-center font-mono text-[11px] text-gray-600">
             Vorschau: {tileCount} × ({photoSize.widthMm}×{photoSize.heightMm} mm) auf {paper.label.split(" (")[0]}
           </p>
         </div>

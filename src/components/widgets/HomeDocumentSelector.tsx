@@ -17,13 +17,14 @@ export default function HomeDocumentSelector() {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-1.5" aria-label="Schnellwahl beliebter Formate">
+      <div role="group" aria-label="Schnellwahl beliebter Formate" className="flex flex-wrap items-center gap-2">
         {QUICK_PRESETS.map((p) => (
           <button
             key={p.id}
             type="button"
+            aria-pressed={docId === p.id}
             onClick={() => setDocId(p.id)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`min-h-10 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
               docId === p.id
                 ? "border-amber-400 bg-amber-400 text-black"
                 : "border-gray-200 bg-white text-gray-700 hover:border-amber-400 hover:text-black"

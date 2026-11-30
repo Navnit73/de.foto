@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HeartPulse, CheckCircle2 } from "lucide-react";
+import { SITE_NAME } from "@/lib/site";
 
 const KASSEN = [
   {
@@ -12,7 +13,7 @@ const KASSEN = [
     steps: [
       "Mit Ihren Zugangsdaten in „Meine TK“ oder der TK-App anmelden.",
       "Menüpunkt „Gesundheitskarte“ → „Foto hochladen / aktualisieren“ öffnen.",
-      "Die heruntergeladene JPG-Datei (413 × 531 px) von de.foto unverändert auswählen und absenden.",
+      `Die heruntergeladene JPG-Datei (413 × 531 px) von ${SITE_NAME} unverändert auswählen und absenden.`,
     ],
   },
   {
@@ -55,27 +56,41 @@ export default function KrankenkassenTabs() {
   const kasse = KASSEN.find((k) => k.id === activeId) || KASSEN[0];
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
-      <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-cobalt uppercase">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-gray-200 sm:p-7">
+      <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-amber-700 uppercase">
         <HeartPulse className="size-4" aria-hidden="true" />
-        Kassen-Upload-Guide (Online-Portal & App)
+        Kassen-Upload-Guide (Online-Portal &amp; App)
       </div>
-      <h2 className="mt-1 text-xl font-extrabold text-ink sm:text-2xl">
+      <h2 className="mt-1 text-xl font-bold text-black sm:text-2xl">
         So laden Sie Ihr Foto bei Ihrer Krankenkasse hoch
       </h2>
 
       <div role="tablist" aria-label="Krankenkasse wählen" className="mt-4 flex flex-wrap gap-2">
-        {KASSEN.map((k) => (
+        {KASSEN.map((k, idx) => (
           <button
             key={k.id}
+            id={`kasse-tab-${k.id}`}
             type="button"
             role="tab"
             aria-selected={activeId === k.id}
+            aria-controls="kasse-tabpanel"
+            tabIndex={activeId === k.id ? 0 : -1}
             onClick={() => setActiveId(k.id)}
-            className={`rounded-xl border px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") {
+                const next = KASSEN[(idx + 1) % KASSEN.length].id;
+                setActiveId(next);
+                document.getElementById(`kasse-tab-${next}`)?.focus();
+              } else if (e.key === "ArrowLeft") {
+                const prev = KASSEN[(idx - 1 + KASSEN.length) % KASSEN.length].id;
+                setActiveId(prev);
+                document.getElementById(`kasse-tab-${prev}`)?.focus();
+              }
+            }}
+            className={`min-h-11 rounded-xl border px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
               activeId === k.id
-                ? "border-cobalt bg-cobalt text-white"
-                : "border-line bg-canvas text-ink hover:border-cobalt/50"
+                ? "border-amber-400 bg-amber-400 text-black"
+                : "border-gray-200 bg-gray-50 text-black hover:border-amber-400"
             }`}
           >
             {k.name}
@@ -83,22 +98,27 @@ export default function KrankenkassenTabs() {
         ))}
       </div>
 
-      <div className="mt-5 rounded-xl border border-line bg-canvas p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-          <p className="font-bold text-ink">{kasse.portal}</p>
-          <span className="font-mono text-xs font-medium text-cobalt">{kasse.spec}</span>
+      <div
+        id="kasse-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`kasse-tab-${kasse.id}`}
+        className="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
+          <p className="font-bold text-black">{kasse.portal}</p>
+          <span className="font-mono text-xs font-medium text-amber-700">{kasse.spec}</span>
         </div>
-        <ol className="mt-3.5 space-y-2.5 text-sm text-ink">
+        <ol className="mt-3.5 space-y-2.5 text-sm text-black">
           {kasse.steps.map((s, i) => (
             <li key={s} className="flex items-start gap-2.5">
-              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-ok-soft font-mono text-xs font-bold text-ok">
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 font-mono text-xs font-bold text-emerald-900">
                 {i + 1}
               </span>
               <span>{s}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-4 flex items-center gap-1.5 text-xs font-medium text-ok">
+        <p className="mt-4 flex items-center gap-1.5 text-xs font-medium text-emerald-800">
           <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
           Unser Export (413 × 531 px JPEG) erfüllt alle technischen Grenzen der genannten Kassen.
         </p>

@@ -88,7 +88,11 @@ export default function PhotoStudioUploader({
       return;
     }
     if (f.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
-      setError(`Ihr Foto darf maximal ${MAX_FILE_SIZE_MB} MB groß sein.`);
+      setError(
+        swissSpelling
+          ? `Ihr Foto darf maximal ${MAX_FILE_SIZE_MB} MB gross sein.`
+          : `Ihr Foto darf maximal ${MAX_FILE_SIZE_MB} MB groß sein.`
+      );
       return;
     }
 
@@ -163,7 +167,7 @@ export default function PhotoStudioUploader({
     <div id="foto-studio" ref={containerRef} className="scroll-mt-28 rounded-3xl bg-gray-100 p-2 text-left">
       <div className="rounded-2xl bg-white p-4 sm:p-6">
         {/* Progress — identisch zu IcaoPhotoTool */}
-        <ol className="mb-5 grid grid-cols-4 gap-1.5 text-[11px] font-medium text-gray-500 sm:text-xs" aria-label="Fortschritt">
+        <ol className="mb-5 grid grid-cols-4 gap-1.5 text-[11px] font-medium text-gray-600 sm:text-xs" aria-label="Fortschritt">
           {["Upload", "Biometrie", "Vorschau", "Download"].map((label, i) => (
             <li key={label} className="flex flex-col gap-1.5" aria-current={i === stageIdx ? "step" : undefined}>
               <span className={`h-1.5 rounded-full ${i <= stageIdx ? "bg-amber-400" : "bg-gray-200"}`} />
@@ -182,7 +186,7 @@ export default function PhotoStudioUploader({
         {stage === "upload" ? (
           <div className="space-y-4">
             {variantOptions && variantOptions.length > 1 && (
-              <div className="flex flex-wrap gap-2">
+              <div role="group" aria-label="Dokumentenvariante wählen" className="flex flex-wrap gap-2">
                 {variantOptions.map((vid) => {
                   const preset = getDocumentById(vid);
                   const active = selectedId === vid;
@@ -190,11 +194,12 @@ export default function PhotoStudioUploader({
                     <button
                       key={vid}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setSelectedId(vid)}
-                      className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      className={`min-h-10 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                         active
                           ? "border-amber-400 bg-amber-400 text-black"
-                          : "border-gray-200 bg-gray-50 text-gray-700 hover:border-amber-400"
+                          : "border-gray-200 bg-gray-50 text-gray-700 hover:border-amber-400 hover:text-black"
                       }`}
                     >
                       {preset.shortLabel} ({preset.pixelLabel.split(" ")[0]})
@@ -276,7 +281,7 @@ export default function PhotoStudioUploader({
                 <ImagePlus className="size-6" aria-hidden="true" />
               </span>
               <p className="text-base font-bold text-black sm:text-lg">Foto hochladen oder aufnehmen</p>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-gray-600">
                 JPEG, PNG oder WebP bis {MAX_FILE_SIZE_MB} MB · Smartphone-Foto genügt
               </p>
               <span className={`${btnPrimary} mt-4 w-full sm:w-auto`}>
@@ -296,10 +301,10 @@ export default function PhotoStudioUploader({
 
             <ul className="grid grid-cols-1 gap-2 text-sm text-gray-600 sm:grid-cols-2">
               {[
-                "Gerade in die Kamera blicken, neutral",
-                "Augen offen, Mund zu, ohne Brille",
+                "Gerade in die Kamera blicken, neutraler Ausdruck",
+                "Augen offen, Mund geschlossen, ohne Brille",
                 swissSpelling ? "Gleichmässiges Licht, keine Schatten" : "Gleichmäßiges Licht, keine Schatten",
-                "Jeder Hintergrund — wird ersetzt",
+                "Beliebiger Hintergrund – wird automatisch ersetzt",
               ].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-amber-400 text-black">
@@ -309,7 +314,7 @@ export default function PhotoStudioUploader({
                 </li>
               ))}
             </ul>
-            <p className="flex items-center gap-1.5 text-xs text-gray-500">
+            <p className="flex items-center gap-1.5 text-xs text-gray-600">
               <Lock className="size-3.5 shrink-0" aria-hidden="true" />
               Kostenlose Prüfung &amp; Vorschau ({activeDoc.sizeLabel} · {activeDoc.targetWidthPx}×{activeDoc.targetHeightPx} px).
             </p>
@@ -324,15 +329,15 @@ export default function PhotoStudioUploader({
                 className="mb-4 size-24 rounded-full object-cover ring-4 ring-amber-200"
               />
             )}
-            <Loader2 className="mb-3 size-8 animate-spin text-amber-500" aria-hidden="true" />
+            <Loader2 className="mb-3 size-8 animate-spin text-amber-600" aria-hidden="true" />
             <p className="text-lg font-bold text-black">
               Foto wird auf {activeDoc.shortLabel} angepasst…
             </p>
             <ul className="mt-4 space-y-2 text-left text-sm">
               {steps.map((s, i) => (
-                <li key={s} className={`flex items-center gap-2 ${i <= stepIndex ? "text-black" : "opacity-40"}`}>
+                <li key={s} className={`flex items-center gap-2 ${i <= stepIndex ? "text-black" : "text-gray-600"}`}>
                   {i < stepIndex ? (
-                    <CheckCircle2 className="size-4 text-amber-600" aria-hidden="true" />
+                    <CheckCircle2 className="size-4 text-amber-700" aria-hidden="true" />
                   ) : (
                     <span className="size-4 rounded-full border-2 border-gray-300" aria-hidden="true" />
                   )}

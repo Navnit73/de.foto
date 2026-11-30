@@ -15,21 +15,21 @@ export default function FaqAccordion({
   return (
     <section id="faq" className="scroll-mt-24 py-12 sm:py-16">
       <div className="mx-auto max-w-3xl">
-        <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{heading}</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">{heading}</h2>
         <div className="mt-6 space-y-2.5">
           {items.map((faq, idx) => (
             <details
               key={faq.question}
               open={idx === 0}
-              className="group rounded-xl border border-line bg-surface transition-colors open:border-cobalt/40"
+              className="faq-item group rounded-2xl bg-white ring-1 ring-gray-200"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-bold text-ink [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left font-semibold text-black transition-colors hover:text-amber-700 [&::-webkit-details-marker]:hidden">
                 <span className="text-sm sm:text-base">{faq.question}</span>
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-canvas text-slate">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600">
                   <Plus className="size-4 transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
                 </span>
               </summary>
-              <div className="border-t border-line/60 px-5 py-4 text-sm leading-relaxed text-slate">
+              <div className="border-t border-gray-100 px-5 py-4 text-sm leading-relaxed text-gray-600">
                 {faq.answer}
               </div>
             </details>

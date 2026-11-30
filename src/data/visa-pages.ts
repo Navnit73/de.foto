@@ -25,11 +25,11 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     portalErrors: [
       {
         errorText: "„Image dimensions must be square (600×600 px to 1200×1200 px)“",
-        fix: "Standard-Passbilder (35×45 mm) sind hochkant und werden im CEAC-Portal sofort blockiert. Unser Export liefert exakt 600×600 Pixel im Verhältnis 1:1.",
+        fix: "Standard-Passbilder (35 × 45 mm) sind im Hochformat und werden im CEAC-Portal sofort blockiert. Unser Export liefert exakt 600 × 600 Pixel im Verhältnis 1:1.",
       },
       {
         errorText: "„File size exceeds 240 KB maximum“",
-        fix: "Moderne Smartphone-Kameras erzeugen 3–8 MB große Dateien. Unsere Komprimierung kalibriert die JPEG-Datei automatisch unter 240 KB ohne Qualitätsverlust.",
+        fix: "Moderne Smartphone-Kameras erzeugen 3–8 MB große Dateien. Unsere Komprimierung skaliert die JPEG-Datei bei hoher Bildschärfe automatisch unter 240 KB.",
       },
       {
         errorText: "„Background is not uniform / head height out of range“",
@@ -37,9 +37,9 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       },
     ],
     notes: [
-      "Brillen sind bei US-Visumfotos seit November 2016 generell unzulässig (einzige Ausnahme: dokumentierte medizinische OP-Gründe mit Attest).",
+      "Brillen sind bei US-Visumfotos seit November 2016 generell unzulässig (einzige Ausnahme: dokumentierte medizinische Gründe mit ärztlichem Attest).",
       "Das Foto darf maximal 6 Monate alt sein und muss Ihr aktuelles Erscheinungsbild zeigen.",
-      "Falls Sie beim Konsulatstermin in Frankfurt, München, Berlin, Wien oder Bern zusätzlich ein gedrucktes 51×51 mm Foto mitbringen müssen, nutzen Sie den enthaltenen 10×15 cm Druckbogen.",
+      "Falls Sie beim Konsulatstermin in Frankfurt, München, Berlin, Wien oder Bern zusätzlich ein gedrucktes 51×51-mm-Foto mitbringen müssen, nutzen Sie den enthaltenen 10×15-cm-Druckbogen.",
     ],
     faqs: [
       {
@@ -109,7 +109,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     notes: [
       "Wichtig: Verwenden Sie für die UK ETA niemals das identische Foto aus Ihrem Reisepass — es muss eine aktuelle Aufnahme (jünger als 1 Monat) sein.",
       "Auch Babys und Kleinkinder benötigen eine eigene UK ETA inklusive regelkonformem Einzelfoto ohne Elternhände oder Spielzeug.",
-      "Laden Sie das Foto nicht mit Schönheitsfiltern oder als Screenshot hoch — unsere Kalibrierung liefert ein natürliches, unretuschiertes Portrait.",
+      "Laden Sie das Foto nicht mit Schönheitsfiltern oder als Screenshot hoch – wir liefern ein natürliches, unretuschiertes Porträt.",
     ],
     faqs: [
       {
@@ -146,7 +146,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       "Indien e-Visum Foto (quadratisch 1:1, ≤ 300 KB) oder Botschafts-Visum (35×45 mm) online erstellen — ohne Brille, weißer Hintergrund, sofortiger Download.",
     h1: "Foto für Indien e-Visum & Botschaftsvisum erstellen",
     intro:
-      "Das indische e-Visum-Portal akzeptiert ausschließlich quadratische Fotos (Seitenverhältnis 1:1) zwischen 350×350 und 1000×1000 Pixeln. Wählen Sie oben im Tool bequem zwischen dem digitalen e-Visum-Format und dem klassischen Botschafts-/OCI-Format.",
+      "Das indische e-Visum-Portal akzeptiert ausschließlich quadratische Fotos (Seitenverhältnis 1:1) zwischen 350×350 und 1000×1000 Pixeln. Wählen Sie oben im Tool einfach zwischen dem digitalen e-Visum-Format und dem klassischen Botschafts- bzw. OCI-Format.",
     documentId: "visum-indien-evisa",
     variantOptions: ["visum-indien-evisa", "visum-indien-botschaft"],
     portalName: "Indian Visa Online (indianvisaonline.gov.in)",
@@ -182,12 +182,12 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       {
         question: "Muss ich das Bild für das Indien-e-Visum auch ausdrucken?",
         answer:
-          "Für den Online-Antrag laden Sie nur die digitale JPEG-Datei hoch. Mit dem kostenlosen 10×15 cm Druckbogen haben Sie bei Bedarf aber auch Papierabzüge parat.",
+          "Für den Online-Antrag laden Sie nur die digitale JPEG-Datei hoch. Mit dem enthaltenen 10×15-cm-Druckbogen haben Sie bei Bedarf aber auch Papierabzüge parat.",
       },
       {
         question: "Was ist beim indischen Visum-Foto bezüglich Brillen zu beachten?",
         answer:
-          "Nehmen Sie Ihre Brille vor dem Fotografieren ab — Reflexionen auf Gläsern sind einer der häufigsten Gründe für manuelle Nachforderungen.",
+          "Nehmen Sie Ihre Brille vor dem Fotografieren ab – Reflexionen auf Gläsern gehören zu den häufigsten Gründen für Rückfragen oder Ablehnungen.",
       },
     ],
     relatedLinks: [
@@ -234,7 +234,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       },
     ],
     notes: [
-      "Tragen Sie kein weißes oder sehr helles Hemd/Shirt — Chinas Prüfalgorithmus verlangt einen klaren Kontrast zwischen Schultern und weißem Hintergrund.",
+      "Tragen Sie kein weißes oder sehr helles Hemd bzw. Shirt – das chinesische Prüfsystem verlangt einen klaren Kontrast zwischen Schultern und weißem Hintergrund.",
       "Beide Ohren und die Augenbrauen müssen vollständig sichtbar sein.",
       "Keinen Schmuck (große Ohrringe, Ketten) und möglichst keine Brille tragen.",
     ],
@@ -273,7 +273,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       "Foto für das russische e-Visum (450×600 px, 20–350 KB) und das klassische Konsularvisum (35×45 mm) schnell online erstellen & kostenlos prüfen.",
     h1: "Foto für Russland e-Visum & Visum online erstellen",
     intro:
-      "Für das russische einheitliche e-Visum benötigen Sie eine digitale JPEG-Datei mit idealerweise 450×600 Pixeln (Seitenverhältnis 3:4). Für klassische Konsularvisa erhalten Sie gleichzeitig den druckfertigen 35×45 mm Bogen.",
+      "Für das russische einheitliche e-Visum benötigen Sie eine digitale JPEG-Datei mit 450 × 600 Pixeln (Seitenverhältnis 3:4). Für klassische Konsularvisa erhalten Sie gleichzeitig den druckfertigen 10×15-cm-Bogen mit 35×45-mm-Abzügen.",
     documentId: "visum-russland",
     portalName: "MFA Russia e-Visa Portal (electronic-visa.kdmid.ru)",
     requirements: [
@@ -291,7 +291,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       },
       {
         errorText: "„Background contains shadows or patterns“",
-        fix: "Die Hintergrund-Entfernung ersetzt unruhige Wände durch einen gleichmäßigen hellen Ton ohne Schlagschatten.",
+        fix: "Die Hintergrund-Entfernung ersetzt unruhige Wände durch einen gleichmäßigen, hellen Hintergrund ohne Schlagschatten.",
       },
     ],
     notes: [
@@ -406,7 +406,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     ],
     notes: [
       "Neuseeland empfiehlt ausdrücklich einen hellgrauen oder leicht cremefarbenen Hintergrund — bei hellem Hautton liefert dies besseren Kontrast als grelles Weiß.",
-      "Keine Bearbeitung von Muttermalen oder Hautunreinheiten; das Foto muss die natürliche Gesichtskontur zeigen.",
+      "Keine Bearbeitung von Muttermalen oder Hautunreinheiten; das Foto muss die natürlichen Gesichtszüge zeigen.",
     ],
     faqs: [
       {
@@ -452,7 +452,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     portalErrors: [
       {
         errorText: "„Head size or eye position does not meet IRCC standard“",
-        fix: "Kanada verlangt eine Kopfhöhe von 31–36 mm (etwas präziser zentriert). Unser Tool skaliert Kinn und Scheitel automatisch passend.",
+        fix: "Kanada verlangt eine Kopfhöhe von 31 bis 36 mm. Unser Tool skaliert Kinn und Scheitel automatisch passend.",
       },
       {
         errorText: "„File format or minimum dimensions not met“",
@@ -460,8 +460,8 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       },
     ],
     notes: [
-      "Ehrlicher Hinweis: Für die elektronische Einreisegenehmigung Kanada eTA (Kurzurlaub bis 6 Monate) benötigen deutsche, österreichische und Schweizer Staatsbürger kein separates Passfoto.",
-      "Pflicht ist das Foto hingegen bei Working Holiday (IEC), Studentenvisa (Study Permit), Arbeitsvisa und klassischem Visitor Visa.",
+      "Wichtiger Hinweis: Für die elektronische Einreisegenehmigung Kanada eTA (Kurzurlaub bis 6 Monate) benötigen deutsche, österreichische und Schweizer Staatsbürger kein separates Passfoto.",
+      "Pflicht ist das Foto hingegen bei Working Holiday (IEC), Studentenvisa (Study Permit), Arbeitsvisa und klassischen Visitor Visa.",
     ],
     faqs: [
       {
@@ -493,7 +493,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       "Biometrisches Foto für Australien-Visa im ImmiAccount (Working Holiday 417, Visitor 600, Student Visa) im 35×45 mm Maß online erstellen.",
     h1: "Foto für Australien-Visum (ImmiAccount) erstellen",
     intro:
-      "Für das kostenlose Touristen-eVisitor (Subclass 651) brauchen EU-Bürger meist kein Foto — beantragen Sie jedoch ein Working Holiday Visum (Subclass 417), ein Studentenvisum oder das Visitor Visa 600 im ImmiAccount, ist ein hochauflösendes biometrisches Portrait Pflicht.",
+      "Für das kostenlose Touristen-eVisitor (Subclass 651) brauchen Reisende aus Deutschland, Österreich und der Schweiz meist kein Foto – beantragen Sie jedoch ein Working-Holiday-Visum (Subclass 417), ein Studentenvisum oder das Visitor Visa 600 im ImmiAccount, ist ein hochauflösendes biometrisches Porträt Pflicht.",
     documentId: "visum-australien",
     portalName: "Australian Department of Home Affairs (ImmiAccount)",
     requirements: [
@@ -548,7 +548,7 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
       "Japan Visum Foto im exakten Sonderformat 45×45 mm (531×531 px @ 300 DPI) inkl. 10×15 cm Druckbogen für Botschaft & Konsulat erstellen.",
     h1: "Japan Visum Foto (45 × 45 mm) online erstellen",
     intro:
-      "Während Touristen aus Deutschland, Österreich und der Schweiz bis 90 Tage visumfrei einreisen, verlangen japanische Botschaften für Arbeits-, Studenten-, Ehegatten- und Working-Holiday-Visa ein seltenes quadratisches 45 × 45 mm Foto — das in fast keinem Drogerieautomaten auswählbar ist.",
+      "Während Touristen aus Deutschland, Österreich und der Schweiz bis 90 Tage visumfrei einreisen, verlangen japanische Botschaften für Arbeits-, Studenten-, Ehegatten- und Working-Holiday-Visa ein seltenes quadratisches 45×45-mm-Foto – ein Format, das am Drogerieautomaten meist fehlt.",
     documentId: "visum-japan",
     portalName: "Botschaft & Generalkonsulate von Japan / JAPAN eVISA",
     requirements: [
@@ -630,20 +630,20 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     ],
     faqs: [
       {
-        question: "Welche Maße gilt für die türkische Aufenthaltserlaubnis (Ikamet)?",
+        question: "Welche Maße gelten für die türkische Aufenthaltserlaubnis (Ikamet)?",
         answer:
-          "Die türkische Migrationsbehörde (Göç İdaresi) verlangt für e-İkamet-Anträge ein biometrisches Foto im Maß 50 × 60 mm mit reinweißem Hintergrund.",
+          "Die türkische Migrationsbehörde (Göç İdaresi) verlangt für e-İkamet-Anträge ein biometrisches Foto im Format 50 × 60 mm mit reinweißem Hintergrund.",
       },
       {
         question: "Wo kann ich die 50 × 60 mm Fotos ausdrucken lassen?",
         answer:
-          "Nutzen Sie unseren 10×15 cm Druckbogen an jedem dm-, Rossmann-, Müller- oder BIPA-Sofortdrucker und schneiden Sie entlang der Schnittmarken aus.",
+          "Nutzen Sie unseren 10×15-cm-Druckbogen an jedem dm-, Rossmann-, Müller- oder BIPA-Sofortdrucker und schneiden Sie entlang der Schnittmarken aus.",
       },
     ],
     relatedLinks: [
       { href: "/visum-foto/schengen", label: "Schengen-Visum Foto", description: "35×45 mm für Deutschland/AT/CH" },
       { href: "/visum-foto/saudi-arabien", label: "Saudi-Arabien e-Visum", description: "200×200 px für Mekka/Umrah-Reisen" },
-      { href: "/visum-foto/japan", label: "Japan Visum Foto", description: "45×45 mm Sonderformat" },
+      { href: "/visum-foto/japan", label: "Japan Visum Foto", description: "45×45-mm-Sonderformat" },
       { href: "/ratgeber/passfoto-drucken", label: "Druckbogen-Anleitung", description: "Sonderformate günstig drucken" },
     ],
   },
@@ -655,10 +655,10 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     primaryKeyword: "schengen visum foto",
     seoTitle: "Schengen-Visum Foto (35×45 mm ICAO) online erstellen",
     metaDescription:
-      "Biometrisches Foto für Schengen-Visum (Typ C) und Nationales Visum (Typ D) im offiziellen 35×45 mm ICAO-Format (630×810 px) + 10×15 cm Druckbogen.",
+      "Biometrisches Foto für Schengen-Visum (Typ C) und Nationales Visum (Typ D) im offiziellen 35×45-mm-ICAO-Format (630×810 px) + 10×15-cm-Druckbogen.",
     h1: "Schengen-Visum Foto (35 × 45 mm) online erstellen",
     intro:
-      "Für ein Schengen-Kurzzeitvisum (Typ C), ein nationales Visum (Typ D) oder die Beantragung über VFS Global und TLScontact gelten einheitliche ICAO-Standards. Erstellen Sie das biometrische Foto zu Hause — inklusive fertigem 10×15 cm Druckbogen.",
+      "Für ein Schengen-Kurzzeitvisum (Typ C), ein nationales Visum (Typ D) oder die Beantragung über VFS Global und TLScontact gelten einheitliche ICAO-Standards. Erstellen Sie das biometrische Foto zu Hause – inklusive fertigem 10×15-cm-Druckbogen.",
     documentId: "visum-schengen",
     portalName: "Auslandsvertretungen, VFS Global & TLScontact",
     requirements: [
@@ -672,16 +672,16 @@ export const VISA_PAGES: Record<string, VisaPageConfig> = {
     portalErrors: [
       {
         errorText: "„Gesicht zu klein oder zu nah am Rand“",
-        fix: "Viele Smartphone-Portraits erfüllen die strenge ICAO-Kopfproportion von 70–80 % nicht. Unser Zuschnitt vermisst Kinn und Scheitel automatisch.",
+        fix: "Viele Smartphone-Porträts erfüllen die strenge ICAO-Kopfproportion von 70–80 % nicht. Unser Zuschnitt vermisst Kinn und Scheitel automatisch.",
       },
       {
         errorText: "„Schatten auf der Wand oder ungleichmäßige Beleuchtung“",
-        fix: "Die Hintergrund-Entfernung ersetzt dunkle oder graue Zimmerwände sauber durch ein gleichmäßiges Hell.",
+        fix: "Die Hintergrund-Entfernung ersetzt dunkle oder graue Zimmerwände sauber durch einen gleichmäßigen, hellen Hintergrund.",
       },
     ],
     notes: [
-      "Hinweis zur Abgrenzung: Für das Schengen-Visum (Antrag bei einer Botschaft/VFS/TLScontact im Ausland oder Verlängerung) ist ein selbst gedrucktes 35×45 mm Foto zulässig. Für deutsche Aufenthaltstitel (eAT) im Inland gilt dagegen das digitale Behörden-Verfahren nach BSI TR-03170.",
-      "Zwei gedruckte Fotos erhalten Sie direkt über unseren 10×15 cm Bogen auf Fotopapier.",
+      "Hinweis zur Abgrenzung: Für das Schengen-Visum (Antrag bei einer Botschaft/VFS/TLScontact im Ausland oder Verlängerung) ist ein selbst gedrucktes 35×45-mm-Foto zulässig. Für deutsche Aufenthaltstitel (eAT) im Inland gilt dagegen das digitale Behörden-Verfahren nach BSI TR-03170.",
+      "Zwei gedruckte Fotos erhalten Sie direkt über unseren 10×15-cm-Bogen auf Fotopapier.",
     ],
     faqs: [
       {

@@ -15,25 +15,25 @@ export default function WiderrufPage() {
     <>
       <Navbar ctaHref="/#foto-studio" ctaText="Zum Foto-Studio" />
       <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 pt-24 pb-12 sm:px-6 sm:pt-32">
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink">
+        <h1 className="text-3xl font-bold tracking-tight text-black">
           Widerrufsbelehrung &amp; Vertrag widerrufen
         </h1>
-        <p className="mt-2 font-mono text-xs text-slate">
+        <p className="mt-2 font-mono text-xs text-gray-600">
           Inklusive elektronischer Widerrufsfunktion gemäß § 356a BGB
         </p>
 
         <div className="mt-6 space-y-6">
           <WiderrufForm />
 
-          <div className="space-y-5 rounded-2xl border border-line bg-surface p-6 text-sm leading-relaxed text-slate sm:p-8">
+          <div className="space-y-5 rounded-2xl bg-white p-6 text-sm leading-relaxed text-gray-700 ring-1 ring-gray-200 sm:p-8">
             <section>
-              <h2 className="text-base font-bold text-ink">Widerrufsrecht</h2>
+              <h2 className="text-base font-bold text-black">Widerrufsrecht</h2>
               <p className="mt-1">
                 Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.
               </p>
               <p className="mt-2">
                 Um Ihr Widerrufsrecht auszuüben, können Sie entweder unsere oben stehende elektronische Widerrufsfunktion („Vertrag widerrufen“) nutzen oder uns per E-Mail an{" "}
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="text-cobalt underline">
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-amber-700 underline underline-offset-4 hover:text-black">
                   {SUPPORT_EMAIL}
                 </a>{" "}
                 über Ihren Entschluss informieren.
@@ -41,7 +41,7 @@ export default function WiderrufPage() {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-ink">
+              <h2 className="text-base font-bold text-black">
                 Besonderer Hinweis zum vorzeitigen Erlöschen des Widerrufsrechts (§ 356 Abs. 5 BGB)
               </h2>
               <p className="mt-1">

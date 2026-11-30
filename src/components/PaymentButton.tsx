@@ -43,8 +43,8 @@ function ScriptStatus() {
   }
   if (isPending) {
     return (
-      <p className="flex items-center justify-center gap-2 py-4 text-sm text-slate" aria-live="polite">
-        <Loader2 className="size-4 animate-spin" aria-hidden="true" /> Sicherer PayPal-Checkout wird geladen …
+      <p className="flex items-center justify-center gap-2 py-4 text-sm text-gray-600" aria-live="polite">
+        <Loader2 className="size-4 animate-spin text-amber-700" aria-hidden="true" /> Sicherer PayPal-Checkout wird geladen …
       </p>
     );
   }
@@ -87,7 +87,7 @@ export default function PaymentButton({
   return (
     <div className="w-full">
       {CLIENT_ID === "test" && (
-        <p className="mb-3 rounded-xl border border-amber-200 bg-warn-soft p-3 text-xs font-medium text-amber-900">
+        <p className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-900">
           PayPal-Testmodus aktiv: Es wird kein echtes Geld abgebucht. Setzen Sie NEXT_PUBLIC_PAYPAL_CLIENT_ID für den Live-Betrieb.
         </p>
       )}
@@ -175,18 +175,18 @@ export default function PaymentButton({
           role={toast.type === "error" ? "alert" : "status"}
           className={`mt-3 flex items-start gap-2.5 rounded-xl p-3.5 text-sm ${
             toast.type === "success"
-              ? "border border-emerald-200 bg-ok-soft text-emerald-900"
+              ? "border border-emerald-200 bg-emerald-50 text-emerald-900"
               : toast.type === "error"
-                ? "bg-red-50 text-red-800"
-                : "bg-muted text-ink"
+                ? "border border-red-200 bg-red-50 text-red-800"
+                : "bg-gray-100 text-black"
           }`}
         >
           {toast.type === "success" ? (
-            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
           ) : toast.type === "error" ? (
             <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           ) : (
-            <Info className="mt-0.5 size-4 shrink-0 text-cobalt" aria-hidden="true" />
+            <Info className="mt-0.5 size-4 shrink-0 text-amber-700" aria-hidden="true" />
           )}
           <span>{toast.message}</span>
         </div>

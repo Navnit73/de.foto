@@ -1,12 +1,30 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, CheckCircle2, ExternalLink, MapPin, Printer } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, ExternalLink, Printer } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import LandingHero from "@/components/LandingHero";
+import Section from "@/components/Section";
 import PhotoStudioUploader from "@/components/PhotoStudioUploader";
 import FaqAccordion, { type FaqItem } from "@/components/widgets/FaqAccordion";
 import { getDocumentById } from "@/config/dach-documents";
 import { LAST_REVIEWED } from "@/lib/site";
+
+function formatSplitHeading(h1: string) {
+  for (const sep of [" – ", " — ", ": "]) {
+    const idx = h1.indexOf(sep);
+    if (idx > 0) {
+      return (
+        <>
+          {h1.slice(0, idx)}
+          {sep}
+          <span className="text-amber-700">{h1.slice(idx + sep.length)}</span>
+        </>
+      );
+    }
+  }
+  return h1;
+}
 
 export interface RegionalDachPageConfig {
   country: "AT" | "CH";
@@ -45,8 +63,13 @@ export default function RegionalDachView({ data }: { data: RegionalDachPageConfi
         howToName={data.h1}
         howToSteps={[
           { name: "Foto aufnehmen", text: "Frontale Aufnahme vor einer hellen Wand bei Tageslicht machen." },
-          { name: "Automatische Kalibrierung", text: `Zuschnitt auf ${doc.sizeLabel} (${doc.pixelLabel}) gemäss offiziellen Vorgaben.` },
-          { name: "Sofort laden oder drucken", text: "Digitale Datei und 10×15 cm Druckbogen direkt speichern." },
+          {
+            name: "Automatische Kalibrierung",
+            text: data.swissSpelling
+              ? `Zuschnitt auf ${doc.sizeLabel} (${doc.pixelLabel}) gemäss offiziellen Vorgaben.`
+              : `Zuschnitt auf ${doc.sizeLabel} (${doc.pixelLabel}) gemäß offiziellen Vorgaben.`,
+          },
+          { name: "Sofort laden oder drucken", text: "Digitale Datei und 10×15-cm-Druckbogen direkt speichern." },
         ]}
         breadcrumbs={[
           { name: "Startseite", path: "/" },
@@ -65,128 +88,142 @@ export default function RegionalDachView({ data }: { data: RegionalDachPageConfi
       />
 
       <main id="main-content" className="flex-1">
-        <section className="mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-32 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 font-mono text-xs text-gray-500">
-            <Link href="/" className="hover:text-black">Startseite</Link>
-            <span>/</span>
-            <span className="font-semibold text-black">{data.breadcrumbLabel}</span>
-          </nav>
+        <LandingHero
+          breadcrumbs={[
+            { label: "Startseite", href: "/" },
+            { label: data.breadcrumbLabel },
+          ]}
+          badgeText={
+            data.country === "CH"
+              ? "Schweiz · Preise in CHF"
+              : "Österreich · PassG-DV-konform"
+          }
+          h1={formatSplitHeading(data.h1)}
+          intro={data.intro}
+          primaryCtaLabel={data.ctaLabel}
+          secondaryCtaHref="#vorgaben"
+          secondaryCtaLabel={data.swissSpelling ? "Schweizer Regeln" : "Amtliche Regeln"}
+          priceText={data.priceText}
+          swissSpelling={data.swissSpelling}
+          features={[
+            `${doc.sizeLabel} (${doc.pixelLabel})`,
+            "DSGVO- & nDSG-konform",
+            "Inkl. 10×15-cm-Druckbogen",
+          ]}
+          imageSrc={data.country === "CH" ? "/images/user-portrait-2.jpg" : "/images/user-portrait-1.jpg"}
+          imageAlt={`Biometrisches Foto-Beispiel für ${data.breadcrumbLabel}`}
+          captionLeft={`${doc.sizeLabel} · ${doc.pixelLabel}`}
+        />
 
-          <h1 className="text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.08] font-bold tracking-tight text-black">
-            {data.h1}
-          </h1>
+        <Section
+          id="foto-studio"
+          eyebrow={data.country === "CH" ? "Schweiz Foto-Studio" : "Österreich Foto-Studio"}
+          title={`${data.breadcrumbLabel} jetzt erstellen`}
+          subtitle={`Automatischer Zuschnitt auf ${doc.sizeLabel} (${doc.pixelLabel}) – inklusive 10×15-cm-Druckbogen.`}
+          className="scroll-mt-2 pt-8 sm:pt-10 lg:pt-12"
+        >
+          <div className="mx-auto max-w-3xl">
+            <PhotoStudioUploader
+              initialDocumentId={data.documentId}
+              ctaLabel={data.ctaLabel}
+              swissSpelling={data.swissSpelling}
+            />
+          </div>
+        </Section>
 
-          <div className="relative mt-6 overflow-hidden rounded-3xl bg-gray-100 p-5 sm:p-8 lg:p-10">
-            <div className="bg-dots pointer-events-none absolute inset-0" aria-hidden="true" />
-            <div className="relative z-10 grid items-start gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-mono text-xs font-bold text-ink">
-                  <MapPin className="size-3.5 text-cta" aria-hidden="true" />
-                  {data.country === "CH" ? "Schweiz · Preise in CHF" : "Österreich · PassG-DV konform"}
-                </span>
+        <section id="vorgaben" className="scroll-mt-24 bg-gray-50 py-10 sm:py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl bg-white p-5 ring-1 ring-gray-200 sm:p-6">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 uppercase">
+                  <CheckCircle2 className="size-4" aria-hidden="true" />
+                  Selbst erstellbar
+                </p>
+                <ul className="mt-3 space-y-1.5 text-sm font-medium text-black">
+                  {data.allowedDocs.map((d) => (
+                    <li key={d}>• {d}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-amber-950 uppercase">
+                  <AlertTriangle className="size-4 text-amber-700" aria-hidden="true" />
+                  Vor Ort beim Amt
+                </p>
+                <ul className="mt-3 space-y-1.5 text-sm font-medium text-amber-950">
+                  {data.excludedDocs.map((d) => (
+                    <li key={d}>• {d}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
-                <p className="mt-4 text-base leading-relaxed font-medium text-ink sm:text-lg">{data.intro}</p>
-
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl bg-surface p-4">
-                    <p className="flex items-center gap-1.5 text-xs font-bold text-ok uppercase">
-                      <CheckCircle2 className="size-4" aria-hidden="true" />
-                      Selbst erstellbar
-                    </p>
-                    <ul className="mt-2 space-y-1 text-xs font-medium text-ink sm:text-sm">
-                      {data.allowedDocs.map((d) => (
-                        <li key={d}>• {d}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="rounded-2xl border border-amber-300 bg-cta-soft p-4">
-                    <p className="flex items-center gap-1.5 text-xs font-bold text-cta-soft-ink uppercase">
-                      <AlertTriangle className="size-4 text-cta" aria-hidden="true" />
-                      Vor Ort beim Amt
-                    </p>
-                    <ul className="mt-2 space-y-1 text-xs font-medium text-cta-soft-ink sm:text-sm">
-                      {data.excludedDocs.map((d) => (
-                        <li key={d}>• {d}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div className="min-w-0 rounded-2xl bg-white p-6 ring-1 ring-gray-200 sm:p-7">
+                <p className="font-mono text-xs font-bold text-amber-700 uppercase">{data.authorityName}</p>
+                <h2 className="mt-1 text-xl font-bold text-black">
+                  Offizielle Richtlinien &amp; Hintergrund
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-gray-600">{data.authoritySummary}</p>
+                <a
+                  href={doc.officialSourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 underline-offset-4 hover:underline"
+                >
+                  {doc.officialSourceName}
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                  <span className="sr-only"> (öffnet in neuem Tab)</span>
+                </a>
               </div>
 
-              <div>
-                <PhotoStudioUploader
-                  initialDocumentId={data.documentId}
-                  ctaLabel={data.ctaLabel}
-                  swissSpelling={data.swissSpelling}
-                />
+              <div className="min-w-0 rounded-2xl bg-gray-100 p-6 ring-1 ring-gray-200 sm:p-7">
+                <p className="flex items-center gap-1.5 font-mono text-xs font-bold text-black uppercase">
+                  <Printer className="size-4 text-amber-700" aria-hidden="true" />
+                  Lokale Druckmöglichkeiten (10×15-cm-Bogen)
+                </p>
+                <h2 className="mt-1 text-xl font-bold text-black">
+                  {data.swissSpelling
+                    ? "Sofort ausdrucken oder direkt hochladen"
+                    : "Sofort in der Filiale ausdrucken"}
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm text-black">
+                  {data.printStores.map((store) => (
+                    <li key={store} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                      <span>{store}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-[24px] border border-line bg-surface p-6 sm:p-7">
-              <p className="font-mono text-xs font-bold text-cta uppercase">{data.authorityName}</p>
-              <h2 className="mt-1 text-xl font-extrabold text-ink">
-                Offizielle Richtlinien &amp; Hintergrund
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate">{data.authoritySummary}</p>
-              <a
-                href={doc.officialSourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-cta hover:underline"
-              >
-                {doc.officialSourceName}
-                <ExternalLink className="size-3.5" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="rounded-[24px] border border-line bg-sage p-6 sm:p-7">
-              <p className="flex items-center gap-1.5 font-mono text-xs font-bold text-ink uppercase">
-                <Printer className="size-4 text-cta" aria-hidden="true" />
-                Lokale Druckmöglichkeiten (10×15 cm Bogen)
-              </p>
-              <h2 className="mt-1 text-xl font-extrabold text-ink">
-                {data.swissSpelling
-                  ? "Sofort ausdrucken oder direkt hochladen"
-                  : "Sofort in der Filiale ausdrucken"}
-              </h2>
-              <ul className="mt-3 space-y-2 text-sm text-ink">
-                {data.printStores.map((store) => (
-                  <li key={store} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" />
-                    <span>{store}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <div className="border-t border-line bg-surface px-4 sm:px-6 lg:px-8">
+        <div className="border-t border-gray-200 bg-white px-4 sm:px-6 lg:px-8">
           <FaqAccordion items={data.faqs} />
         </div>
 
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs font-bold tracking-wider text-slate uppercase">
-            Verwandte Dokumente
-          </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {data.relatedLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="group rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-cta"
-              >
-                <span className="flex items-center justify-between font-bold text-ink group-hover:text-cta">
-                  {l.label}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </span>
-                <span className="mt-1 block text-xs leading-relaxed text-slate">{l.description}</span>
-              </Link>
-            ))}
+        <section className="border-t border-gray-200 bg-gray-50 px-4 py-10 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <p className="font-mono text-xs font-bold tracking-wider text-gray-600 uppercase">
+              Verwandte Dokumente
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {data.relatedLinks.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="group rounded-2xl bg-white p-4 ring-1 ring-gray-200 transition-colors hover:bg-amber-50 hover:ring-amber-400"
+                >
+                  <span className="flex items-center justify-between font-bold text-black group-hover:text-amber-800">
+                    {l.label}
+                    <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                  </span>
+                  <span className="mt-1 block text-xs leading-relaxed text-gray-600">{l.description}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       </main>
