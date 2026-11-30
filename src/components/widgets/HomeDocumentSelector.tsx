@@ -23,10 +23,10 @@ export default function HomeDocumentSelector() {
             key={p.id}
             type="button"
             onClick={() => setDocId(p.id)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
+            className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
               docId === p.id
-                ? "border-cta bg-cta text-cta-ink shadow-xs"
-                : "border-line bg-surface text-ink hover:border-cta"
+                ? "border-amber-400 bg-amber-400 text-black"
+                : "border-gray-200 bg-white text-gray-700 hover:border-amber-400 hover:text-black"
             }`}
           >
             {p.label}

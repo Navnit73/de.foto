@@ -13,7 +13,7 @@ export default function DatenschutzPage() {
   return (
     <>
       <Navbar ctaHref="/#foto-studio" ctaText="Zum Foto-Studio" />
-      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6">
+      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 pt-24 pb-12 sm:px-6 sm:pt-32">
         <h1 className="text-3xl font-extrabold tracking-tight text-ink">Datenschutzerklärung</h1>
         <p className="mt-2 font-mono text-xs text-slate">
           Verarbeitung gemäß DSGVO (EU/DE/AT) sowie Schweizer Datenschutzgesetz (nDSG)

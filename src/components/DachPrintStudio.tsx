@@ -353,7 +353,7 @@ export default function DachPrintStudio({
               type="button"
               onClick={downloadJpg}
               disabled={!imageSrc}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-cta px-5 py-3 text-sm font-bold text-cta-ink transition-colors hover:bg-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Download className="size-4" aria-hidden="true" />
               JPG für Fotoautomat ({paper.id})
@@ -362,7 +362,7 @@ export default function DachPrintStudio({
               type="button"
               onClick={() => void downloadPdf()}
               disabled={!imageSrc || busyPdf}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-black ring-1 ring-gray-200 transition-colors ring-inset hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <FileText className="size-4 text-cobalt" aria-hidden="true" />
               {busyPdf ? "PDF wird erstellt…" : "Maßstabstreues PDF"}

@@ -68,8 +68,10 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
       <Navbar ctaHref={data.ctaBanner.href} ctaText="Zum Studio" />
 
       <main id="main-content" className="flex-1">
-        <section className="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12 lg:px-8">
-          <div className="rounded-[28px] bg-lavender p-6 sm:p-10">
+        <section className="mx-auto max-w-6xl px-4 pt-24 pb-6 sm:px-6 sm:pt-32 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl bg-gray-100 p-6 sm:p-10">
+            <div className="bg-dots pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div className="relative z-10">
             <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 font-mono text-xs text-slate">
               <Link href="/" className="hover:text-ink">Startseite</Link>
               <span>/</span>
@@ -90,9 +92,10 @@ export default function GuideArticleView({ data }: { data: GuidePageConfig }) {
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl lg:leading-[1.08]">
               {data.h1}
             </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed font-medium text-ink/85 sm:text-lg">
+            <p className="mt-4 max-w-3xl text-base leading-relaxed font-medium text-gray-600 sm:text-lg">
               {data.intro}
             </p>
+            </div>
           </div>
         </section>
 

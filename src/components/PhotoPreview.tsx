@@ -239,115 +239,110 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
     },
   ];
 
+  const btnPrimary =
+    "inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 font-semibold text-black transition-colors hover:bg-amber-500 active:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-60";
+  const btnSecondary =
+    "inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-medium text-black ring-1 ring-gray-200 transition-colors ring-inset hover:bg-gray-50";
   const stageIdx = paid ? 3 : 2;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+    <div className="rounded-3xl bg-gray-100 p-2 text-left">
       {previewUrl && (
         <ImageDialog
           open={zoomOpen}
           onClose={() => setZoomOpen(false)}
           src={previewUrl}
           alt={`Biometrische Vorschau: ${result.document_label}`}
-          caption={`${result.document_label} · ${targetDims} px`}
+          caption={`Nachher · ${targetDims} px · ${result.document_label}`}
           showGrid={showGrid}
         />
       )}
 
-      {/* Obere Statuszeile */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-ink px-4 py-3 text-xs text-white sm:px-6">
-        <span className="font-semibold">{result.document_label}</span>
-        <span className="font-mono text-gray-300">
-          {result.width_mm} × {result.height_mm} mm · {targetDims} px
-        </span>
-      </div>
-
-      <div className="p-4 sm:p-8">
-        {/* Fortschritt */}
+      <div className="rounded-2xl bg-white p-4 sm:p-6">
+        {/* Progress */}
         <ol
           aria-label="Fortschritt"
-          className="mb-6 grid grid-cols-4 gap-2 font-mono text-[11px] font-medium text-slate"
+          className="mb-5 grid grid-cols-4 gap-1.5 text-[11px] font-medium text-gray-500 sm:text-xs"
         >
-          {["1. Aufnahme", "2. KI-Zuschnitt", "3. Vorschau", "4. Download"].map((label, i) => (
-            <li key={label} className="flex flex-col gap-1">
-              <span className={`h-1 rounded-full ${i <= stageIdx ? "bg-cobalt" : "bg-line"}`} />
-              <span className={i <= stageIdx ? "font-semibold text-ink" : ""}>{label}</span>
+          {["Upload", "Biometrie", "Vorschau", "Download"].map((label, i) => (
+            <li key={label} className="flex flex-col gap-1.5" aria-current={i === stageIdx ? "step" : undefined}>
+              <span className={`h-1.5 rounded-full ${i <= stageIdx ? "bg-amber-400" : "bg-gray-200"}`} />
+              <span className={i <= stageIdx ? "text-black" : ""}>{label}</span>
             </li>
           ))}
         </ol>
 
         {!paid ? (
-          <div className="grid gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-10">
-            {/* Linke Spalte: Vorher/Nachher + Biometrie-Prüfung */}
+          <div className="grid gap-6 md:grid-cols-2 lg:gap-10">
             <div>
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+                <h1 className="text-xl font-bold text-black sm:text-2xl">
                   Ihre Biometrie-Vorschau
                 </h1>
                 <button
                   type="button"
                   onClick={() => setShowGrid((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-canvas px-2.5 py-1 font-mono text-xs font-medium text-ink hover:bg-muted"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 hover:bg-gray-200"
                 >
-                  <Ruler className="size-3.5 text-copper" aria-hidden="true" />
-                  {showGrid ? "Prüfraster ausblenden" : "Prüfraster einblenden"}
+                  <Ruler className="size-3.5 text-amber-600" aria-hidden="true" />
+                  {showGrid ? "Prüfraster aus" : "Prüfraster an"}
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-2 gap-3">
                 {result.original_preview && (
                   <figure className="text-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={result.original_preview}
                       alt="Originalfoto"
-                      className="aspect-[7/9] w-full rounded-xl border border-line bg-muted object-cover"
+                      className="aspect-[7/9] w-full rounded-xl bg-gray-100 object-cover"
                     />
-                    <figcaption className="mt-1.5 font-mono text-xs text-slate">Original</figcaption>
+                    <figcaption className="mt-1.5 text-xs text-gray-500">Vorher</figcaption>
                   </figure>
                 )}
 
                 {previewUrl && (
-                  <figure className={`text-center ${result.original_preview ? "" : "col-span-2 max-w-xs mx-auto"}`}>
+                  <figure className={`text-center ${result.original_preview ? "" : "col-span-2 mx-auto max-w-xs"}`}>
                     <button
                       type="button"
                       onClick={() => setZoomOpen(true)}
                       aria-haspopup="dialog"
-                      className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border-2 border-cobalt bg-muted"
+                      className="group relative block w-full cursor-zoom-in rounded-xl"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={previewUrl}
                         alt={`Vorschau ${result.document_label}`}
-                        className="aspect-[7/9] w-full select-none object-contain"
+                        className="aspect-[7/9] w-full rounded-xl bg-gray-100 object-contain ring-2 ring-amber-400 transition-[box-shadow] select-none group-hover:ring-4"
                         onContextMenu={(e) => e.preventDefault()}
                         draggable={false}
                       />
                       {showGrid && (
                         <span className="pointer-events-none absolute inset-0">
-                          <span className="absolute inset-x-0 top-[10%] border-t border-dashed border-copper/80" />
-                          <span className="absolute inset-x-0 top-[44%] border-t border-dashed border-cobalt/80" />
-                          <span className="absolute inset-x-0 top-[82%] border-t border-dashed border-copper/80" />
+                          <span className="absolute inset-x-0 top-[10%] border-t border-dashed border-amber-500/80" />
+                          <span className="absolute inset-x-0 top-[44%] border-t border-dashed border-black/50" />
+                          <span className="absolute inset-x-0 top-[82%] border-t border-dashed border-amber-500/80" />
                         </span>
                       )}
-                      <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md bg-ink/80 px-2.5 py-1 text-xs font-medium text-white">
+                      <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-xs font-medium text-white transition-colors group-hover:bg-black">
                         <ZoomIn className="size-3.5" aria-hidden="true" /> Vergrößern
                       </span>
                     </button>
-                    <figcaption className="mt-1.5 font-mono text-xs font-semibold text-cobalt">
-                      Kalibriert · {targetDims} px
+                    <figcaption className="mt-1.5 text-xs font-semibold text-amber-700">
+                      Nachher · {targetDims} px
                     </figcaption>
                   </figure>
                 )}
               </div>
 
-              <ul className="mt-5 space-y-2.5 rounded-xl border border-line bg-canvas p-4 text-sm">
+              <ul className="mt-4 space-y-2 text-sm" aria-label="Geprüfte Biometrie-Kriterien">
                 {checks.map((c) => (
-                  <li key={c.label} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" />
-                    <span className="text-ink">
+                  <li key={c.label} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden="true" />
+                    <span className="text-black">
                       {c.label}
-                      {c.detail && <span className="font-mono text-xs text-slate"> · {c.detail}</span>}
+                      {c.detail && <span className="text-gray-500"> — {c.detail}</span>}
                     </span>
                   </li>
                 ))}
@@ -355,83 +350,87 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
 
               <Link
                 href={UPLOAD_HREF}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate hover:text-ink"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-black"
               >
-                <RotateCcw className="size-4" aria-hidden="true" /> Anderes Foto hochladen
+                <RotateCcw className="size-4" aria-hidden="true" /> Anderes Foto verwenden
               </Link>
             </div>
 
             {/* Rechte Spalte: Ein-Tarif-Checkout (7,99 € / CHF 8.99 — kein Expert-Edit) */}
-            <div className="rounded-2xl border border-line bg-canvas p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3 border-b border-line pb-4">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-cobalt uppercase">
-                    <ShieldCheck className="size-4" aria-hidden="true" /> Einmalzahlung · Kein Abo
+            <div>
+              <h2 className="mb-1 text-lg font-bold text-black">Digital- &amp; Druck-Paket</h2>
+              {priceCountryName && (
+                <p className="mb-3 text-xs text-gray-500">
+                  Preis in {currency} für {priceCountryName} (inkl. MwSt.)
+                </p>
+              )}
+
+              <div className="rounded-2xl bg-amber-50 p-4 ring-2 ring-amber-400 ring-inset">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 font-bold text-black">
+                    <ShieldCheck className="size-4 text-amber-600" aria-hidden="true" />
+                    Biometrisches Paket
                   </span>
-                  <h2 className="mt-1 text-lg font-extrabold text-ink">
-                    Digital- & Druck-Paket freischalten
-                  </h2>
-                  {priceCountryName && (
-                    <p className="mt-0.5 text-xs text-slate">
-                      Preis in {currency} für {priceCountryName} (inkl. gesetzl. MwSt.)
-                    </p>
-                  )}
-                </div>
-                <div className="text-right">
-                  <span className="text-2xl font-extrabold tabular-nums text-ink">
+                  <span className="text-lg font-extrabold tabular-nums text-black">
                     {pricing.amountFormatted}
                   </span>
-                  <span className="block font-mono text-[11px] text-slate">inkl. MwSt.</span>
                 </div>
+                <ul className="mt-2.5 space-y-1.5">
+                  {[
+                    `Wasserzeichenfreie JPEG-Datei (${targetDims} px${result.max_kb ? `, ≤ ${result.max_kb} KB` : ""})`,
+                    "Druckfertiger 10 × 15 cm Bogen (dm, Rossmann, Müller, BIPA, Migros)",
+                    "Maßstabstreue DIN A4 Druckvorlage (PDF & JPG, 300 DPI)",
+                    "Sofort-Download & Versand per E-Mail · kein Abo",
+                  ].map((pt) => (
+                    <li key={pt} className="flex items-start gap-1.5 text-sm text-gray-700">
+                      <Check className="mt-0.5 size-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <ul className="mt-4 space-y-2 text-sm text-ink">
-                {[
-                  `Wasserzeichenfreie Einzeldatei (${targetDims} px${result.max_kb ? `, ≤ ${result.max_kb} KB` : ""})`,
-                  "Druckfertiger 10 × 15 cm Bogen (dm, Rossmann, Müller, BIPA, Migros)",
-                  "Maßstabstreue DIN A4 Druckvorlage als PDF & JPG (300 DPI)",
-                  "Sofortiger Download im Browser + Versand per E-Mail",
-                ].map((pt) => (
-                  <li key={pt} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-ok" strokeWidth={2.75} aria-hidden="true" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-4 space-y-3">
+                <p className="flex items-center justify-between text-sm">
+                  <span className="font-semibold text-black">Gesamtpreis (inkl. MwSt.)</span>
+                  <span className="text-lg font-extrabold tabular-nums text-black">
+                    {pricing.amountFormatted}{" "}
+                    <span className="text-xs font-medium text-gray-500">{currency}</span>
+                  </span>
+                </p>
 
-              <div className="mt-5 space-y-4 border-t border-line pt-4">
                 <div>
-                  <label htmlFor="defoto-email" className="mb-1.5 block text-sm font-semibold text-ink">
-                    E-Mail-Adresse für Bilddatei & Bestellbestätigung
+                  <label htmlFor="defoto-email" className="mb-1.5 block text-sm font-semibold text-black">
+                    E-Mail-Adresse für Ihren Download
                   </label>
                   <div
-                    className={`flex items-center gap-2 rounded-xl border bg-surface px-3.5 ${
-                      emailTouched && !emailValid ? "border-red-500" : "border-line focus-within:border-cobalt"
+                    className={`flex items-center gap-2 rounded-xl bg-gray-100 px-4 ring-inset focus-within:ring-2 focus-within:ring-amber-400 ${
+                      emailTouched && !emailValid ? "ring-2 ring-red-400" : "ring-1 ring-gray-200"
                     }`}
                   >
-                    <Mail className="size-4 shrink-0 text-slate" aria-hidden="true" />
+                    <Mail className="size-4 shrink-0 text-gray-400" aria-hidden="true" />
                     <input
                       id="defoto-email"
                       type="email"
                       inputMode="email"
                       autoComplete="email"
                       placeholder="name@beispiel.de"
-                      className="no-focus-outline w-full bg-transparent py-3 text-sm text-ink outline-none"
+                      className="no-focus-outline w-full bg-transparent py-3 text-base text-black outline-none sm:text-sm"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       onBlur={() => setEmailTouched(true)}
                       required
                     />
                   </div>
-                  {emailTouched && !emailValid && (
-                    <p className="mt-1 text-xs text-red-700">
-                      Bitte geben Sie eine gültige E-Mail-Adresse ein.
-                    </p>
-                  )}
+                  <p className={`mt-1.5 text-xs ${emailTouched && !emailValid ? "text-red-700" : "text-gray-500"}`}>
+                    {emailTouched && !emailValid
+                      ? "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+                      : "Wir senden Ihre Datei und Bestellbestätigung an diese Adresse."}
+                  </p>
                 </div>
 
                 {/* Pflicht-Checkbox § 356 Abs. 5 BGB */}
-                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-line bg-surface p-3 text-xs leading-relaxed text-slate">
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-gray-50 p-3 text-xs leading-relaxed text-gray-600 ring-1 ring-gray-200">
                   <input
                     type="checkbox"
                     checked={waiverAccepted}
@@ -439,15 +438,15 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                       setWaiverAccepted(e.target.checked);
                       setWaiverTouched(true);
                     }}
-                    className="mt-0.5 size-4 shrink-0 accent-cobalt"
+                    className="mt-0.5 size-4 shrink-0 accent-amber-500"
                   />
                   <span>
                     Ich stimme ausdrücklich zu, dass vor Ablauf der Widerrufsfrist mit der Bereitstellung der digitalen Bilddatei begonnen wird, und bestätige meine Kenntnis, dass mein{" "}
-                    <Link href="/widerruf" target="_blank" className="underline hover:text-ink">
+                    <Link href="/widerruf" target="_blank" className="underline hover:text-black">
                       Widerrufsrecht
                     </Link>{" "}
                     mit Beginn des Downloads erlischt (§ 356 Abs. 5 BGB). Es gelten die{" "}
-                    <Link href="/agb" target="_blank" className="underline hover:text-ink">
+                    <Link href="/agb" target="_blank" className="underline hover:text-black">
                       AGB
                     </Link>
                     .
@@ -459,21 +458,14 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                   </p>
                 )}
 
-                {/* Vertragszusammenfassung direkt über dem Zahlungsbutton (§ 312j BGB) */}
-                <div className="flex items-center justify-between rounded-xl border border-cobalt/20 bg-cobalt-soft px-4 py-2.5 text-sm">
-                  <span className="font-semibold text-ink">Gesamtpreis (Einmalzahlung inkl. MwSt.)</span>
-                  <span className="font-mono text-base font-extrabold text-cobalt">
-                    {pricing.amountFormatted}
-                  </span>
-                </div>
-
                 {fullImageUrl ? (
                   <div
-                    className={readyForPayment ? "" : "opacity-60"}
+                    className={readyForPayment ? "" : "pointer-events-none opacity-50"}
                     onPointerDownCapture={() => {
                       setEmailTouched(true);
                       setWaiverTouched(true);
                     }}
+                    aria-disabled={!readyForPayment}
                   >
                     <PaymentButton
                       amount={pricing.amountInSubunits}
@@ -490,36 +482,33 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                   </p>
                 )}
 
-                <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate">
-                  <Lock className="size-3.5 shrink-0 text-cobalt" aria-hidden="true" />
-                  Sichere Zahlung via PayPal, Lastschrift oder Karte · Sofortige Freischaltung
+                <p className="flex items-center justify-center gap-1.5 text-center text-xs text-gray-500">
+                  <Lock className="size-3.5 shrink-0" aria-hidden="true" />
+                  Sicher bezahlen mit PayPal oder Karte · Einmalzahlung, kein Abo
                 </p>
               </div>
             </div>
           </div>
         ) : (
-          /* Nach erfolgreicher Zahlung */
-          <div className="space-y-6">
+          <div className="space-y-5">
+            <h1 className="text-xl font-bold text-black sm:text-2xl">Ihr Foto ist bereit</h1>
             <div
               role="status"
-              className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-ok-soft p-4 text-sm text-emerald-950"
+              className="flex items-start gap-2.5 rounded-xl bg-amber-50 p-4 text-sm ring-1 ring-amber-200 ring-inset"
             >
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-ok" aria-hidden="true" />
-              <div>
-                <p className="font-bold">Zahlung erfolgreich — Ihr Foto ist freigeschaltet!</p>
-                <p className="mt-0.5 text-xs sm:text-sm">
-                  PayPal-Referenz: <span className="font-mono font-semibold">{paid.orderID}</span>.{" "}
-                  {paid.mailStatus === "sent" && (
-                    <>Wir haben den Download-Link zusätzlich an <strong>{paid.customerEmail}</strong> gesendet.</>
-                  )}
-                  {paid.mailStatus === "sending" && (
-                    <>Bestätigungs-E-Mail wird an <strong>{paid.customerEmail}</strong> gesendet…</>
-                  )}
-                  {paid.mailStatus === "failed" && (
-                    <>Bitte speichern Sie Ihre Dateien direkt hier über die Download-Buttons.</>
-                  )}
-                </p>
-              </div>
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-amber-600" aria-hidden="true" />
+              <span>
+                Zahlung abgeschlossen. PayPal-Referenz: <span className="font-mono">{paid.orderID}</span>.{" "}
+                {paid.mailStatus === "sent" && (
+                  <>Wir haben Ihr Foto zusätzlich an <strong>{paid.customerEmail}</strong> gesendet.</>
+                )}
+                {paid.mailStatus === "sending" && (
+                  <>Foto wird an <strong>{paid.customerEmail}</strong> gesendet…</>
+                )}
+                {paid.mailStatus === "failed" && (
+                  <>Bitte laden Sie Ihre Datei direkt hier unten herunter.</>
+                )}
+              </span>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -527,34 +516,33 @@ export default function PhotoPreview({ resultId, priceCountryName }: PhotoPrevie
                 type="button"
                 onClick={() => void handleDownloadSingle()}
                 disabled={downloading || !fullImageUrl}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-cta px-6 py-4 text-sm font-bold text-cta-ink transition-colors hover:bg-cta-hover disabled:opacity-50"
+                className={`${btnPrimary} flex-1`}
               >
                 {downloading ? (
                   <Loader2 className="size-5 animate-spin" aria-hidden="true" />
                 ) : (
                   <Download className="size-5" aria-hidden="true" />
                 )}
-                Einzeldatei herunterladen ({targetDims} px JPG)
+                Einzeldatei herunterladen ({targetDims} px)
               </button>
-              <Link
-                href={UPLOAD_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-4 text-sm font-semibold text-ink hover:bg-muted"
-              >
-                <RotateCcw className="size-4" aria-hidden="true" /> Weiteres Foto erstellen
+              <Link href={UPLOAD_HREF} className={btnSecondary}>
+                <RotateCcw className="size-5" aria-hidden="true" /> Weiteres Foto erstellen
               </Link>
             </div>
 
             {fullImageUrl && (
-              <div className="pt-2">
-                <h2 className="mb-3 text-lg font-extrabold text-ink">
-                  Druckbogen für Drogerie (10×15 cm) & Heimdrucker (DIN A4)
+              <div>
+                <h2 className="mb-2 text-lg font-bold text-black">
+                  Druckbogen für Drogerie (10×15 cm) &amp; DIN A4
                 </h2>
-                <DachPrintStudio
-                  initialImageUrl={fullImageUrl}
-                  initialPaperId="10x15"
-                  initialWidthMm={result.width_mm}
-                  initialHeightMm={result.height_mm}
-                />
+                <div className="overflow-hidden rounded-2xl ring-1 ring-gray-200">
+                  <DachPrintStudio
+                    initialImageUrl={fullImageUrl}
+                    initialPaperId="10x15"
+                    initialWidthMm={result.width_mm}
+                    initialHeightMm={result.height_mm}
+                  />
+                </div>
               </div>
             )}
           </div>

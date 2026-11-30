@@ -167,7 +167,7 @@ export default function BehoerdenAmpel() {
           <p className="mt-1 text-sm text-slate">{active.subtitle}</p>
         </div>
 
-        <div role="tablist" aria-label="Land wählen" className="inline-flex rounded-full border border-line bg-canvas p-1">
+        <div role="tablist" aria-label="Land wählen" className="inline-flex rounded-xl border border-gray-200 bg-gray-100 p-1">
           {(["DE", "AT", "CH"] as const).map((code) => (
             <button
               key={code}
@@ -175,10 +175,10 @@ export default function BehoerdenAmpel() {
               role="tab"
               aria-selected={country === code}
               onClick={() => setCountry(code)}
-              className={`rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+              className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 country === code
-                  ? "bg-cta text-cta-ink shadow-xs"
-                  : "text-slate hover:text-ink"
+                  ? "bg-amber-400 text-black"
+                  : "text-gray-600 hover:text-black"
               }`}
             >
               {MATRIX[code].label}

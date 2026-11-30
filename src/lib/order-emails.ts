@@ -14,7 +14,7 @@ function emailShell(title: string, body: string): string {
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden">
         <tr>
-          <td style="padding:20px 28px;background:#231212;color:#ffffff;font-weight:700;font-size:18px;letter-spacing:-0.01em">
+          <td style="padding:20px 28px;background:#ffffff;border-bottom:1px solid #eeeeee;color:#000000;font-weight:700;font-size:18px;letter-spacing:-0.01em">
             ${escapeHtml(SITE_NAME)}
           </td>
         </tr>
@@ -48,7 +48,7 @@ export function customerOrderEmail(o: OrderRecord): { subject: string; html: str
     "Ihr Foto steht zum Download bereit",
     `<p style="margin:0 0 18px;font-size:15px;line-height:1.6">Vielen Dank für Ihre Bestellung bei ${escapeHtml(SITE_NAME)}. Ihre wasserzeichenfreie Datei für <strong>${escapeHtml(o.documentLabel)}</strong> ist ab sofort verfügbar.</p>
 <p style="margin:0 0 22px">
-  <a href="${escapeHtml(o.imageUrl)}" style="display:inline-block;background:#b45309;color:#ffffff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px">
+  <a href="${escapeHtml(o.imageUrl)}" style="display:inline-block;background:#fbbf24;color:#000000;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px">
     Digitales Foto herunterladen (${escapeHtml(o.dimensions)} px)
   </a>
 </p>

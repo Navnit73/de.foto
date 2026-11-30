@@ -1,22 +1,27 @@
-import type { Metadata } from "next";
-import { Poppins, JetBrains_Mono } from "next/font/google";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const poppins = Poppins({
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-poppins",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-jetbrains",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#ffffff",
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,8 +30,16 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Biometrische Passbilder, Visumfotos und Ausweisfotos für Deutschland, Österreich und die Schweiz online erstellen — exakte Maße, Hintergrundentfernung & 10×15 cm Druckbogen.",
+    "Biometrisches Passfoto, Führerschein-Foto, UK ETA, USA-Visum & Gesundheitskarte online erstellen. Kostenlose Prüfung und Vorschau für Deutschland, Österreich und die Schweiz.",
   applicationName: SITE_NAME,
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: "de_DE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
@@ -35,12 +48,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={`${poppins.variable} ${jetbrains.variable}`}>
-      <body className="flex min-h-screen flex-col bg-canvas text-ink antialiased selection:bg-cta selection:text-cta-ink">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-cta focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cta-ink"
-        >
+    <html
+      lang="de"
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-white text-black">
+        <a href="#main-content" className="skip-to-content">
           Direkt zum Hauptinhalt springen
         </a>
         {children}

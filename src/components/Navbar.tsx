@@ -2,284 +2,165 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { SITE_NAME } from "@/lib/site";
-import { PRICING } from "@/lib/pricing";
+
+export interface NavLink {
+  href: string;
+  label: string;
+}
 
 export interface NavbarProps {
+  links?: NavLink[];
   ctaHref?: string;
   ctaText?: string;
   priceText?: string;
   swissSpelling?: boolean;
 }
 
-const DOC_LINKS = [
-  { href: "/fuehrerschein-foto", label: "Führerschein-Foto (DE)" },
-  { href: "/internationaler-fuehrerschein-foto", label: "Internationaler Führerschein" },
-  { href: "/gesundheitskarte-foto", label: "Gesundheitskarte (TK, AOK …)" },
-  { href: "/baby-passfoto", label: "Baby- & Kinderfoto" },
-  { href: "/schwerbehindertenausweis-foto", label: "Schwerbehindertenausweis" },
-  { href: "/bewerbungsfoto-online", label: "Bewerbungsfoto (45×60 mm)" },
+export const DEFAULT_NAV_LINKS: NavLink[] = [
+  { href: "/#anforderungen", label: "Anforderungen" },
+  { href: "/#beispiele", label: "Beispiele" },
+  { href: "/visum-foto", label: "Visum-Fotos" },
+  { href: "/fuehrerschein-foto", label: "Führerschein" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
-const VISA_LINKS = [
-  { href: "/visum-foto/usa", label: "USA Visum & DV-Lottery" },
-  { href: "/visum-foto/grossbritannien", label: "UK ETA & Großbritannien" },
-  { href: "/visum-foto/indien", label: "Indien e-Visum" },
-  { href: "/visum-foto/china", label: "China Visum (COVA)" },
-  { href: "/visum-foto/russland", label: "Russland e-Visum" },
-  { href: "/visum-foto/saudi-arabien", label: "Saudi-Arabien (200×200 px)" },
-  { href: "/visum-foto/neuseeland", label: "Neuseeland NZeTA" },
-  { href: "/visum-foto", label: "Alle 12 Visum-Länder →" },
-];
+const SCROLL_DELTA_PX = 6;
 
-const DACH_LINKS = [
-  { href: "/oesterreich/passfoto", label: "Österreich: Reisepass & ID" },
-  { href: "/schweiz/fuehrerausweis-foto", label: "Schweiz: Führerausweis" },
-  { href: "/schweiz/swisspass-foto", label: "Schweiz: SBB SwissPass" },
-  { href: "/digitales-passfoto", label: "Digitales Passfoto (DE/AT/CH)" },
-  { href: "/biometrisches-passbild", label: "Biometrisches Passbild 35×45" },
-];
-
+/** Floating Header identisch zum Referenzprojekt: oben transparent, beim Scrollen gefrostet. */
 export default function Navbar({
-  ctaHref = "#foto-studio",
-  ctaText = "Foto prüfen",
+  links = DEFAULT_NAV_LINKS,
+  ctaHref = "/#foto-studio",
+  ctaText = "Foto hochladen",
   priceText,
   swissSpelling = false,
 }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [livePrice, setLivePrice] = useState<string>(
-    priceText || (swissSpelling ? "CHF 8.99" : PRICING.amountFormatted)
-  );
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollingDown, setScrollingDown] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (priceText) return;
-    let active = true;
-    fetch("/api/geo")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { amountFormatted?: string } | null) => {
-        if (active && d?.amountFormatted) setLivePrice(d.amountFormatted);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (Math.abs(y - lastY) < SCROLL_DELTA_PX) return;
+      setScrollingDown(y > lastY);
+      lastY = y;
     };
-  }, [priceText]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onWide = () => wide.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
+
+  const solid = scrolled || open;
+  const hidden = scrollingDown && scrolled && !open;
+  const resolvedLinks = swissSpelling
+    ? links.map((l) => (l.href === "/fuehrerschein-foto" ? { href: "/schweiz/fuehrerausweis-foto", label: "Führerausweis" } : l))
+    : links;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Marke im Stil des Templates */}
-        <Link href="/" className="flex items-center gap-2.5 font-extrabold tracking-tight text-ink">
-          <BrandLogo className="size-9 shrink-0" />
-          <span className="flex flex-col leading-none">
-            <span className="text-base font-extrabold tracking-wide uppercase">{SITE_NAME}</span>
-            <span className="mt-0.5 font-mono text-[10px] font-medium tracking-wider text-slate uppercase">
-              DE · AT · CH
-            </span>
-          </span>
-        </Link>
-
-        {/* Zentrierte Desktop-Navigation */}
-        <nav aria-label="Hauptnavigation" className="hidden items-center gap-1 lg:flex">
-          <div className="group relative">
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface"
-            >
-              Dokumente <ChevronDown className="size-3.5 text-slate" aria-hidden="true" />
-            </button>
-            <div className="invisible absolute top-full left-0 w-64 pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="rounded-2xl border border-line bg-surface p-2 shadow-xl">
-                {DOC_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="block rounded-xl px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-lavender/60"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="group relative">
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface"
-            >
-              Visum-Fotos <ChevronDown className="size-3.5 text-slate" aria-hidden="true" />
-            </button>
-            <div className="invisible absolute top-full left-0 w-64 pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="rounded-2xl border border-line bg-surface p-2 shadow-xl">
-                {VISA_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="block rounded-xl px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-lavender/60"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="group relative">
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface"
-            >
-              Österreich &amp; Schweiz <ChevronDown className="size-3.5 text-slate" aria-hidden="true" />
-            </button>
-            <div className="invisible absolute top-full left-0 w-64 pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="rounded-2xl border border-line bg-surface p-2 shadow-xl">
-                {DACH_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="block rounded-xl px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-lavender/60"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
+    <header
+      className={`fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] transition-transform duration-300 sm:px-6 sm:pt-5 ${
+        hidden ? "-translate-y-[120%]" : "translate-y-0"
+      }`}
+    >
+      <div
+        className={`mx-auto max-w-5xl rounded-2xl border transition-[background-color,border-color] duration-300 ${
+          solid ? "border-gray-200/80 bg-white/85 backdrop-blur-xl backdrop-saturate-150" : "border-transparent"
+        }`}
+      >
+        <div className="flex h-14 items-center justify-between gap-2 pr-2 pl-3 sm:h-16 sm:pr-3 sm:pl-5">
           <Link
-            href="/ratgeber/passfoto-qr-code"
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface"
+            href="/"
+            className="flex min-w-0 items-center gap-2.5 font-semibold tracking-tight text-black"
+            onClick={() => setOpen(false)}
           >
-            QR-Code
+            <BrandLogo className="size-8 shrink-0 rounded-lg" />
+            <span className="truncate">{SITE_NAME}</span>
           </Link>
-          <Link
-            href="/ratgeber/passbild-groesse"
-            className="rounded-full px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface"
-          >
-            {swissSpelling ? "Masse" : "Maße"}
-          </Link>
-        </nav>
 
-        {/* Rechte CTA-Leiste (Deep Amber Pill) */}
-        <div className="hidden items-center gap-2.5 lg:flex">
-          <span className="rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-slate">
-            Vorschau 0 € · {livePrice}
-          </span>
-          <a
-            href={ctaHref}
-            className="inline-flex items-center justify-center rounded-full bg-cta px-5 py-2.5 text-sm font-bold text-cta-ink shadow-xs transition-colors hover:bg-cta-hover"
-          >
-            {ctaText}
-          </a>
-        </div>
-
-        {/* Mobile Menü-Button */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <a
-            href={ctaHref}
-            className="inline-flex items-center justify-center rounded-full bg-cta px-3.5 py-2 text-xs font-bold text-cta-ink"
-          >
-            Foto prüfen
-          </a>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-surface text-ink"
-          >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="max-h-[82vh] overflow-y-auto border-t border-line bg-surface px-4 pt-4 pb-6 shadow-lg lg:hidden">
-          <div className="space-y-4">
-            <div>
-              <p className="font-mono text-[11px] font-bold tracking-wider text-slate uppercase">
-                Ausweise &amp; Dokumente
-              </p>
-              <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
-                {[...DOC_LINKS, ...DACH_LINKS.slice(0, 3)].map((l) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-lavender/50"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="border-t border-line pt-3">
-              <p className="font-mono text-[11px] font-bold tracking-wider text-slate uppercase">
-                Beliebte Visum-Fotos
-              </p>
-              <ul className="mt-2 grid grid-cols-2 gap-1">
-                {VISA_LINKS.map((l) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="block rounded-xl px-3 py-2 text-sm text-ink hover:bg-lavender/50"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="border-t border-line pt-3">
-              <p className="font-mono text-[11px] font-bold tracking-wider text-slate uppercase">
-                Ratgeber
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Link
-                  href="/ratgeber/passfoto-qr-code"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-ink"
-                >
-                  QR-Code Gesetz
-                </Link>
-                <Link
-                  href="/ratgeber/passbild-groesse"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-ink"
-                >
-                  {swissSpelling ? "Masse & Pixel" : "Maße & Pixel"}
-                </Link>
-                <Link
-                  href="/ratgeber/passfoto-drucken"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-ink"
-                >
-                  10×15 cm Druck
-                </Link>
-              </div>
-            </div>
-
+          <nav aria-label="Hauptnavigation" className="flex shrink-0 items-center gap-1.5 text-sm md:gap-1">
+            {resolvedLinks.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="hidden rounded-lg px-3 py-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-black md:block"
+              >
+                {label}
+              </Link>
+            ))}
             <a
               href={ctaHref}
-              onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center rounded-full bg-cta px-5 py-3.5 text-sm font-bold text-cta-ink"
+              className="ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 font-semibold whitespace-nowrap text-black transition-colors hover:bg-amber-500 active:bg-amber-500 sm:px-4"
             >
-              {ctaText} ({livePrice} nach Gratis-Vorschau)
+              {ctaText}
+              {priceText && <span className="max-[379px]:hidden">· {priceText}</span>}
             </a>
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Menü schließen" : "Menü öffnen"}
+              className="flex size-10 items-center justify-center rounded-lg text-black transition-colors active:bg-gray-100 md:hidden"
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </nav>
+        </div>
+
+        <div
+          id="mobile-menu"
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
+            open ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
+          }`}
+          inert={!open}
+        >
+          <div className="overflow-hidden">
+            <nav aria-label="Mobile Navigation" className="mx-3 border-t border-gray-100 pt-1">
+              {resolvedLinks.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between border-b border-gray-100 px-1 py-3.5 text-base font-medium text-black last:border-0 active:text-amber-700"
+                >
+                  {label}
+                  <ArrowRight className="size-4 text-gray-400" />
+                </Link>
+              ))}
+            </nav>
+            <div className="p-3 pt-2">
+              <a
+                href={ctaHref}
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 font-semibold text-black active:bg-amber-500"
+              >
+                {ctaText}
+                {priceText && <> · {priceText}</>}
+              </a>
+              <p className="mt-2 text-center text-xs text-gray-500">
+                Kostenlose Vorschau · Zahlung erst beim Download
+              </p>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

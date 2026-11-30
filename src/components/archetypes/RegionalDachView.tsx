@@ -65,19 +65,20 @@ export default function RegionalDachView({ data }: { data: RegionalDachPageConfi
       />
 
       <main id="main-content" className="flex-1">
-        <section className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6 sm:pt-12 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 font-mono text-xs text-slate">
-            <Link href="/" className="hover:text-ink">Startseite</Link>
+        <section className="mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-32 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 font-mono text-xs text-gray-500">
+            <Link href="/" className="hover:text-black">Startseite</Link>
             <span>/</span>
-            <span className="font-semibold text-ink">{data.breadcrumbLabel}</span>
+            <span className="font-semibold text-black">{data.breadcrumbLabel}</span>
           </nav>
 
-          <h1 className="text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.04] font-extrabold tracking-tight text-ink">
+          <h1 className="text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.08] font-bold tracking-tight text-black">
             {data.h1}
           </h1>
 
-          <div className="mt-6 rounded-[28px] bg-lavender p-5 sm:p-8 lg:p-10">
-            <div className="grid items-start gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
+          <div className="relative mt-6 overflow-hidden rounded-3xl bg-gray-100 p-5 sm:p-8 lg:p-10">
+            <div className="bg-dots pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div className="relative z-10 grid items-start gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-mono text-xs font-bold text-ink">
                   <MapPin className="size-3.5 text-cta" aria-hidden="true" />

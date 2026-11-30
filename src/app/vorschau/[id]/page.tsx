@@ -25,8 +25,8 @@ export default async function VorschauPage({ params }: VorschauPageProps) {
   return (
     <>
       <Navbar priceText={pricing.amountFormatted} />
-      <main id="main-content" className="flex flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
-        <section aria-label="Biometrie-Vorschau" className="mx-auto w-full max-w-6xl">
+      <main id="main-content" className="flex flex-1 flex-col bg-gray-50 px-4 pt-24 pb-12 sm:px-6 sm:pt-32">
+        <section aria-label="Biometrie-Vorschau" className="mx-auto w-full max-w-7xl">
           <PricingProvider initialCurrency={currency} country={country}>
             <PhotoPreview resultId={id} priceCountryName={countryDisplayNameDE(country)} />
           </PricingProvider>

@@ -69,7 +69,7 @@ export default function WiderrufForm() {
         <button
           type="button"
           onClick={() => setStep("form")}
-          className="mt-4 inline-flex items-center justify-center rounded-full bg-cta px-6 py-3 text-sm font-bold text-cta-ink transition-colors hover:bg-cta-hover"
+          className="mt-4 inline-flex items-center justify-center rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-500"
         >
           Vertrag widerrufen
         </button>
@@ -188,7 +188,7 @@ export default function WiderrufForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-bold text-cta-ink transition-colors hover:bg-cta-hover disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-500 disabled:opacity-60"
         >
           {submitting && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
           Widerruf bestätigen

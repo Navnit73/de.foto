@@ -2,39 +2,40 @@
 
 :root {
   color-scheme: light;
+  --section-gap: 3.5rem;
+  --container-padding: 1rem;
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 250ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Core Surfaces (Reference Palette) */
-  --color-canvas: #f4f4f4;
+  /* Compatibility tokens mapped to exact icao palette (white, gray-100, amber-400, black) */
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
-  --color-muted: #eceae7;
-  --color-lavender: #e3e2f7;
-  --color-sage: #e4e9d7;
-  --color-blush: #f4e9ea;
-  --color-line: #dedad6;
+  --color-muted: #f3f4f6;
+  --color-lavender: #f3f4f6;
+  --color-sage: #f9fafb;
+  --color-blush: #fffbeb;
+  --color-line: #e5e7eb;
 
-  /* Typography & Ink (High Contrast WCAG AA/AAA) */
-  --color-ink: #231212;
-  --color-slate: #524848;
+  --color-ink: #000000;
+  --color-slate: #4b5563;
 
-  /* Deep Amber Buttons & CTAs (5.02:1 -> 7.04:1 white text contrast) */
-  --color-cta: #b45309;
-  --color-cta-hover: #92400e;
-  --color-cta-ink: #ffffff;
+  --color-cta: #fbbf24;
+  --color-cta-hover: #f59e0b;
+  --color-cta-ink: #000000;
   --color-cta-soft: #fef3c7;
   --color-cta-soft-ink: #78350f;
 
-  /* Semantic Status Tokens */
-  --color-ok: #156d49;
-  --color-ok-soft: #e7f6ee;
-  --color-warn: #92400e;
-  --color-warn-soft: #fef3c7;
-  --color-copper: #b45309;
-  --color-copper-soft: #fef3c7;
+  --color-ok: #15803d;
+  --color-ok-soft: #f0fdf4;
+  --color-warn: #b45309;
+  --color-warn-soft: #fffbeb;
+  --color-copper: #d97706;
+  --color-copper-soft: #fffbeb;
 }
 
 @theme inline {
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-canvas: var(--color-canvas);
   --color-surface: var(--color-surface);
@@ -53,12 +54,11 @@
   --color-cta-soft: var(--color-cta-soft);
   --color-cta-soft-ink: var(--color-cta-soft-ink);
 
-  /* Compatibility aliases mapped to Deep Amber & Espresso so every route stays consistent */
-  --color-cobalt: var(--color-cta);
-  --color-cobalt-dark: var(--color-cta-hover);
-  --color-cobalt-soft: var(--color-cta-soft);
-  --color-copper: var(--color-cta);
-  --color-copper-soft: var(--color-cta-soft);
+  --color-cobalt: #d97706;
+  --color-cobalt-dark: #b45309;
+  --color-cobalt-soft: #fffbeb;
+  --color-copper: #d97706;
+  --color-copper-soft: #fffbeb;
 
   --color-ok: var(--color-ok);
   --color-ok-soft: var(--color-ok-soft);
@@ -68,40 +68,106 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--color-canvas);
-  color: var(--color-ink);
+  scroll-padding-top: 5.5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  interpolate-size: allow-keywords;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.6;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-amber-400);
+  color: #000000;
+}
+
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background-color: #000000;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  transition: top 150ms ease;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+  outline: 3px solid #d97706;
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
+
+.no-focus-outline:focus-visible {
+  outline: none;
+}
+
+@layer components {
+  .bg-dots {
+    background-image: radial-gradient(
+      var(--dot, oklch(0% 0 0 / 0.07)) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-canvas);
-  color: var(--color-ink);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Organische Wellen-Textur wie im Design-Template */
-.bg-editorial-wave {
-  background-image: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.55) 0%, transparent 45%);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-cta);
-  outline-offset: 2px;
-}
-
-.no-focus-outline:focus-visible {
-  outline: none;
 }

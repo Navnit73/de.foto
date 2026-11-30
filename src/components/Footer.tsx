@@ -1,147 +1,115 @@
 import Link from "next/link";
-import { FileCheck2, ShieldCheck } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
-import { LAST_REVIEWED, SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
+import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 import { PRICING } from "@/lib/pricing";
 
 export interface FooterProps {
+  supportEmail?: string;
   priceText?: string;
   swissSpelling?: boolean;
 }
 
-export default function Footer({ priceText, swissSpelling = false }: FooterProps) {
+export const FOOTER_COLUMNS = [
+  {
+    title: "DACH-Dokumente",
+    links: [
+      { href: "/", label: "Passfoto online erstellen" },
+      { href: "/digitales-passfoto", label: "Digitales Passfoto" },
+      { href: "/biometrisches-passbild", label: "Biometrisches Passbild" },
+      { href: "/fuehrerschein-foto", label: "Führerschein-Foto (DE)" },
+      { href: "/internationaler-fuehrerschein-foto", label: "Internationaler Führerschein" },
+      { href: "/gesundheitskarte-foto", label: "Gesundheitskarte (eGK)" },
+      { href: "/baby-passfoto", label: "Baby-Passfoto" },
+      { href: "/schwerbehindertenausweis-foto", label: "Schwerbehindertenausweis" },
+      { href: "/bewerbungsfoto-online", label: "Bewerbungsfoto online" },
+      { href: "/oesterreich/passfoto", label: "Passfoto Österreich" },
+      { href: "/schweiz/fuehrerausweis-foto", label: "Führerausweis Schweiz" },
+      { href: "/schweiz/swisspass-foto", label: "SBB SwissPass Foto" },
+    ],
+  },
+  {
+    title: "Visum-Fotos",
+    links: [
+      { href: "/visum-foto", label: "Visum-Foto Übersicht" },
+      { href: "/visum-foto/usa", label: "USA Visum & DV-Lottery" },
+      { href: "/visum-foto/grossbritannien", label: "UK ETA & Großbritannien" },
+      { href: "/visum-foto/indien", label: "Indien e-Visum" },
+      { href: "/visum-foto/china", label: "China Visum (COVA)" },
+      { href: "/visum-foto/russland", label: "Russland e-Visum" },
+      { href: "/visum-foto/saudi-arabien", label: "Saudi-Arabien e-Visum" },
+      { href: "/visum-foto/neuseeland", label: "Neuseeland NZeTA" },
+      { href: "/visum-foto/kanada", label: "Kanada Visum / IEC" },
+      { href: "/visum-foto/australien", label: "Australien Visum" },
+      { href: "/visum-foto/japan", label: "Japan Visum (45×45 mm)" },
+      { href: "/visum-foto/tuerkei", label: "Türkei (50×60 mm)" },
+      { href: "/visum-foto/schengen", label: "Schengen-Visum" },
+    ],
+  },
+  {
+    title: "Ratgeber & Rechtliches",
+    links: [
+      { href: "/ratgeber/passfoto-qr-code", label: "QR-Code Gesetz (DE)" },
+      { href: "/ratgeber/passbild-groesse", label: "Passbild-Größe & Pixel" },
+      { href: "/ratgeber/passfoto-mit-brille", label: "Passfoto mit Brille" },
+      { href: "/ratgeber/passfoto-kleidung-und-regeln", label: "Kleidung & Regeln" },
+      { href: "/ratgeber/passfoto-drucken", label: "10×15 cm & A4 drucken" },
+      { href: "/impressum", label: "Impressum (§ 5 DDG)" },
+      { href: "/datenschutz", label: "Datenschutz (DSGVO)" },
+      { href: "/agb", label: "AGB" },
+      { href: "/widerruf", label: "Vertrag widerrufen (§ 356a BGB)" },
+    ],
+  },
+];
+
+export default function Footer({
+  supportEmail = SUPPORT_EMAIL,
+  priceText,
+  swissSpelling = false,
+}: FooterProps) {
+  const year = new Date().getFullYear();
   const displayPrice = priceText || (swissSpelling ? "CHF 8.99" : PRICING.amountFormatted);
 
   return (
-    <footer className="border-t border-line bg-ink text-gray-200">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        {/* Oberes Footer-Banner im Template-Stil */}
-        <div className="mb-12 flex flex-col justify-between gap-6 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 sm:flex-row sm:items-center sm:p-8">
-          <div>
-            <p className="font-mono text-xs font-semibold tracking-wider text-amber-300 uppercase">
-              Bereit für Ihr biometrisches Foto?
-            </p>
-            <h2 className="mt-1 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-              Kostenlos testen — erst zahlen, wenn das Ergebnis passt
-            </h2>
-          </div>
-          <Link
-            href="/#foto-studio"
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-cta px-6 py-3.5 text-sm font-bold text-cta-ink transition-colors hover:bg-cta-hover"
-          >
-            Jetzt Foto prüfen ({displayPrice})
-          </Link>
-        </div>
-
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          {/* Spalte 1: Marke */}
-          <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-white">
-              <BrandLogo className="size-9 shrink-0 ring-1 ring-white/15 rounded-xl" />
-              <span className="text-lg font-extrabold tracking-wide uppercase">{SITE_NAME}</span>
+    <footer className="mt-auto border-t border-gray-200 bg-white px-4 pt-12 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:grid-cols-[1.6fr_repeat(3,minmax(0,1fr))]">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-1">
+            <Link href="/" className="inline-flex items-center gap-2.5 font-semibold text-black">
+              <BrandLogo className="size-7 shrink-0 rounded-md" />
+              <span>{SITE_NAME}</span>
             </Link>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-300">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-pretty text-gray-500">
               {swissSpelling
-                ? "Online-Studio für biometrische Passbilder, Führerausweis-, SwissPass- und Visumfotos in Deutschland, Österreich und der Schweiz."
-                : "Online-Studio für biometrische Passbilder, Führerschein-, Krankenkassen- und Visumfotos in Deutschland, Österreich und der Schweiz."}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-gray-200">
-                <ShieldCheck className="size-3.5 text-amber-400" aria-hidden="true" />
-                DSGVO &amp; nDSG
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-gray-200">
-                <FileCheck2 className="size-3.5 text-amber-400" aria-hidden="true" />
-                Einmalig {displayPrice} inkl. MwSt.
-              </span>
-            </div>
-            <p className="mt-4 text-xs text-gray-400">
-              Support:{" "}
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-amber-300 underline hover:text-amber-200">
-                {SUPPORT_EMAIL}
-              </a>{" "}
-              · Stand: {LAST_REVIEWED.label}
+                ? `Biometrische Passbilder, Führerausweis-, SwissPass- und Visumfotos in 60 Sekunden. Einmalig ${displayPrice}, kein Abo.`
+                : `Biometrische Passbilder, Führerschein-, Krankenkassen- und Visumfotos in 60 Sekunden. Einmalig ${displayPrice}, kein Abo.`}
             </p>
           </div>
 
-          {/* Spalte 2: DACH Dokumente */}
-          <div>
-            <h3 className="font-mono text-xs font-bold tracking-wider text-amber-300 uppercase">
-              Dokumente (DACH)
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm text-gray-300">
-              <li><Link href="/digitales-passfoto" className="hover:text-white">Digitales Passfoto</Link></li>
-              <li><Link href="/biometrisches-passbild" className="hover:text-white">Biometrisches Passbild</Link></li>
-              <li><Link href="/fuehrerschein-foto" className="hover:text-white">Führerschein-Foto (DE)</Link></li>
-              <li><Link href="/internationaler-fuehrerschein-foto" className="hover:text-white">Internationaler Führerschein</Link></li>
-              <li><Link href="/gesundheitskarte-foto" className="hover:text-white">Gesundheitskarte (eGK)</Link></li>
-              <li><Link href="/baby-passfoto" className="hover:text-white">Baby- &amp; Kinderfoto</Link></li>
-              <li><Link href="/schwerbehindertenausweis-foto" className="hover:text-white">Schwerbehindertenausweis</Link></li>
-              <li><Link href="/bewerbungsfoto-online" className="hover:text-white">Bewerbungsfoto</Link></li>
-              <li><Link href="/oesterreich/passfoto" className="hover:text-white">Passfoto Österreich</Link></li>
-              <li><Link href="/schweiz/fuehrerausweis-foto" className="hover:text-white">Führerausweis Schweiz</Link></li>
-              <li><Link href="/schweiz/swisspass-foto" className="hover:text-white">SBB SwissPass Foto</Link></li>
-            </ul>
-          </div>
-
-          {/* Spalte 3: Visum-Länder */}
-          <div>
-            <h3 className="font-mono text-xs font-bold tracking-wider text-amber-300 uppercase">
-              Visum &amp; ETA
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm text-gray-300">
-              <li><Link href="/visum-foto" className="hover:text-white">Alle 12 Visum-Länder</Link></li>
-              <li><Link href="/visum-foto/usa" className="hover:text-white">USA Visum (51×51 mm)</Link></li>
-              <li><Link href="/visum-foto/grossbritannien" className="hover:text-white">UK ETA &amp; Visum</Link></li>
-              <li><Link href="/visum-foto/indien" className="hover:text-white">Indien e-Visum</Link></li>
-              <li><Link href="/visum-foto/china" className="hover:text-white">China Visum (COVA)</Link></li>
-              <li><Link href="/visum-foto/russland" className="hover:text-white">Russland e-Visum</Link></li>
-              <li><Link href="/visum-foto/saudi-arabien" className="hover:text-white">Saudi-Arabien (200×200 px)</Link></li>
-              <li><Link href="/visum-foto/neuseeland" className="hover:text-white">Neuseeland NZeTA</Link></li>
-              <li><Link href="/visum-foto/kanada" className="hover:text-white">Kanada Visum / IEC</Link></li>
-              <li><Link href="/visum-foto/australien" className="hover:text-white">Australien Visum</Link></li>
-              <li><Link href="/visum-foto/japan" className="hover:text-white">Japan Visum (45×45 mm)</Link></li>
-              <li><Link href="/visum-foto/tuerkei" className="hover:text-white">Türkei (50×60 mm)</Link></li>
-              <li><Link href="/visum-foto/schengen" className="hover:text-white">Schengen-Visum</Link></li>
-            </ul>
-          </div>
-
-          {/* Spalte 4: Ratgeber & Rechtliches */}
-          <div>
-            <h3 className="font-mono text-xs font-bold tracking-wider text-amber-300 uppercase">
-              Ratgeber
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm text-gray-300">
-              <li><Link href="/ratgeber/passfoto-qr-code" className="hover:text-white">QR-Code Gesetz (DE)</Link></li>
-              <li><Link href="/ratgeber/passbild-groesse" className="hover:text-white">{swissSpelling ? "Passbild-Grösse" : "Passbild-Größe"}</Link></li>
-              <li><Link href="/ratgeber/passfoto-mit-brille" className="hover:text-white">Passfoto mit Brille</Link></li>
-              <li><Link href="/ratgeber/passfoto-kleidung-und-regeln" className="hover:text-white">Kleidung &amp; Regeln</Link></li>
-              <li><Link href="/ratgeber/passfoto-drucken" className="hover:text-white">10×15 cm &amp; A4 drucken</Link></li>
-            </ul>
-
-            <h3 className="mt-6 font-mono text-xs font-bold tracking-wider text-amber-300 uppercase">
-              Rechtliches
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm text-gray-300">
-              <li><Link href="/impressum" className="hover:text-white">Impressum (§ 5 DDG)</Link></li>
-              <li><Link href="/datenschutz" className="hover:text-white">Datenschutz</Link></li>
-              <li><Link href="/agb" className="hover:text-white">AGB</Link></li>
-              <li className="pt-1">
-                <Link
-                  href="/widerruf"
-                  className="inline-flex items-center rounded-full border border-amber-400/50 bg-cta/90 px-3.5 py-1.5 text-xs font-bold text-cta-ink transition-colors hover:bg-cta"
-                >
-                  Vertrag widerrufen (§ 356a BGB)
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {FOOTER_COLUMNS.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <p className="text-sm font-semibold text-black">{title}</p>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {links.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link href={href} className="text-gray-600 transition-colors hover:text-black">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs leading-relaxed text-gray-400">
-          <p>
-            © {new Date().getFullYear()} {SITE_NAME}. Unabhängiger Online-Fotodienst — keine staatliche Behörde. Hinweis DE: Für deutsche Personalausweise, Reisepässe und Aufenthaltstitel gilt seit 01.05.2025 das digitale BSI-TR-03170-Verfahren (vor Ort im Bürgeramt oder bei zertifizierten Stellen).
-          </p>
+        <p className="mt-10 max-w-3xl text-xs leading-relaxed text-gray-500">
+          {SITE_NAME} ist ein unabhängiger Online-Fotodienst und steht in keiner Verbindung zu Bundesdruckerei, BSI, BMI oder ausländischen Botschaften. Hinweis für Deutschland: Für deutsche Personalausweise, Reisepässe und Aufenthaltstitel gilt seit 01.05.2025 das digitale Verfahren nach BSI TR-03170.
+        </p>
+
+        <div className="mt-6 flex flex-col gap-3 border-t border-gray-200 pt-6 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {year} {SITE_NAME}. Alle Rechte vorbehalten.</p>
+          <a href={`mailto:${supportEmail}`} className="transition-colors hover:text-black">
+            {supportEmail}
+          </a>
         </div>
       </div>
     </footer>

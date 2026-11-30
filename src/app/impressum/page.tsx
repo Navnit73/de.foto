@@ -14,7 +14,7 @@ export default function ImpressumPage() {
   return (
     <>
       <Navbar ctaHref="/#foto-studio" ctaText="Zum Foto-Studio" />
-      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6">
+      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 pt-24 pb-12 sm:px-6 sm:pt-32">
         <h1 className="text-3xl font-extrabold tracking-tight text-ink">Impressum</h1>
         <p className="mt-2 font-mono text-xs text-slate">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
 
