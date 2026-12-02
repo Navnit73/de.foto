@@ -2,34 +2,40 @@ import "server-only";
 import { escapeHtml } from "@/lib/mail";
 import { formatMoney } from "@/lib/currency";
 import type { OrderRecord, WithdrawalRecord } from "@/lib/orders";
-import { getSiteUrl, SITE_NAME } from "@/lib/site";
+import { invoiceNumber, vatBreakdown } from "@/lib/invoice";
+import { getSiteUrl, SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
 const SITE_URL = () => getSiteUrl();
 
-function emailShell(title: string, body: string): string {
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
+function emailShell(title: string, body: string, preheader = ""): string {
   return `<!doctype html>
 <html lang="de">
-<body style="margin:0;background:#f4f3ef;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#12151c">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f3ef;padding:28px 12px">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${title}</title></head>
+<body style="margin:0;padding:0;background:#f4f3ef;font-family:${FONT};color:#12151c;-webkit-font-smoothing:antialiased">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(preheader)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f3ef;padding:32px 12px">
     <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden">
-        <tr>
-          <td style="padding:20px 28px;background:#ffffff;border-bottom:1px solid #eeeeee;color:#000000;font-weight:700;font-size:18px;letter-spacing:-0.01em">
-            ${escapeHtml(SITE_NAME)}
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:28px">
-            <h1 style="margin:0 0 16px;font-size:21px;line-height:1.3;color:#12151c">${title}</h1>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+        <tr><td style="padding:0 4px 16px;font-size:20px;font-weight:800;letter-spacing:-0.02em;color:#000000">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fbbf24;margin-right:8px"></span>${escapeHtml(SITE_NAME)}
+        </td></tr>
+        <tr><td style="background:#ffffff;border:1px solid #e4e0d8;border-radius:18px;overflow:hidden">
+          <div style="height:6px;background:#fbbf24;line-height:6px;font-size:0">&nbsp;</div>
+          <div style="padding:32px 32px 28px">
+            <h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;letter-spacing:-0.02em;color:#12151c">${title}</h1>
             ${body}
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:18px 28px;background:#f9f8f6;border-top:1px solid #e4e0d8;color:#556070;font-size:12px;line-height:1.6">
-            ${escapeHtml(SITE_NAME)} ist ein unabhängiger Online-Fotodienst und keine staatliche Behörde.<br>
-            <a href="${SITE_URL()}" style="color:#163a70">${SITE_URL().replace(/^https?:\/\//, "")}</a>
-          </td>
-        </tr>
+          </div>
+        </td></tr>
+        <tr><td style="padding:20px 8px;color:#6b7280;font-size:12px;line-height:1.7;text-align:center">
+          Fragen? Antworten Sie einfach auf diese E-Mail oder schreiben Sie an
+          <a href="mailto:${escapeHtml(SUPPORT_EMAIL)}" style="color:#12151c">${escapeHtml(SUPPORT_EMAIL)}</a>.<br>
+          ${escapeHtml(SITE_NAME)} ist ein unabhängiger Online-Fotodienst und keine staatliche Behörde.<br>
+          <a href="${SITE_URL()}" style="color:#6b7280">${SITE_URL().replace(/^https?:\/\//, "")}</a> ·
+          <a href="${SITE_URL()}/impressum" style="color:#6b7280">Impressum</a> ·
+          <a href="${SITE_URL()}/datenschutz" style="color:#6b7280">Datenschutz</a>
+        </td></tr>
       </table>
     </td></tr>
   </table>
@@ -37,43 +43,67 @@ function emailShell(title: string, body: string): string {
 </html>`;
 }
 
-function row(label: string, value: string): string {
-  return `<tr><td style="padding:7px 0;color:#556070;font-size:14px;width:44%">${escapeHtml(label)}</td><td style="padding:7px 0;font-size:14px;font-weight:600;color:#12151c">${escapeHtml(value)}</td></tr>`;
+function row(label: string, value: string, strong = false): string {
+  return `<tr><td style="padding:8px 0;color:#556070;font-size:14px">${escapeHtml(label)}</td><td align="right" style="padding:8px 0;font-size:${strong ? 16 : 14}px;font-weight:${strong ? 800 : 600};color:#12151c">${escapeHtml(value)}</td></tr>`;
 }
 
 export function customerOrderEmail(o: OrderRecord): { subject: string; html: string; text: string } {
-  const price = formatMoney(o.amount, o.currency);
-  const subject = `Ihr biometrisches Foto ist bereit — Bestellung ${o.orderId}`;
+  // expectedAmount = serverseitiger Preis, den PayPal bestätigt hat (amount kommt vom Client)
+  const price = formatMoney(o.expectedAmount, o.currency);
+  const { rate, net, vat } = vatBreakdown(o.expectedAmount);
+  const invoiceNo = invoiceNumber(o);
+  const subject = `Ihr Foto ist bereit – Rechnung ${invoiceNo}`;
+  const img = escapeHtml(o.imageUrl);
   const html = emailShell(
-    "Ihr Foto steht zum Download bereit",
-    `<p style="margin:0 0 18px;font-size:15px;line-height:1.6">Vielen Dank für Ihre Bestellung bei ${escapeHtml(SITE_NAME)}. Ihre wasserzeichenfreie Datei für <strong>${escapeHtml(o.documentLabel)}</strong> ist ab sofort verfügbar.</p>
-<p style="margin:0 0 22px">
-  <a href="${escapeHtml(o.imageUrl)}" style="display:inline-block;background:#fbbf24;color:#000000;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px">
-    Digitales Foto herunterladen (${escapeHtml(o.dimensions)} px)
-  </a>
-</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e4e0d8;padding-top:10px">
-  ${row("Bestellnummer (PayPal)", o.orderId)}
-  ${row("Produkt", "Digital- & Druck-Paket (Einmalzahlung)")}
-  ${row("Dokument", `${o.documentLabel} (${o.dimensions} px)`)}
-  ${row("Gesamtbetrag (inkl. MwSt.)", price)}
+    "Ihr Foto ist fertig 🎉",
+    `<p style="margin:0 0 24px;font-size:15px;line-height:1.65;color:#3d4654">Vielen Dank für Ihre Bestellung! Ihre wasserzeichenfreie Datei für <strong style="color:#12151c">${escapeHtml(o.documentLabel)}</strong> ist fertig. Das Foto und Ihre Rechnung (PDF) finden Sie auch im Anhang.</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f9f8f6;border:1px solid #eeeae2;border-radius:14px">
+  <tr>
+    <td width="150" valign="top" style="padding:18px">
+      <a href="${img}"><img src="${img}" width="132" alt="Ihr biometrisches Foto" style="display:block;width:132px;height:auto;border-radius:8px;border:1px solid #e4e0d8;background:#ffffff"></a>
+    </td>
+    <td valign="middle" style="padding:18px 18px 18px 4px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#b45309">Bereit zum Download</div>
+      <div style="margin:6px 0 4px;font-size:17px;font-weight:800;color:#12151c">${escapeHtml(o.documentLabel)}</div>
+      <div style="font-size:13px;color:#556070">${escapeHtml(o.dimensions)} px · JPG · biometrisch geprüft</div>
+      <a href="${img}" style="display:inline-block;margin-top:16px;background:#fbbf24;color:#000000;text-decoration:none;font-weight:700;font-size:15px;padding:13px 22px;border-radius:12px">Foto herunterladen</a>
+    </td>
+  </tr>
 </table>
-<p style="margin:18px 0 0;padding:12px 14px;background:#f9f8f6;border:1px solid #e4e0d8;border-radius:10px;font-size:13px;color:#3d4654;line-height:1.6">
-  <strong>Praxis-Tipp:</strong> Laden Sie die JPG-Datei für Online-Portale unverändert hoch (ohne zusätzliches Zuschneiden). Für Papierabzüge können Sie den 10×15-cm-Druckbogen direkt auf der Download-Seite erstellen und bei dm, Rossmann, Müller, BIPA oder Migros ausdrucken.
-</p>
-<p style="margin:14px 0 0;font-size:12px;color:#556070;line-height:1.6">
+
+<h2 style="margin:30px 0 6px;font-size:16px;color:#12151c">Rechnung ${escapeHtml(invoiceNo)}</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e4e0d8">
+  ${row("Biometrisches Foto – Digital- & Druck-Paket", price)}
+  ${rate > 0 ? row("Nettobetrag", formatMoney(net, o.currency)) + row(`enthaltene USt. (${rate} %)`, formatMoney(vat, o.currency)) : ""}
+  <tr><td colspan="2" style="border-top:1px solid #e4e0d8;font-size:0;line-height:0">&nbsp;</td></tr>
+  ${row("Gesamt (bezahlt via PayPal)", price, true)}
+</table>
+<p style="margin:6px 0 0;font-size:12px;color:#6b7280">PayPal-Transaktion: ${escapeHtml(o.orderId)} · Die vollständige Rechnung liegt als PDF bei.</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px">
+  <tr><td style="padding:16px 18px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;font-size:13px;line-height:1.65;color:#3d4654">
+    <strong style="color:#12151c">So geht's weiter</strong><br>
+    1. Online-Antrag: JPG unverändert hochladen, nicht erneut zuschneiden.<br>
+    2. Papierabzug: Druckbogen (10×15 cm) auf der Download-Seite erstellen und bei dm, Rossmann, Müller, BIPA oder Migros drucken.
+  </td></tr>
+</table>
+
+<p style="margin:22px 0 0;font-size:11px;color:#8a93a0;line-height:1.6">
   <strong>Bestätigung gemäß § 356 Abs. 5 BGB:</strong> Sie haben vor Abschluss der Bestellung ausdrücklich zugestimmt, dass wir vor Ablauf der Widerrufsfrist mit der Bereitstellung der digitalen Inhalte beginnen, und Ihre Kenntnis bestätigt, dass Ihr Widerrufsrecht mit Beginn der Ausführung erlischt.
-</p>`
+</p>`,
+    `Ihr Foto für ${o.documentLabel} ist fertig – Download & Rechnung ${invoiceNo} im Anhang.`
   );
 
   const text = [
-    "Ihr biometrisches Foto steht zum Download bereit",
+    "Ihr Foto ist fertig",
     "",
     `Download (${o.dimensions} px): ${o.imageUrl}`,
     "",
-    `Bestellnummer (PayPal): ${o.orderId}`,
+    `Rechnung: ${invoiceNo} (PDF im Anhang)`,
     `Dokument: ${o.documentLabel} (${o.dimensions} px)`,
-    `Bezahlt (inkl. MwSt.): ${price}`,
+    `Gesamt (bezahlt via PayPal): ${price}`,
+    `PayPal-Transaktion: ${o.orderId}`,
     "",
     "Hinweis § 356 Abs. 5 BGB: Sie haben der sofortigen Bereitstellung der digitalen Datei zugestimmt und bestätigt, dass das Widerrufsrecht mit Beginn der Ausführung erlischt.",
     "",

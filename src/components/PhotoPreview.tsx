@@ -241,38 +241,46 @@ export default function PhotoPreview({
     let info = initial;
     if (!result) return;
     let next: MailStatus = "failed";
-    try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          orderID: info.orderID,
-          email: info.customerEmail,
-          amount: info.amount,
-          currency: info.currency,
-          resultId: result.result_id,
-          documentId: result.document_id,
-          documentLabel: result.document_label,
-          countryCode: result.country_code,
-          documentType: result.document_type,
-          dimensions: targetDims,
-          imageUrl: fullImageUrl,
-          withdrawalWaiverAccepted: true,
-          payerEmail: info.email || undefined,
-          payerName: info.name || undefined,
-          payerID: info.payerID || undefined,
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        emailed?: boolean;
-        pending?: boolean;
-      };
-      next = res.ok && data.ok && data.emailed ? "sent" : "failed";
-      if (res.ok && data.ok && typeof data.pending === "boolean")
-        info = { ...info, pending: data.pending };
-    } catch {
-      next = "failed";
+    const body = JSON.stringify({
+      orderID: info.orderID,
+      email: info.customerEmail,
+      amount: info.amount,
+      currency: info.currency,
+      resultId: result.result_id,
+      documentId: result.document_id,
+      documentLabel: result.document_label,
+      countryCode: result.country_code,
+      documentType: result.document_type,
+      dimensions: targetDims,
+      imageUrl: fullImageUrl,
+      withdrawalWaiverAccepted: true,
+      payerEmail: info.email || undefined,
+      payerName: info.name || undefined,
+      payerID: info.payerID || undefined,
+    });
+    // Bezahlte Bestellung darf nicht an einem Netzwerk-/Serverfehler verloren gehen -> erneut versuchen.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt) await new Promise((r) => setTimeout(r, 2000 * attempt));
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          emailed?: boolean;
+          pending?: boolean;
+          error?: string;
+        };
+        if (!res.ok) console.error("[orders]", res.status, data.error);
+        next = res.ok && data.ok && data.emailed ? "sent" : "failed";
+        if (res.ok && data.ok && typeof data.pending === "boolean")
+          info = { ...info, pending: data.pending };
+        if (res.status < 500 && res.status !== 429) break; // 4xx: Wiederholen hilft nicht
+      } catch {
+        next = "failed";
+      }
     }
     const updated = { ...info, mailStatus: next };
     savePaid(resultId, updated);
@@ -292,6 +300,8 @@ export default function PhotoPreview({
     savePaid(resultId, info);
     setPaid(info);
     void recordOrder(info);
+    // Sofort-Download nach bestätigter Zahlung; Button bleibt als Fallback (z. B. iOS blockiert).
+    if (!order.pending) void handleDownloadSingle();
   }
 
   async function handleDownloadSingle() {
@@ -334,8 +344,6 @@ export default function PhotoPreview({
         paid ? "mx-auto w-full max-w-7xl px-4 text-left sm:px-6" : "text-left"
       }
     >
-      
-
       {previewUrl && (
         <ImageDialog
           open={zoomOpen}
@@ -376,10 +384,7 @@ export default function PhotoPreview({
             </div>
 
             {/* Rechte Spalte: Ein-Tarif-Checkout */}
-            <div
-             
-              className="flex flex-col justify-center bg-white px-4 py-8 sm:px-8 sm:py-10 lg:px-12 xl:px-16"
-            >
+            <div className="flex flex-col justify-center bg-white px-4 py-8 sm:px-8 sm:py-10 lg:px-12 xl:px-16">
               <h2 className="mb-1 text-xl font-bold text-black">
                 Digital- &amp; Druck-Paket
               </h2>

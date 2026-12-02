@@ -93,6 +93,7 @@ export async function POST(req: NextRequest) {
 
   const parsed = OrderSchema.safeParse(body);
   if (!parsed.success) {
+    console.error("[orders] invalid body:", parsed.error.issues[0]?.path, parsed.error.issues[0]?.message);
     return NextResponse.json(
       {
         ok: false,
@@ -105,6 +106,7 @@ export async function POST(req: NextRequest) {
 
   const d = parsed.data;
   if (!isAllowedImageUrl(d.imageUrl)) {
+    console.error("[orders] image host not allowed:", d.orderID, new URL(d.imageUrl).host);
     return NextResponse.json({ ok: false, error: "Ungültiger Bild-Link." }, { status: 422 });
   }
 
@@ -179,8 +181,10 @@ export async function POST(req: NextRequest) {
           });
         }
         const alreadySent = res.existing.mail?.customer === "sent";
+        // Nur nach abgeschlossenem Fehlversuch erneut senden – "skipped" kann heißen, dass Anfrage 1 noch läuft.
+        const previousFailed = res.existing.mail?.customer === "failed";
         // E-Mail-Zustellung nur erneut versuchen, wenn sie zuvor scheiterte und die Adresse identisch ist.
-        const retryMail = !alreadySent && deliverable && res.existing.customerEmail === d.email;
+        const retryMail = previousFailed && deliverable && res.existing.customerEmail === d.email;
         if (!retryMail) {
           return NextResponse.json({ ok: true, duplicate: true, emailed: alreadySent });
         }
@@ -189,6 +193,8 @@ export async function POST(req: NextRequest) {
     } catch (err) {
       console.error("[orders] DB save failed:", err instanceof Error ? err.message : err);
     }
+  } else {
+    console.error("[orders] MONGODB_URI not set — order not saved:", d.orderID);
   }
 
   const mail: OrderRecord["mail"] =

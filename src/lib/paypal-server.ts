@@ -75,7 +75,9 @@ interface CaptureResponse {
   payer?: { payer_id?: string; email_address?: string; name?: { given_name?: string; surname?: string } };
   purchase_units?: Array<{
     custom_id?: string;
-    payments?: { captures?: Array<{ status?: string; amount?: { value?: string; currency_code?: string } }> };
+    payments?: {
+      captures?: Array<{ status?: string; custom_id?: string; amount?: { value?: string; currency_code?: string } }>;
+    };
   }>;
 }
 
@@ -100,7 +102,8 @@ export async function capturePayPalOrder(orderId: string): Promise<CaptureResult
     captureStatus: capture?.status,
     amount: capture?.amount?.value,
     currency: capture?.amount?.currency_code,
-    customId: unit?.custom_id,
+    // Die Capture-Antwort liefert custom_id nur am Capture-Objekt, nicht an purchase_units.
+    customId: capture?.custom_id ?? unit?.custom_id,
     payerId: data.payer?.payer_id,
     payerName: name,
     payerEmail: data.payer?.email_address,
