@@ -3,8 +3,11 @@ import { buildInvoicePdf, invoiceNumber } from "@/lib/invoice";
 import { isMailConfigured, MAIL_TO, sendMail, type MailAttachment } from "@/lib/mail";
 import { adminOrderEmail, customerOrderEmail } from "@/lib/order-emails";
 import {
+  applyLatestPayPalStatus,
   claimPendingOrder,
   getOrderByOrderId,
+  insertOrderOnce,
+  isDbConfigured,
   updateOrderMail,
   type OrderRecord,
 } from "@/lib/orders";
@@ -56,6 +59,50 @@ export async function sendOrderMails(record: OrderRecord): Promise<OrderRecord["
     console.error("[orders] mail error:", mail.error);
   }
   return mail;
+}
+
+export type NewOrder = Omit<OrderRecord, "createdAt" | "updatedAt" | "mail">;
+
+/**
+ * Speichert eine von PayPal bestätigte Bestellung genau einmal und liefert aus (Mail).
+ * Wiederholte Aufrufe senden nur erneut, wenn der vorige Versand nachweislich scheiterte.
+ */
+export async function deliverOrder(base: NewOrder): Promise<{ emailed: boolean; pending: boolean }> {
+  const now = new Date();
+  let record: OrderRecord = { ...base, mail: { customer: "skipped", admin: "skipped" }, createdAt: now, updatedAt: now };
+  let send = base.status === "paid";
+  let saved = false;
+
+  if (isDbConfigured()) {
+    try {
+      const res = await insertOrderOnce(base);
+      saved = true;
+      if (!res.inserted && res.existing) {
+        if (res.existing.status === "pending" && base.status === "paid") {
+          const done = await completePendingOrder(base.orderId);
+          return { emailed: done?.mail?.customer === "sent", pending: done?.status === "pending" };
+        }
+        // Gespeicherte Daten (E-Mail, Datum) bleiben maßgeblich – keine Umleitung an eine neue Adresse.
+        record = res.existing;
+        // "skipped" kann heißen, dass der erste Aufruf noch sendet -> nur nach "failed" erneut senden.
+        send = record.status === "paid" && record.mail?.customer === "failed";
+        if (record.mail?.customer === "sent") return { emailed: true, pending: false };
+      }
+    } catch (err) {
+      console.error("[orders] DB save failed:", err instanceof Error ? err.message : err);
+    }
+  } else {
+    console.error("[orders] MONGODB_URI not set — order not saved:", base.orderId);
+  }
+
+  let emailed = false;
+  if (send) {
+    const mail = await sendOrderMails(record);
+    emailed = mail.customer === "sent";
+    if (saved) await updateOrderMail(base.orderId, mail).catch((err) => console.error("[orders] mail update failed:", err));
+  }
+  if (saved) await applyLatestPayPalStatus(base.orderId).catch(() => null);
+  return { emailed, pending: record.status === "pending" };
 }
 
 /**

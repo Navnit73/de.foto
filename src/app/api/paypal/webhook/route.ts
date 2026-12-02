@@ -33,11 +33,14 @@ interface PayPalEvent {
   };
 }
 
-async function verifySignature(req: Request, event: PayPalEvent): Promise<boolean> {
+async function verifySignature(req: Request, rawBody: string): Promise<boolean> {
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
   const secret = process.env.PAYPAL_CLIENT_SECRET;
   const webhookId = process.env.PAYPAL_WEBHOOK_ID;
-  if (!clientId || !secret || !webhookId) return false;
+  if (!clientId || !secret || !webhookId) {
+    console.error("[paypal-webhook] missing env", { clientId: !!clientId, secret: !!secret, webhookId: !!webhookId });
+    return false;
+  }
 
   const h = req.headers;
   const tokenRes = await fetch(`${API_BASE()}/v1/oauth2/token`, {
@@ -49,32 +52,42 @@ async function verifySignature(req: Request, event: PayPalEvent): Promise<boolea
     body: "grant_type=client_credentials",
     cache: "no-store",
   });
-  if (!tokenRes.ok) return false;
+  if (!tokenRes.ok) {
+    console.error("[paypal-webhook] token failed", tokenRes.status, await tokenRes.text());
+    return false;
+  }
   const { access_token } = (await tokenRes.json()) as { access_token: string };
 
   const res = await fetch(`${API_BASE()}/v1/notifications/verify-webhook-signature`, {
     method: "POST",
     headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
+    // Originalbytes einsetzen: neu serialisiertes JSON kann von der signierten Nachricht abweichen.
+    body: `${JSON.stringify({
       auth_algo: h.get("paypal-auth-algo"),
       cert_url: h.get("paypal-cert-url"),
       transmission_id: h.get("paypal-transmission-id"),
       transmission_sig: h.get("paypal-transmission-sig"),
       transmission_time: h.get("paypal-transmission-time"),
       webhook_id: webhookId,
-      webhook_event: event,
-    }),
+    }).slice(0, -1)},"webhook_event":${rawBody}}`,
     cache: "no-store",
   });
-  if (!res.ok) return false;
+  if (!res.ok) {
+    console.error("[paypal-webhook] verify call failed", res.status, await res.text());
+    return false;
+  }
   const { verification_status } = (await res.json()) as { verification_status?: string };
+  if (verification_status !== "SUCCESS") {
+    console.error("[paypal-webhook] signature", verification_status, "env", process.env.PAYPAL_ENV ?? "live");
+  }
   return verification_status === "SUCCESS";
 }
 
 export async function POST(req: Request) {
+  const rawBody = await req.text();
   let event: PayPalEvent;
   try {
-    event = (await req.json()) as PayPalEvent;
+    event = JSON.parse(rawBody) as PayPalEvent;
   } catch {
     return NextResponse.json({ error: "invalid json" }, { status: 400 });
   }
@@ -83,7 +96,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    if (!(await verifySignature(req, event))) {
+    if (!(await verifySignature(req, rawBody))) {
       return NextResponse.json({ error: "invalid signature" }, { status: 401 });
     }
   } catch (err) {

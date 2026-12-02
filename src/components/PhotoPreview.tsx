@@ -237,54 +237,18 @@ export default function PhotoPreview({
     `${result.target_width_px}x${result.target_height_px}`;
   const fileName = `passfoto-${result.document_id}-${targetDims}.jpg`;
 
-  async function recordOrder(initial: PaidInfo) {
-    let info = initial;
-    if (!result) return;
-    let next: MailStatus = "failed";
-    const body = JSON.stringify({
-      orderID: info.orderID,
-      email: info.customerEmail,
-      amount: info.amount,
-      currency: info.currency,
-      resultId: result.result_id,
-      documentId: result.document_id,
-      documentLabel: result.document_label,
-      countryCode: result.country_code,
-      documentType: result.document_type,
+  // Wird mit der Abbuchung an den Server geschickt, der speichert und die Mail versendet.
+  function getOrderDetails() {
+    return {
+      email: email.trim().toLowerCase(),
+      documentId: result?.document_id,
+      documentLabel: result?.document_label,
+      countryCode: result?.country_code,
+      documentType: result?.document_type,
       dimensions: targetDims,
       imageUrl: fullImageUrl,
       withdrawalWaiverAccepted: true,
-      payerEmail: info.email || undefined,
-      payerName: info.name || undefined,
-      payerID: info.payerID || undefined,
-    });
-    // Bezahlte Bestellung darf nicht an einem Netzwerk-/Serverfehler verloren gehen -> erneut versuchen.
-    for (let attempt = 0; attempt < 3; attempt++) {
-      if (attempt) await new Promise((r) => setTimeout(r, 2000 * attempt));
-      try {
-        const res = await fetch("/api/orders", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body,
-        });
-        const data = (await res.json().catch(() => ({}))) as {
-          ok?: boolean;
-          emailed?: boolean;
-          pending?: boolean;
-          error?: string;
-        };
-        if (!res.ok) console.error("[orders]", res.status, data.error);
-        next = res.ok && data.ok && data.emailed ? "sent" : "failed";
-        if (res.ok && data.ok && typeof data.pending === "boolean")
-          info = { ...info, pending: data.pending };
-        if (res.status < 500 && res.status !== 429) break; // 4xx: Wiederholen hilft nicht
-      } catch {
-        next = "failed";
-      }
-    }
-    const updated = { ...info, mailStatus: next };
-    savePaid(resultId, updated);
-    setPaid(updated);
+    };
   }
 
   function handlePaid(order: PaidOrder) {
@@ -294,12 +258,11 @@ export default function PhotoPreview({
       customerEmail: email.trim().toLowerCase(),
       amount: pricing.amountInSubunits,
       currency,
-      mailStatus: "sending",
+      mailStatus: order.pending ? "sending" : order.emailed ? "sent" : "failed",
       pending: order.pending,
     };
     savePaid(resultId, info);
     setPaid(info);
-    void recordOrder(info);
     // Sofort-Download nach bestätigter Zahlung; Button bleibt als Fallback (z. B. iOS blockiert).
     if (!order.pending) void handleDownloadSingle();
   }
@@ -558,6 +521,7 @@ export default function PhotoPreview({
                         description={`Biometrisches Foto (${result.document_label}) + Druckbogen`}
                         customId={result.result_id}
                         disabled={!readyForPayment}
+                        getOrderDetails={getOrderDetails}
                         onSuccess={handlePaid}
                       />
                     </div>

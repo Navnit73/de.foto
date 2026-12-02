@@ -81,16 +81,7 @@ interface CaptureResponse {
   }>;
 }
 
-export async function capturePayPalOrder(orderId: string): Promise<CaptureResult> {
-  const token = await accessToken();
-  const res = await fetch(`${API_BASE()}/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    cache: "no-store",
-  });
-  const data = (await res.json().catch(() => ({}))) as CaptureResponse;
-  if (!res.ok) return { ok: false, code: data.details?.[0]?.issue || `HTTP_${res.status}` };
-
+function toCaptureResult(data: CaptureResponse): CaptureResult {
   const unit = data.purchase_units?.[0];
   const capture = unit?.payments?.captures?.[0];
   const name = data.payer?.name?.given_name
@@ -108,4 +99,28 @@ export async function capturePayPalOrder(orderId: string): Promise<CaptureResult
     payerName: name,
     payerEmail: data.payer?.email_address,
   };
+}
+
+export async function capturePayPalOrder(orderId: string): Promise<CaptureResult> {
+  const token = await accessToken();
+  const res = await fetch(`${API_BASE()}/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    cache: "no-store",
+  });
+  const data = (await res.json().catch(() => ({}))) as CaptureResponse;
+  if (!res.ok) return { ok: false, code: data.details?.[0]?.issue || `HTTP_${res.status}` };
+  return toCaptureResult(data);
+}
+
+/** Liest eine bereits erfasste Bestellung (z. B. nach ORDER_ALREADY_CAPTURED bei Wiederholung). */
+export async function getPayPalOrder(orderId: string): Promise<CaptureResult> {
+  const token = await accessToken();
+  const res = await fetch(`${API_BASE()}/v2/checkout/orders/${encodeURIComponent(orderId)}`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: "no-store",
+  });
+  const data = (await res.json().catch(() => ({}))) as CaptureResponse;
+  if (!res.ok) return { ok: false, code: data.details?.[0]?.issue || `HTTP_${res.status}` };
+  return toCaptureResult(data);
 }

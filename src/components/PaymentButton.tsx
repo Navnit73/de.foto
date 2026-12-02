@@ -6,9 +6,8 @@ import { AlertCircle, CheckCircle2, Info, Loader2 } from "lucide-react";
 
 /**
  * PayPal Smart Buttons (PayPal, SEPA-Lastschrift & Debit-/Kreditkarte),
- * identischer Zahlungsablauf wie im Referenzprojekt:
- * Bestellung wird im Browser erstellt & erfasst, Betrag/Währung geprüft
- * und anschließend an /api/orders zur serverseitigen Prüfung & Lieferung übermittelt.
+ * Bestellung wird serverseitig angelegt (Preis vom Server) und in /api/paypal/capture-order
+ * in EINEM Schritt erfasst, geprüft, gespeichert und per Mail ausgeliefert – unabhängig vom Browser.
  */
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "test";
@@ -20,6 +19,8 @@ export interface PaidOrder {
   email: string;
   /** PayPal hat die Zahlung angenommen, aber noch nicht final bestätigt (z. B. SEPA). */
   pending?: boolean;
+  /** Server hat die Bestellmail bereits versendet. */
+  emailed?: boolean;
 }
 
 export interface PaymentButtonProps {
@@ -28,6 +29,8 @@ export interface PaymentButtonProps {
   description: string;
   customId?: string;
   disabled?: boolean;
+  /** Bestelldaten, die der Server zusammen mit der Abbuchung speichert und ausliefert. */
+  getOrderDetails: () => Record<string, unknown>;
   onSuccess: (order: PaidOrder) => void;
 }
 
@@ -59,6 +62,7 @@ export default function PaymentButton({
   description,
   customId,
   disabled = false,
+  getOrderDetails,
   onSuccess,
 }: PaymentButtonProps) {
   const [toast, setToast] = useState<Toast>(null);
@@ -68,8 +72,10 @@ export default function PaymentButton({
   // PayPal-Callbacks werden nur bei forceReRender neu gebunden -> immer den aktuellen
   // onSuccess-Handler verwenden (sonst Stale Closure mit leerer E-Mail-Adresse).
   const onSuccessRef = useRef(onSuccess);
+  const orderDetailsRef = useRef(getOrderDetails);
   useEffect(() => {
     onSuccessRef.current = onSuccess;
+    orderDetailsRef.current = getOrderDetails;
   });
 
   useEffect(() => {
@@ -131,6 +137,7 @@ export default function PaymentButton({
               ok?: boolean;
               code?: string;
               pending?: boolean;
+              emailed?: boolean;
               orderID?: string;
               payerID?: string;
               name?: string;
@@ -140,7 +147,11 @@ export default function PaymentButton({
               const res = await fetch("/api/paypal/capture-order", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ orderID: data.orderID, resultId: customId }),
+                body: JSON.stringify({
+                  ...orderDetailsRef.current(),
+                  orderID: data.orderID,
+                  resultId: customId,
+                }),
               });
               result = await res.json();
             } catch (err) {
@@ -170,6 +181,7 @@ export default function PaymentButton({
               name: result.name || "",
               email: result.email || "",
               pending: result.pending,
+              emailed: result.emailed,
             });
           }}
           onError={(err) => {

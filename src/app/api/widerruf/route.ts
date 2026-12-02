@@ -57,27 +57,27 @@ export async function POST(req: NextRequest) {
   };
 
   if (isMailConfigured()) {
-    try {
-      const confirmation = withdrawalConfirmationEmail(record);
-      await sendMail({
-        to: record.customerEmail,
-        replyTo: SUPPORT_EMAIL || MAIL_TO(),
-        ...confirmation,
-      });
-      record.confirmationEmailed = true;
-
-      if (MAIL_TO()) {
-        await sendMail({
-          to: MAIL_TO(),
-          replyTo: record.customerEmail,
-          subject: `[WIDERRUF §356a] ${record.orderId} — ${record.withdrawalId}`,
-          html: confirmation.html,
-          text: confirmation.text,
-        });
-      }
-    } catch (err) {
-      console.error("[widerruf] mail error:", err instanceof Error ? err.message : err);
+    const confirmation = withdrawalConfirmationEmail(record);
+    // Getrennt versenden: Der Händler muss den Widerruf auch erfahren, wenn die Kundenmail scheitert.
+    const [customer, admin] = await Promise.allSettled([
+      sendMail({ to: record.customerEmail, replyTo: SUPPORT_EMAIL || MAIL_TO(), ...confirmation }),
+      MAIL_TO()
+        ? sendMail({
+            to: MAIL_TO(),
+            replyTo: record.customerEmail,
+            subject: `[WIDERRUF §356a] ${record.orderId} — ${record.withdrawalId}`,
+            html: confirmation.html,
+            text: confirmation.text,
+          })
+        : Promise.resolve(""),
+    ]);
+    record.confirmationEmailed = customer.status === "fulfilled";
+    for (const r of [customer, admin]) {
+      if (r.status === "rejected")
+        console.error("[widerruf] mail error:", r.reason instanceof Error ? r.reason.message : r.reason);
     }
+  } else {
+    console.error("[widerruf] mail not configured — withdrawal", record.withdrawalId, "only stored in DB");
   }
 
   if (isDbConfigured()) {
