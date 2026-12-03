@@ -185,3 +185,20 @@ export async function getOrderByOrderId(orderId: string): Promise<OrderRecord | 
   const col = await getOrdersCollection();
   return col.findOne({ orderId });
 }
+
+/** Noch nicht bestätigte (SEPA/E-Check) Bestellungen der letzten Tage – für den Cron-Abgleich. */
+export async function listPendingOrderIds(since: Date): Promise<string[]> {
+  const col = await getOrdersCollection();
+  const rows = await col
+    .find({ status: "pending", createdAt: { $gte: since } }, { projection: { orderId: 1 } })
+    .limit(200)
+    .toArray();
+  return rows.map((r) => r.orderId);
+}
+
+/** Bezahlte Bestellung zu einem Foto (resultId) – für den Download-Link im PayPal-Beleg. */
+export async function getPaidOrderByResultId(resultId: string): Promise<OrderRecord | null> {
+  const col = await getOrdersCollection();
+  // shortcut: kein Index auf resultId, ok bei wenigen tausend Bestellungen; ab ~50k Index anlegen.
+  return col.findOne({ resultId, status: "paid" }, { sort: { createdAt: -1 } });
+}

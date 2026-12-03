@@ -3,9 +3,18 @@ import { z } from "zod";
 import { isSupportedCurrency } from "@/lib/currency";
 import { getStandardPricing } from "@/lib/pricing";
 import { createPayPalOrder, isPayPalConfigured } from "@/lib/paypal-server";
+import { getSiteUrl } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+/** Beschreibung + Download-Link (max. 127 Zeichen) – steht im PayPal-Beleg des Kunden. */
+function describeOrder(description: string, resultId: string): string {
+  if (!/^[A-Za-z0-9_-]{8,127}$/.test(resultId)) return description.slice(0, 127);
+  const link = ` | Download: ${getSiteUrl()}/d/${resultId}`;
+  if (link.length > 100) return description.slice(0, 127);
+  return description.slice(0, 127 - link.length) + link;
+}
 
 const Schema = z.object({
   currency: z.string().trim().toUpperCase().length(3),
@@ -28,7 +37,7 @@ export async function POST(req: NextRequest) {
     const id = await createPayPalOrder({
       value: (pricing.amountInSubunits / 100).toFixed(2),
       currency,
-      description,
+      description: describeOrder(description, resultId),
       customId: resultId,
     });
     return NextResponse.json({ ok: true, id });

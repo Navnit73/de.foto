@@ -18,6 +18,7 @@ import {
 import PaymentButton, { type PaidOrder } from "@/components/PaymentButton";
 import ImageDialog from "@/components/ImageDialog";
 import { usePricing } from "@/components/PricingProvider";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import {
   exportSpecCompliantJpeg,
   loadStoredResult,
@@ -660,6 +661,25 @@ export default function PhotoPreview({
                   </div>
                 )}
               </>
+            )}
+            {!paid.declined && (
+              <div className="flex items-start gap-2.5 rounded-xl bg-gray-50 p-4 text-sm text-gray-800 ring-1 ring-gray-200 ring-inset">
+                <Mail className="mt-0.5 size-5 shrink-0 text-amber-700" aria-hidden="true" />
+                <span>
+                  <strong>Foto nicht erhalten?</strong> Bitte prüfen Sie auch
+                  Ihren Spam-Ordner. Fehlt die E-Mail nach 15 Minuten, schreiben
+                  Sie uns an{" "}
+                  <a
+                    href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Foto nicht erhalten – PayPal ${paid.orderID}`)}&body=${encodeURIComponent(`PayPal-Referenz: ${paid.orderID}\nE-Mail bei Bestellung: ${paid.customerEmail}\n`)}`}
+                    className="font-semibold text-amber-800 underline underline-offset-2"
+                  >
+                    {SUPPORT_EMAIL}
+                  </a>{" "}
+                  mit Ihrer PayPal-Referenz{" "}
+                  <span className="font-mono">{paid.orderID}</span> – wir senden
+                  Ihnen das Foto umgehend zu.
+                </span>
+              </div>
             )}
             {(paid.pending || paid.declined) && (
               <Link href={UPLOAD_HREF} className={btnSecondary}>
